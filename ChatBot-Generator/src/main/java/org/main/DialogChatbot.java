@@ -9,8 +9,16 @@ public class DialogChatbot {
     private String welcomeMessage;
     private String goodbyeMessage;
     private final String chatBotName;
+    private String noResponseMessage;
     private final List<Trigger> triggers = new ArrayList<>();
 
+
+    public DialogChatbot(String chatBotName, String welcomeMessage, String goodbyeMessage, String noResponseMessage) {
+        this.chatBotName = chatBotName;
+        this.welcomeMessage = welcomeMessage;
+        this.goodbyeMessage = goodbyeMessage;
+        this.noResponseMessage = noResponseMessage;
+    }
 
     public DialogChatbot (String chatBotName, String welcomeMessage, String goodbyeMessage) {
         this.chatBotName = chatBotName;
@@ -36,6 +44,11 @@ public class DialogChatbot {
         else System.out.println("Goodbye! Thanks for using " + chatBotName + "!");
     }
 
+    private void printNoResponseMessage() {
+        if(noResponseMessage != null && !noResponseMessage.isEmpty())System.out.println(noResponseMessage);
+        else System.out.println("At this time cannot provide an answer to this specific prompt!");
+    }
+
     public void activateChatbot(){
 
         this.printWelcomeMessage();
@@ -45,11 +58,13 @@ public class DialogChatbot {
         String userInput;
 
         do {
+            System.out.print("# ");
             userInput = input.nextLine();
 
             activeTrigger = this.getTrigger(userInput,triggers);
 
             if(activeTrigger != null) activeTrigger.getResponse();
+            else this.printNoResponseMessage();
 
         } while (!userInput.contains("quit"));
         this.printGoodbyeMessage();

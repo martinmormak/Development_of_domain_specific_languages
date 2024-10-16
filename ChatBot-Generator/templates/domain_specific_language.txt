@@ -1,0 +1,9 @@
+hotel -> What do you want to do with hotel
+- book -> booking hotels in this area
+-- new York -> booking hotels in New York
+--- brooklyn -> booking hotels in New York in Brooklyn
+--- manhattan -> booking hotels in New York in Manhattan
+- staff -> checking for hotel staff in a specific hotel
+
+Book -> giving book recomendations
+- history -> history book recomendations

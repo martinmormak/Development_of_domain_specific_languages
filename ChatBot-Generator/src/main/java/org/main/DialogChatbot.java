@@ -64,7 +64,7 @@ public class DialogChatbot {
             activeTrigger = this.getTrigger(userInput,triggers);
 
             if(activeTrigger != null) activeTrigger.getResponse();
-            else this.printNoResponseMessage();
+            else if(!userInput.contains("quit")) this.printNoResponseMessage();
 
         } while (!userInput.contains("quit"));
         this.printGoodbyeMessage();

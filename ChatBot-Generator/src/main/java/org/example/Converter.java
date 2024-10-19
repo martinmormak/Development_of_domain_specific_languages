@@ -11,65 +11,80 @@ import java.util.regex.Pattern;
 
 public class Converter {
 
-    private Scanner myReader;
-    private final Pattern patternToDivideResponseFromTriggerSequence;
-    private final Pattern patternToGetNesting;
+    public static List<Trigger> convertFileToChatBot(String pathname){
 
-    public Converter() {
-        try {
-            File myObj = new File("./templates/domain_specific_language.txt");
-            myReader = new Scanner(myObj);
-        }catch (FileNotFoundException e) {
-            System.out.println("An error occurred.");
-            e.printStackTrace();
-        }
-        patternToDivideResponseFromTriggerSequence = Pattern.compile(" -> ", Pattern.CASE_INSENSITIVE);
-        patternToGetNesting = Pattern.compile("-", Pattern.CASE_INSENSITIVE);
-    }
+        Pattern divideTriggerResponsePattern = Pattern.compile("->");
+        Pattern nestingPattern = Pattern.compile("-");
 
-    public List<Trigger> convertFileToChatBot(){
+        Scanner fileReader = getReader(pathname);
+        if(fileReader == null) return new ArrayList<>();
+
         Stack<Trigger> triggerStack = new Stack<>();
         List<Trigger> triggerList = new ArrayList<>();
-        while (myReader.hasNextLine()) {
-            String line = myReader.nextLine();
-            System.out.println(line);
-            Matcher matcherToDivideResponseFromTriggerSequence = patternToDivideResponseFromTriggerSequence.matcher(line);
-            if(matcherToDivideResponseFromTriggerSequence.find()) {
-                String triggerSequence = line.substring(0, matcherToDivideResponseFromTriggerSequence.start());
-                String responseText = line.substring(matcherToDivideResponseFromTriggerSequence.end());
 
-                Matcher matcherToGetNesting = patternToGetNesting.matcher(triggerSequence);
+        while (fileReader.hasNextLine()) {
 
-                int actualLevel = 0;
-                String newTriggerSequence = triggerSequence;
+            String line = fileReader.nextLine();
 
-                while(matcherToGetNesting.find()) {
-                    actualLevel++;
-                    newTriggerSequence = triggerSequence.substring(matcherToGetNesting.end()+1);
-                }
+            Matcher divideTriggerResponseMatcher = divideTriggerResponsePattern.matcher(line);
 
-                triggerSequence = newTriggerSequence;
+            if(noSequenceFound(divideTriggerResponseMatcher)) continue;
 
-                System.out.println("Trigger sequence " + triggerSequence + ", ResponseText " + responseText + ", Level " + actualLevel);
+            String triggerSequence = getTriggerSequence(line, divideTriggerResponseMatcher);
+            String responseText = getResponseText(line, divideTriggerResponseMatcher);
 
-                Trigger newTrigger  = new Trigger(new Response(responseText,"print"),triggerSequence);
+            Matcher nestingMatcher = nestingPattern.matcher(triggerSequence);
 
-                Trigger oldTrigger = null;
-
-                while (triggerStack.size()>=actualLevel && !triggerStack.isEmpty()) {
-                    oldTrigger = triggerStack.pop();
-                }
-
-                if(actualLevel==0){
-                    triggerList.add(newTrigger);
-                }else {
-                    oldTrigger.addTrigger(newTrigger);
-                    triggerStack.push(oldTrigger);
-                }
-                triggerStack.push(newTrigger);
-
+            int nestingLevel = 0;
+            while(nestingMatcher.find()) {
+                nestingLevel++;
+                triggerSequence = triggerSequence.substring(nestingMatcher.end() + 1);
             }
+
+            Trigger newTrigger  = new Trigger(new Response(responseText,"print"),triggerSequence);
+            Trigger parentTrigger = null;
+
+            // Remove triggers that are deeper nested than newTrigger
+            while (triggerStack.size() >= nestingLevel && !triggerStack.isEmpty()) parentTrigger = triggerStack.pop();
+
+            if(nestingLevel == 0) triggerList.add(newTrigger);
+            else if( parentTrigger != null ) {
+                parentTrigger.addTrigger(newTrigger);
+                triggerStack.push(parentTrigger);
+            }
+
+            triggerStack.push(newTrigger);
         }
+
         return triggerList;
+    }
+
+    private static boolean noSequenceFound(Matcher matcherToDivideResponseFromTriggerSequence) {
+        return !matcherToDivideResponseFromTriggerSequence.find();
+    }
+
+    private static Scanner getReader(String pathname) {
+
+        try {
+            File inputFile = new File(pathname);
+            return new Scanner(inputFile);
+
+        }catch (FileNotFoundException e) {
+            System.out.println("No file found.");
+            return null;
+
+        }
+    }
+
+    private static String getResponseText(String line, Matcher matcherToDivideResponseFromTriggerSequence) {
+        return line.substring(matcherToDivideResponseFromTriggerSequence.end())
+                .stripLeading()
+                .stripTrailing();
+    }
+
+    private static String getTriggerSequence(String line, Matcher matcherToDivideResponseFromTriggerSequence) {
+        return line.substring(0, matcherToDivideResponseFromTriggerSequence.start())
+                .stripLeading()
+                .stripTrailing();
     }
 }

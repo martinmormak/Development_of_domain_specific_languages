@@ -14,7 +14,6 @@ public class Converter {
     public static List<Trigger> convertFileToChatBot(String pathname){
 
         Pattern divideTriggerResponsePattern = Pattern.compile("->");
-        Pattern nestingPattern = Pattern.compile("-");
 
         Scanner fileReader = getReader(pathname);
         if(fileReader == null) return new ArrayList<>();
@@ -33,13 +32,8 @@ public class Converter {
             String triggerSequence = getTriggerSequence(line, divideTriggerResponseMatcher);
             String responseText = getResponseText(line, divideTriggerResponseMatcher);
 
-            Matcher nestingMatcher = nestingPattern.matcher(triggerSequence);
-
-            int nestingLevel = 0;
-            while(nestingMatcher.find()) {
-                nestingLevel++;
-                triggerSequence = triggerSequence.substring(nestingMatcher.end() + 1);
-            }
+            int nestingLevel = getNestingLevel(triggerSequence);
+            triggerSequence = getTrigger(triggerSequence, nestingLevel);
 
             Trigger newTrigger  = new Trigger(new Response(responseText,"print"),triggerSequence);
             Trigger parentTrigger = null;
@@ -57,6 +51,19 @@ public class Converter {
         }
 
         return triggerList;
+    }
+
+    private static String getTrigger(String triggerSequence, int nestingLevel) {
+        if(nestingLevel > 0) triggerSequence = triggerSequence.replace('-',' ');
+
+        return triggerSequence.stripLeading();
+    }
+
+    private static int getNestingLevel(String triggerSequence) {
+        Pattern nestingPattern = Pattern.compile("-");
+        Matcher nestingMatcher = nestingPattern.matcher(triggerSequence);
+
+        return (int) nestingMatcher.results().count();
     }
 
     private static boolean noSequenceFound(Matcher matcherToDivideResponseFromTriggerSequence) {
@@ -84,7 +91,6 @@ public class Converter {
 
     private static String getTriggerSequence(String line, Matcher matcherToDivideResponseFromTriggerSequence) {
         return line.substring(0, matcherToDivideResponseFromTriggerSequence.start())
-                .stripLeading()
                 .stripTrailing();
     }
 }

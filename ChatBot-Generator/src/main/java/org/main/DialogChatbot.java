@@ -98,6 +98,10 @@ public class DialogChatbot {
         this.triggers.add(trigger);
     }
 
+    public void addTrigger(List<Trigger> triggers){
+        this.triggers.addAll(triggers);
+    }
+
     public void setWelcomeMessage(String welcomeMessage) {
         this.welcomeMessage = welcomeMessage;
     }
@@ -109,4 +113,7 @@ public class DialogChatbot {
     public void setGoodbyeMessage(String goodbyeMessage) {
         this.goodbyeMessage = goodbyeMessage;
     }
+
+
+
 }

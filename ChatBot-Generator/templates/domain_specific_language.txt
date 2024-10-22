@@ -5,5 +5,5 @@ hotel -> What do you want to do with hotel
 --- manhattan -> booking hotels in New York in Manhattan
 - staff -> checking for hotel staff in a specific hotel
 
-Book -> giving book recomendations
+Book | kniha | ucebnica -> giving book recomendations
 - history -> history book recomendations

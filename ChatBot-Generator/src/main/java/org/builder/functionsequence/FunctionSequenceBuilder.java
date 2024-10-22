@@ -10,14 +10,11 @@ import java.util.List;
 
 public class FunctionSequenceBuilder {
     static private DialogChatbot dialogChatBot;
-
     static private final List<Trigger> triggerList = new ArrayList<>();
-
     static private List<Trigger> deepestTriggerList;
-
     static private final List<String> keywordsList = new ArrayList<>();
-
     static private int level;
+    static private boolean quitAdded = false;
 
     public static void trigger(int level, String... keywords) throws FunctionSequenceException {
         if (level < 0) {
@@ -87,12 +84,17 @@ public class FunctionSequenceBuilder {
 
     public static void quit(String message) {
         triggerList.add(new Trigger(new Response("", "QUIT"), message));
+        quitAdded = true;
     }
 
     public static void initializeChatBot() throws FunctionSequenceException {
         if (dialogChatBot == null) {
             throw new FunctionSequenceException("Chat-bot is not declared!");
         }
+        if (!quitAdded) {
+            throw new FunctionSequenceException("There is no command for quitting!");
+        }
+
         dialogChatBot.addTrigger(triggerList);
         dialogChatBot.activateChatbot();
     }

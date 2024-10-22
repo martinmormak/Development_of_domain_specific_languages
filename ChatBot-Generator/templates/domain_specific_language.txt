@@ -8,4 +8,11 @@ hotel -> What do you want to do with hotel
 Book | kniha | ucebnica -> giving book recomendations
 - history -> history book recomendations
 
+trigger ->
+ -> response
+
+wrong1
+<wrokg2
+wrong3>
+
 < Quit | Exit >

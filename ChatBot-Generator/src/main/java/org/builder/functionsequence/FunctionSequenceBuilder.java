@@ -11,21 +11,21 @@ import java.util.List;
 public class FunctionSequenceBuilder {
     static private DialogChatbot dialogChatbot;
 
-    static private List<Trigger> triggerList;
+    static private List<Trigger> triggerList = new ArrayList<>();
 
-    static private List<String> keywordsList;
+    static private List<String> keywordsList = new ArrayList<>();
 
     static private int level;
-
-    public FunctionSequenceBuilder() {
-        triggerList = new ArrayList<>();
-        keywordsList = new ArrayList<>();
-    }
 
     public static void trigger(int level, String... keywords) {
         keywordsList.clear();
         FunctionSequenceBuilder.level = level;
         Collections.addAll(keywordsList, keywords);
+    }
+
+    public static void trigger(String... keywords) {
+        keywordsList.clear();
+        Collections.addAll(keywordsList,keywords);
     }
 
     public static void response(String responseText) throws FunctionSequenceException {
@@ -60,5 +60,9 @@ public class FunctionSequenceBuilder {
             throw new FunctionSequenceException("There is no chatbot declared!");
         }
         dialogChatbot.setGoodbyeMessage(message);
+    }
+
+    public static void initializeChatbot() {
+
     }
 }

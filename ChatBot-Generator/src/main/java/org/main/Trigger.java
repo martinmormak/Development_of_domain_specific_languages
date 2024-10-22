@@ -42,7 +42,6 @@ public class Trigger {
 
     public boolean matchesSequence(String sequence){
         if(keywordList.isEmpty()) return false;
-
         sequence = sequence.toLowerCase();
 
         for(String keyword : keywordList){

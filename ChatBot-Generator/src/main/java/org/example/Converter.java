@@ -44,8 +44,12 @@ public class Converter {
             String triggerSequence = getTriggersSequence(line, divideTriggerResponseMatcher);
             String responseText = getResponseText(line, divideTriggerResponseMatcher);
 
-            if(triggerSequence.isEmpty()) System.err.println("Response: \"" + responseText + "\" don't have trigger");
-            if(responseText.isEmpty()) System.err.println("Trigger: \"" + triggerSequence + "\" don't have response");
+            if(triggerSequence.isEmpty()||responseText.isEmpty()) {
+                if(triggerSequence.isEmpty()) System.err.println("Response: \"" + responseText + "\" don't have trigger");
+                if(responseText.isEmpty()) System.err.println("Trigger: \"" + triggerSequence + "\" don't have response");
+                continue;
+            }
+
 
             int nestingLevel = getNestingLevel(triggerSequence);
             triggerSequence = getTrigger(triggerSequence, nestingLevel);

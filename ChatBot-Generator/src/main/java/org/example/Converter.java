@@ -29,13 +29,16 @@ public class Converter {
 
             if(noSequenceFound(divideTriggerResponseMatcher)) continue;
 
-            String triggerSequence = getTriggerSequence(line, divideTriggerResponseMatcher);
+            String triggerSequence = getTriggersSequence(line, divideTriggerResponseMatcher);
             String responseText = getResponseText(line, divideTriggerResponseMatcher);
 
             int nestingLevel = getNestingLevel(triggerSequence);
             triggerSequence = getTrigger(triggerSequence, nestingLevel);
 
-            Trigger newTrigger  = new Trigger(new Response(responseText,"print"),triggerSequence);
+            Trigger newTrigger;
+
+            newTrigger = lineHaveMultipleTriggers(triggerSequence) ? new Trigger(new Response(responseText, "print"), getListOfTriggers(triggerSequence)) : new Trigger(new Response(responseText,"print"),triggerSequence);
+
             Trigger parentTrigger = null;
 
             // Remove triggers that are deeper nested than newTrigger
@@ -89,8 +92,40 @@ public class Converter {
                 .stripTrailing();
     }
 
-    private static String getTriggerSequence(String line, Matcher matcherToDivideResponseFromTriggerSequence) {
+    private static String getTriggersSequence(String line, Matcher matcherToDivideResponseFromTriggerSequence) {
         return line.substring(0, matcherToDivideResponseFromTriggerSequence.start())
+                .stripLeading()
                 .stripTrailing();
+    }
+
+    private static Boolean lineHaveMultipleTriggers(String triggerSequence) {
+        return triggerSequence.contains("|");
+    }
+
+    private static List<String> getListOfTriggers(String triggerSequence) {
+        List<String> listOfTriggers = new ArrayList<>();
+
+        // Use a delimiter, here it's a pipe (|), change as needed
+        Pattern divideTriggersPattern = Pattern.compile("\\|");
+
+        Matcher divideTriggersMatcher = divideTriggersPattern.matcher(triggerSequence);
+
+        if (noSequenceFound(divideTriggersMatcher)) return null;
+
+        // While there are matches, add to the list
+        do {
+            listOfTriggers.add(triggerSequence.substring(0, divideTriggersMatcher.start())
+                    .stripLeading()
+                    .stripTrailing());
+            triggerSequence = triggerSequence.substring(divideTriggersMatcher.end())
+                    .stripLeading()
+                    .stripTrailing();
+            divideTriggersMatcher = divideTriggersPattern.matcher(triggerSequence);
+        } while (divideTriggersMatcher.find());
+
+        listOfTriggers.add(triggerSequence
+                .stripLeading()
+                .stripTrailing());
+        return listOfTriggers;
     }
 }

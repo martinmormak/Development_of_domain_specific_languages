@@ -16,6 +16,7 @@ public class Main {
         Trigger trigger  = new Trigger(new Response("Say what?","print"),list);
         trigger.addTrigger(new Trigger(new Response("Hello","print"),"hello"));
         dialogChatbot.addTrigger(trigger);
+        dialogChatbot.addTrigger(new Trigger(new Response(ActionType.QUIT,""),"quit"));
 
         Trigger VD_SJ = new Trigger(new Response("Vývoj doménovo špefických jazykov je predmet na druhom stupni vysokoškolského štúdia v obore informatika na TUKE.","print"),"vdsj");
         VD_SJ.addTrigger(new Trigger(new Response("Počas semestra sú štyri odvzdania vašeho projektu a každé odovzdanie je za 10 bodov.","print"),"body"));

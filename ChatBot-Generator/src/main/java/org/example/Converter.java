@@ -1,5 +1,6 @@
 package org.example;
 
+import org.exceptions.ConverterException;
 import org.main.ActionType;
 import org.main.Response;
 import org.main.Trigger;
@@ -12,7 +13,7 @@ import java.util.regex.Pattern;
 
 public class Converter {
 
-    public static List<Trigger> convertFileToChatBot(String pathname){
+    public static List<Trigger> convertFileToChatBot(String pathname) {
 
         Pattern divideTriggerResponsePattern = Pattern.compile("->");
 
@@ -25,31 +26,22 @@ public class Converter {
         while (fileReader.hasNextLine()) {
 
             String line = fileReader.nextLine();
+            if(line.isEmpty()) continue;
 
             Matcher divideTriggerResponseMatcher = divideTriggerResponsePattern.matcher(line);
 
-            if(noSequenceFound(divideTriggerResponseMatcher)) {
-                if(line.contains("<") && line.contains(">")) {
-                    String subLine = line.substring(line.indexOf("<") +1, line.indexOf(">"))
-                            .stripLeading()
-                            .stripTrailing();
-                    triggerList.add(lineHaveMultipleTriggers(subLine) ? new Trigger(new Response(ActionType.QUIT,""), getListOfTriggers(subLine)) : new Trigger(new Response(ActionType.QUIT,""),subLine));
-                }
-                else if(!line.isEmpty()) {
-                    System.err.println("I don't know how to process this line: \"" + line + "\"");
-                }
-                continue;
+            if(isQuitLine(line)) {
+                String subLine = line.substring(line.indexOf("<") + 1, line.indexOf(">"))
+                        .stripLeading()
+                        .stripTrailing();
+                triggerList.add(lineHaveMultipleTriggers(subLine) ? new Trigger(new Response(ActionType.QUIT,""), getListOfTriggers(subLine)) : new Trigger(new Response(ActionType.QUIT,""),subLine));
             }
+            else if(noSequenceFound(divideTriggerResponseMatcher) && !isQuitLine(line))throw new ConverterException("Cannot process line: " + line);
 
             String triggerSequence = getTriggersSequence(line, divideTriggerResponseMatcher);
             String responseText = getResponseText(line, divideTriggerResponseMatcher);
 
-            if(triggerSequence.isEmpty()||responseText.isEmpty()) {
-                if(triggerSequence.isEmpty()) System.err.println("Response: \"" + responseText + "\" don't have trigger");
-                if(responseText.isEmpty()) System.err.println("Trigger: \"" + triggerSequence + "\" don't have response");
-                continue;
-            }
-
+            validateTriggerAndResponse(triggerSequence, responseText);
 
             int nestingLevel = getNestingLevel(triggerSequence);
             triggerSequence = getTrigger(triggerSequence, nestingLevel);
@@ -74,6 +66,16 @@ public class Converter {
 
         return triggerList;
     }
+
+    private static boolean isQuitLine(String line) {
+        return line.contains("<") && line.contains(">");
+    }
+
+    private static void validateTriggerAndResponse(String triggerSequence, String responseText) {
+        if(triggerSequence.isEmpty()) throw new ConverterException("Response: \"" + responseText + "\" doesn't have assigned trigger");
+        else if(responseText.isEmpty()) throw new ConverterException("Trigger: \"" + triggerSequence + "\" doesn't have assigned response");
+    }
+
 
     private static String getTrigger(String triggerSequence, int nestingLevel) {
         if(nestingLevel > 0) triggerSequence = triggerSequence.replace('-',' ');
@@ -145,6 +147,7 @@ public class Converter {
         listOfTriggers.add(triggerSequence
                 .stripLeading()
                 .stripTrailing());
+
         return listOfTriggers;
     }
 }

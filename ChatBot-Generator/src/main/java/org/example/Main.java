@@ -1,5 +1,6 @@
 package org.example;
 
+import org.exceptions.ConverterException;
 import org.main.DialogChatbot;
 import org.main.Trigger;
 

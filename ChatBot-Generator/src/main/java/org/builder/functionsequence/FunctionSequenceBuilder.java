@@ -1,6 +1,7 @@
 package org.builder.functionsequence;
 
 import org.main.DialogChatbot;
+import org.main.Response;
 import org.main.Trigger;
 
 import java.util.ArrayList;
@@ -14,16 +15,23 @@ public class FunctionSequenceBuilder {
 
     final private List<String> keywordsList;
 
+    private int level;
+
     FunctionSequenceBuilder(DialogChatbot dialogChatbot) {
         this.dialogChatbot = dialogChatbot;
 
         this.triggerList = new ArrayList<>();
         this.keywordsList = new ArrayList<>();
-    }
+
+ }
 
     public void trigger(String... keywords) {
         this.keywordsList.clear();
         Collections.addAll(this.keywordsList, keywords);
+    }
+
+    public void nested_trigger(String ...keywords) {
+
     }
 
     public void response(String responseText) throws FunctionSequenceException {
@@ -31,7 +39,8 @@ public class FunctionSequenceBuilder {
             throw new FunctionSequenceException("There is no trigger to map the response!");
         }
 
-        triggerList.add(new Trigger(responseText, this.keywordsList));
+        Response response = new Response(responseText, "");
+        triggerList.add(new Trigger(response, this.keywordsList));
     }
 
 

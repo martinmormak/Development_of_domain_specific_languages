@@ -7,3 +7,5 @@ hotel -> What do you want to do with hotel
 
 Book | kniha | ucebnica -> giving book recomendations
 - history -> history book recomendations
+
+< Quit | Exit >

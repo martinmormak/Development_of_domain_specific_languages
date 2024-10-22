@@ -1,5 +1,6 @@
 package org.example;
 
+import org.main.ActionType;
 import org.main.Response;
 import org.main.Trigger;
 
@@ -27,7 +28,15 @@ public class Converter {
 
             Matcher divideTriggerResponseMatcher = divideTriggerResponsePattern.matcher(line);
 
-            if(noSequenceFound(divideTriggerResponseMatcher)) continue;
+            if(noSequenceFound(divideTriggerResponseMatcher)) {
+                if(line.contains("<") && line.contains(">")) {
+                    String subLine = line.substring(line.indexOf("<") +1, line.indexOf(">"))
+                            .stripLeading()
+                            .stripTrailing();
+                    triggerList.add(lineHaveMultipleTriggers(subLine) ? new Trigger(new Response(ActionType.QUIT,""), getListOfTriggers(subLine)) : new Trigger(new Response(ActionType.QUIT,""),subLine));
+                }
+                continue;
+            }
 
             String triggerSequence = getTriggersSequence(line, divideTriggerResponseMatcher);
             String responseText = getResponseText(line, divideTriggerResponseMatcher);

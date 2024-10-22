@@ -49,9 +49,9 @@ public class MethodChainingBuilder {
         if (depth < 1) {
             throw new IllegalArgumentException("Depth must be greater than 0");
         }
-//        if (depth > findDepth()) {
-//            throw new IllegalArgumentException("Invalid depth");
-//        }
+        if (depth > findDepth()) {
+            throw new IllegalArgumentException("Invalid depth");
+        }
         this.depth = depth;
         Collections.addAll(this.keywordList, keywordList);
         if (this.keywordList.size() == 0) throw new IllegalArgumentException("Keyword list cannot be empty");
@@ -67,7 +67,7 @@ public class MethodChainingBuilder {
         this.depth = 1;
         Collections.addAll(this.keywordList, keywordList);
         if (this.keywordList.size() == 0) throw new IllegalArgumentException("Keyword list cannot be empty");
-        triggers.add(new Trigger(new Response(ActionType.QUIT, ""), Arrays.toString(keywordList)));
+        triggers.add(new Trigger(new Response(ActionType.QUIT, ""), this.keywordList));
         this.keywordList = null;
         return this;
 
@@ -89,7 +89,7 @@ public class MethodChainingBuilder {
     private int findDepth() {
         int depthIndex = 1;
         List<Trigger> buildTriggerList = triggers;
-        while (buildTriggerList != null) {
+        while (buildTriggerList.size() != 0) {
             buildTriggerList = buildTriggerList.getLast().getTriggerList();
             depthIndex++;
         }
@@ -101,7 +101,7 @@ public class MethodChainingBuilder {
         if (this.dialogChatbot == null) {
             throw new IllegalArgumentException("Chatbot not initiated");
         }
-        dialogChatbot.
+        dialogChatbot.addTrigger(triggers);
         dialogChatbot.activateChatbot();
         return this;
     }

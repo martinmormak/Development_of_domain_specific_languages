@@ -11,10 +11,12 @@ public class MainMethodChaining {
                 name("Vladko Rusnack").
                 welcome_message("*EARRAPE DO MIKROFONU*").
                 goodbye_message("Asi si pojdem este citat").
-                no_response_message("The fuuuuuck did you just say?").
+                no_response_message("The heeeeeck did you just say?").
                 trigger(1, "hi").
-               response("Hello").
-            exit_chatbot("quit").
+                response("Hello").
+                trigger(2, "there").
+                response("Hello there").
+                exit_chatbot("quit").
             activate();
 
 

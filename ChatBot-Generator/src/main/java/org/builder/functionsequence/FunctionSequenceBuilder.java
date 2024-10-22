@@ -17,10 +17,10 @@ public class FunctionSequenceBuilder {
 
     static private int level;
 
-    FunctionSequenceBuilder() {
+    public FunctionSequenceBuilder() {
         triggerList = new ArrayList<>();
         keywordsList = new ArrayList<>();
- }
+    }
 
     public static void trigger(int level, String... keywords) {
         keywordsList.clear();
@@ -45,6 +45,20 @@ public class FunctionSequenceBuilder {
     }
 
     public static void chatbot(String name) {
+        dialogChatbot = new DialogChatbot(name);
+    }
 
+    public static void welcomeMessage(String message) throws FunctionSequenceException {
+        if (dialogChatbot == null) {
+            throw new FunctionSequenceException("There is no chatbot declared!");
+        }
+        dialogChatbot.setWelcomeMessage(message);
+    }
+
+    public static void goodbyeMessage(String message) throws FunctionSequenceException {
+        if (dialogChatbot == null) {
+            throw new FunctionSequenceException("There is no chatbot declared!");
+        }
+        dialogChatbot.setGoodbyeMessage(message);
     }
 }

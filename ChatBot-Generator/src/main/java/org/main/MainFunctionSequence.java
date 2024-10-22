@@ -1,7 +1,10 @@
 package org.main;
 
+import static org.builder.functionsequence.FunctionSequenceBuilder.*;
+
 public class MainFunctionSequence {
     public static void main(String[] args) {
-        DialogChatbot dialogChatbot = new DialogChatbot("CHADbot","Welcome to the dialogChatbot. We aim to help you create a suitable chatbot for any purpose.");
+        chatbot("chatbot");
+        trigger(0, "a", "b");
     }
 }

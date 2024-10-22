@@ -1,5 +1,6 @@
 package org.example;
 
+import org.main.ActionType;
 import org.main.Response;
 import org.main.Trigger;
 
@@ -27,10 +28,28 @@ public class Converter {
 
             Matcher divideTriggerResponseMatcher = divideTriggerResponsePattern.matcher(line);
 
-            if(noSequenceFound(divideTriggerResponseMatcher)) continue;
+            if(noSequenceFound(divideTriggerResponseMatcher)) {
+                if(line.contains("<") && line.contains(">")) {
+                    String subLine = line.substring(line.indexOf("<") +1, line.indexOf(">"))
+                            .stripLeading()
+                            .stripTrailing();
+                    triggerList.add(lineHaveMultipleTriggers(subLine) ? new Trigger(new Response(ActionType.QUIT,""), getListOfTriggers(subLine)) : new Trigger(new Response(ActionType.QUIT,""),subLine));
+                }
+                else if(!line.isEmpty()) {
+                    System.err.println("I don't know how to process this line: \"" + line + "\"");
+                }
+                continue;
+            }
 
             String triggerSequence = getTriggersSequence(line, divideTriggerResponseMatcher);
             String responseText = getResponseText(line, divideTriggerResponseMatcher);
+
+            if(triggerSequence.isEmpty()||responseText.isEmpty()) {
+                if(triggerSequence.isEmpty()) System.err.println("Response: \"" + responseText + "\" don't have trigger");
+                if(responseText.isEmpty()) System.err.println("Trigger: \"" + triggerSequence + "\" don't have response");
+                continue;
+            }
+
 
             int nestingLevel = getNestingLevel(triggerSequence);
             triggerSequence = getTrigger(triggerSequence, nestingLevel);

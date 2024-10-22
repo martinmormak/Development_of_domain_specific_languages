@@ -1,4 +1,4 @@
-package org.builder;
+package org.builder.functionsequence;
 
 import org.main.DialogChatbot;
 import org.main.Trigger;
@@ -26,9 +26,12 @@ public class FunctionSequenceBuilder {
         Collections.addAll(this.keywordsList, keywords);
     }
 
-    public void response(String responseText) {
-        //this.triggerList.add(new Trigger(responseText, this.keywordsList));
+    public void response(String responseText) throws FunctionSequenceException {
+        if (this.keywordsList.isEmpty()) {
+            throw new FunctionSequenceException("There is no trigger to map the response!");
+        }
 
+        triggerList.add(new Trigger(responseText, this.keywordsList));
     }
 
 

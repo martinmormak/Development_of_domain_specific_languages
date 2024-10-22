@@ -1,9 +1,9 @@
-package org.example;
+package org.builder.txtConverter;
 
 import org.exceptions.ConverterException;
-import org.main.ActionType;
-import org.main.Response;
-import org.main.Trigger;
+import org.core.ActionType;
+import org.core.Response;
+import org.core.Trigger;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -13,12 +13,11 @@ import java.util.regex.Pattern;
 
 public class Converter {
 
-    public static List<Trigger> convertFileToChatBot(String pathname) {
+    public static List<Trigger> convertFileToChatBot(String pathname){
 
         Pattern divideTriggerResponsePattern = Pattern.compile("->");
 
         Scanner fileReader = getReader(pathname);
-        if(fileReader == null) return new ArrayList<>();
 
         Stack<Trigger> triggerStack = new Stack<>();
         List<Trigger> triggerList = new ArrayList<>();
@@ -30,13 +29,11 @@ public class Converter {
 
             Matcher divideTriggerResponseMatcher = divideTriggerResponsePattern.matcher(line);
 
-            if(isQuitLine(line)) {
-                String subLine = line.substring(line.indexOf("<") + 1, line.indexOf(">"))
-                        .stripLeading()
-                        .stripTrailing();
-                triggerList.add(lineHaveMultipleTriggers(subLine) ? new Trigger(new Response(ActionType.QUIT,""), getListOfTriggers(subLine)) : new Trigger(new Response(ActionType.QUIT,""),subLine));
+            if(noSequenceFound(divideTriggerResponseMatcher) && ! isQuitDefineLine(line)) throw new ConverterException("Cannot process line: " + line);
+            else if (isQuitDefineLine(line)) {
+                defineQuitTrigger(line, triggerList);
+                continue;
             }
-            else if(noSequenceFound(divideTriggerResponseMatcher) && !isQuitLine(line))throw new ConverterException("Cannot process line: " + line);
 
             String triggerSequence = getTriggersSequence(line, divideTriggerResponseMatcher);
             String responseText = getResponseText(line, divideTriggerResponseMatcher);
@@ -46,10 +43,7 @@ public class Converter {
             int nestingLevel = getNestingLevel(triggerSequence);
             triggerSequence = getTrigger(triggerSequence, nestingLevel);
 
-            Trigger newTrigger;
-
-            newTrigger = lineHaveMultipleTriggers(triggerSequence) ? new Trigger(new Response(responseText, "print"), getListOfTriggers(triggerSequence)) : new Trigger(new Response(responseText,"print"),triggerSequence);
-
+            Trigger newTrigger = getTriggerFromLine(triggerSequence, responseText, ActionType.PRINT);
             Trigger parentTrigger = null;
 
             // Remove triggers that are deeper nested than newTrigger
@@ -67,15 +61,26 @@ public class Converter {
         return triggerList;
     }
 
-    private static boolean isQuitLine(String line) {
+    private static Trigger getTriggerFromLine(String triggerSequence, String responseText, ActionType actionType) {
+        if(hasMultipleTriggers(triggerSequence)) return new Trigger(new Response(responseText, actionType), getListOfTriggers(triggerSequence)) ;
+
+        return new Trigger(new Response(responseText, actionType), triggerSequence);
+    }
+
+    private static void defineQuitTrigger(String line, List<Trigger> triggerList) {
+        String subLine = line.substring(line.indexOf("<") + 1, line.indexOf(">"));
+
+        triggerList.add(getTriggerFromLine(subLine, "", ActionType.QUIT));
+    }
+
+    private static boolean isQuitDefineLine(String line) {
         return line.contains("<") && line.contains(">");
     }
 
     private static void validateTriggerAndResponse(String triggerSequence, String responseText) {
-        if(triggerSequence.isEmpty()) throw new ConverterException("Response: \"" + responseText + "\" doesn't have assigned trigger");
-        else if(responseText.isEmpty()) throw new ConverterException("Trigger: \"" + triggerSequence + "\" doesn't have assigned response");
+        if(triggerSequence.isEmpty()) throw new ConverterException("No trigger for response: " + responseText);
+        if(responseText.isEmpty()) throw new ConverterException("No response for trigger: " + triggerSequence);
     }
-
 
     private static String getTrigger(String triggerSequence, int nestingLevel) {
         if(nestingLevel > 0) triggerSequence = triggerSequence.replace('-',' ');
@@ -101,9 +106,7 @@ public class Converter {
             return new Scanner(inputFile);
 
         }catch (FileNotFoundException e) {
-            System.out.println("No file found.");
-            return null;
-
+            throw new ConverterException("No file to convert found", e);
         }
     }
 
@@ -119,34 +122,17 @@ public class Converter {
                 .stripTrailing();
     }
 
-    private static Boolean lineHaveMultipleTriggers(String triggerSequence) {
+    private static Boolean hasMultipleTriggers(String triggerSequence) {
         return triggerSequence.contains("|");
     }
 
     private static List<String> getListOfTriggers(String triggerSequence) {
         List<String> listOfTriggers = new ArrayList<>();
 
-        // Use a delimiter, here it's a pipe (|), change as needed
         Pattern divideTriggersPattern = Pattern.compile("\\|");
+        String[] triggers = divideTriggersPattern.split(triggerSequence);
 
-        Matcher divideTriggersMatcher = divideTriggersPattern.matcher(triggerSequence);
-
-        if (noSequenceFound(divideTriggersMatcher)) return null;
-
-        // While there are matches, add to the list
-        do {
-            listOfTriggers.add(triggerSequence.substring(0, divideTriggersMatcher.start())
-                    .stripLeading()
-                    .stripTrailing());
-            triggerSequence = triggerSequence.substring(divideTriggersMatcher.end())
-                    .stripLeading()
-                    .stripTrailing();
-            divideTriggersMatcher = divideTriggersPattern.matcher(triggerSequence);
-        } while (divideTriggersMatcher.find());
-
-        listOfTriggers.add(triggerSequence
-                .stripLeading()
-                .stripTrailing());
+        for (String trigger: triggers) listOfTriggers.add(trigger.stripLeading().stripTrailing());
 
         return listOfTriggers;
     }

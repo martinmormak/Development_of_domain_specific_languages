@@ -6,13 +6,8 @@ hotel -> What do you want to do with hotel
 - staff -> checking for hotel staff in a specific hotel
 
 Book | kniha -> giving book recomendations
-- history -> history book recomendations
+- history | historia | hist | stara -> history book recomendations
 
-trigger ->
- -> response
-
-wrong1
-<wrokg2
-wrong3>
+trigger -> response
 
 < Quit | Exit >

@@ -1,4 +1,4 @@
-package org.main;
+package org.core;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,11 +30,6 @@ public class Trigger {
 
     public void addTrigger(Trigger trigger){
         this.triggerList.add(trigger);
-    }
-
-    public Trigger getTrigger(int idx){
-        if(this.triggerList.size() > idx) return this.triggerList.get(idx);
-        return null;
     }
 
     public List<Trigger> getTriggerList(){

@@ -5,7 +5,7 @@ import org.builder.methodchaining.MethodChainingBuilder;
 import static org.builder.methodchaining.MethodChainingBuilder.*;
 
 public class MainMethodChaining {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
 
             chatbot().
                 name("Vladko Rusnack").

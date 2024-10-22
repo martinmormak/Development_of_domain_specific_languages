@@ -9,55 +9,42 @@ import java.util.Collections;
 import java.util.List;
 
 public class FunctionSequenceBuilder {
-    final private DialogChatbot dialogChatbot;
+    static private DialogChatbot dialogChatbot;
 
-    final private List<Trigger> triggerList;
+    static private List<Trigger> triggerList;
 
-    final private List<String> keywordsList;
+    static private List<String> keywordsList;
 
-    private int level;
+    static private int level;
 
-    FunctionSequenceBuilder(DialogChatbot dialogChatbot) {
-        this.dialogChatbot = dialogChatbot;
-
-        this.triggerList = new ArrayList<>();
-        this.keywordsList = new ArrayList<>();
-
+    FunctionSequenceBuilder() {
+        triggerList = new ArrayList<>();
+        keywordsList = new ArrayList<>();
  }
 
-    public void trigger(String... keywords) {
-        this.keywordsList.clear();
-        Collections.addAll(this.keywordsList, keywords);
+    public static void trigger(int level, String... keywords) {
+        keywordsList.clear();
+        FunctionSequenceBuilder.level = level;
+        Collections.addAll(keywordsList, keywords);
     }
 
-    public void nested_trigger(String ...keywords) {
-
-    }
-
-    public void response(String responseText) throws FunctionSequenceException {
-        if (this.keywordsList.isEmpty()) {
+    public static void response(String responseText) throws FunctionSequenceException {
+        if (keywordsList.isEmpty()) {
             throw new FunctionSequenceException("There is no trigger to map the response!");
         }
 
-        Response response = new Response(responseText, "");
-        triggerList.add(new Trigger(response, this.keywordsList));
+        Trigger nextTrigger;
+        List<Trigger> triggers = triggerList;
+        for (int i = 0; i < level; i++) {
+            nextTrigger = triggers.get(triggers.size() - 1);
+            triggers = nextTrigger.getTriggerList();
+        }
+
+        Response response = new Response(responseText, "print");
+        triggers.add(new Trigger(response, keywordsList));
     }
 
+    public static void chatbot(String name) {
 
+    }
 }
-
-
-/*
-
-trigger('a', 'b');
-response('response1');
-    nested_trigger('c');
-    response('response2');
-        nested_trigger('d');
-        response('response3');
-    trigger('d');
-    response('response4');
-trigger('z');
-response('response5')
-
- */

@@ -23,6 +23,11 @@ public class Trigger {
         triggerResponse.activateResponse();
     }
 
+    public ActionType getActionType() {
+        return triggerResponse.getActionType();
+    }
+
+
     public void addTrigger(Trigger trigger){
         this.triggerList.add(trigger);
     }

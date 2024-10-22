@@ -6,12 +6,6 @@ import java.util.Scanner;
 
 public class DialogChatbot {
 
-    /*
-    * TODO:
-    *  1. Define more polished way of defining a way to quit chatbot
-    *  2. After Implementing multiple triggers having the same response update getTrigger function to accommodate this new functionality.
-    * */
-
     private String welcomeMessage;
     private String goodbyeMessage;
     private final String chatBotName;
@@ -69,10 +63,16 @@ public class DialogChatbot {
 
             activeTrigger = this.getTrigger(userInput,triggers);
 
-            if(activeTrigger != null) activeTrigger.getResponse();
-            else if(!userInput.contains("quit")) this.printNoResponseMessage();
+            if(activeTrigger == null || activeTrigger.getActionType() == null){
+                this.printNoResponseMessage();
+                continue;
+            }
+            else if(activeTrigger.getActionType() == ActionType.QUIT) break;
 
-        } while (!userInput.contains("quit"));
+            activeTrigger.getResponse();
+
+        } while (true);
+
         this.printGoodbyeMessage();
     }
 
@@ -98,4 +98,15 @@ public class DialogChatbot {
         this.triggers.add(trigger);
     }
 
+    public void setWelcomeMessage(String welcomeMessage) {
+        this.welcomeMessage = welcomeMessage;
+    }
+
+    public void setNoResponseMessage(String noResponseMessage) {
+        this.noResponseMessage = noResponseMessage;
+    }
+
+    public void setGoodbyeMessage(String goodbyeMessage) {
+        this.goodbyeMessage = goodbyeMessage;
+    }
 }

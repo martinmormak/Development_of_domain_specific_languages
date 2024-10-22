@@ -1,12 +1,19 @@
 package org.main;
 
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Main {
     public static void main(String[] args) {
 
         System.out.println("\n\n\n\n\n");
+        List<String> list = new ArrayList<>();
+        list.add("say");
+        list.add("povedz");
+
         DialogChatbot dialogChatbot = new DialogChatbot("CHADbot","Welcome to the dialogChatbot. We aim to help you create a suitable chatbot for any purpose.");
-        Trigger trigger  = new Trigger(new Response("Say what?","print"),"say");
+        Trigger trigger  = new Trigger(new Response("Say what?","print"),list);
         trigger.addTrigger(new Trigger(new Response("Hello","print"),"hello"));
         dialogChatbot.addTrigger(trigger);
 

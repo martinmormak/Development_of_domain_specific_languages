@@ -7,11 +7,16 @@ public class Trigger {
 
     private final Response triggerResponse;
     private final List<Trigger> triggerList = new ArrayList<>();
-    private final String triggerSequence;
+    private final List<String> keywordList = new ArrayList<>();
 
-    public Trigger(Response response, String triggerSequence) {
+    public Trigger(Response response, String keyword) {
         this.triggerResponse = response;
-        this.triggerSequence = triggerSequence;
+        this.keywordList.add(keyword);
+    }
+
+    public Trigger(Response response, List<String> keywordList) {
+        this.triggerResponse = response;
+        this.keywordList.addAll(keywordList);
     }
 
     public void getResponse(){
@@ -31,8 +36,19 @@ public class Trigger {
         return this.triggerList;
     }
 
-    public String getTriggerSequence(){
-        return this.triggerSequence;
+    public List<String> getTriggerSequenceList(){
+        return this.keywordList;
+    }
+
+    public boolean matchesSequence(String sequence){
+        if(keywordList.isEmpty()) return false;
+        sequence = sequence.toLowerCase();
+
+        for(String keyword : keywordList){
+            if(sequence.contains(keyword.toLowerCase())) return true;
+        }
+
+        return false;
     }
 
 }

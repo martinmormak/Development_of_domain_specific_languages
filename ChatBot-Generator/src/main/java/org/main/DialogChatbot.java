@@ -81,7 +81,7 @@ public class DialogChatbot {
         input = input.toLowerCase();
 
         for (Trigger trigger : triggerList) {
-            if(input.contains(trigger.getTriggerSequence().toLowerCase())){
+            if(trigger.matchesSequence(input)){
 
                 Trigger newTrigger = this.getTrigger(input,trigger.getTriggerList());
 

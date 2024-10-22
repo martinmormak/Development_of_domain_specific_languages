@@ -1,4 +1,4 @@
-package org.main;
+package org.core;
 
 public class Response {
 
@@ -13,7 +13,7 @@ public class Response {
 
     }
 
-    public Response(ActionType action, String responseText) {
+    public Response( String responseText,ActionType action) {
         this.action = action;
         this.responseText = responseText;
     }

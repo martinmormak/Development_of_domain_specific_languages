@@ -1,29 +1,25 @@
-package org.example;
+package org.main;
 
-import org.main.DialogChatbot;
-import org.main.Trigger;
+import org.builder.txtConverter.Converter;
+import org.core.DialogChatbot;
+import org.core.Trigger;
 
 import java.util.List;
 
 
-public class Main {
+public class MainConverter {
     public static void main(String[] args) {
 
         /*
         * TODO:
-        *  1. Implement multiple triggers having same response
-        *  2. Implement multiple syntaxes for our DSL
-        *  3. Create example triggers and responses for testing
+        *  1. Add a way to define welcomeMessage, GoodbyeMessage, noResponseMessage
         * */
 
         List<Trigger> triggers = Converter.convertFileToChatBot("./templates/domain_specific_language.txt");
         DialogChatbot chatbot = new DialogChatbot("Test Bot", "Hello my name is TestBOT","See you next time");
 
-        for (Trigger trigger : triggers) {
-            chatbot.addTrigger(trigger);
-        }
+        for (Trigger trigger : triggers) chatbot.addTrigger(trigger);
 
         chatbot.activateChatbot();
-
     }
 }

@@ -16,6 +16,8 @@ public class MainMethodChaining {
                 response("Hello").
                 trigger(2, "there").
                 response("Hello there").
+                    trigger(1, "joke").
+                    response("nah").
                 exit_chatbot("quit").
             activate();
 

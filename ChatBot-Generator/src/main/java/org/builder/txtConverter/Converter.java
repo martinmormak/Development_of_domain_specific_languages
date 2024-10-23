@@ -74,7 +74,7 @@ public class Converter {
     }
 
     private static boolean isQuitDefineLine(String line) {
-        return line.contains("<") && line.contains(">");
+        return line.contains("<") && line.contains(">") && !line.contains("->");
     }
 
     private static void validateTriggerAndResponse(String triggerSequence, String responseText) {

@@ -18,8 +18,8 @@ public class Main {
         list.add("povedz");
 
         DialogChatbot dialogChatbot = new DialogChatbot("CHADbot","Welcome to the dialogChatbot. We aim to help you create a suitable chatbot for any purpose.");
-        Trigger trigger  = new Trigger(new Response("Say what?","print"),list);
-        trigger.addTrigger(new Trigger(new Response("Hello","print"),"hello"));
+        Trigger trigger  = new Trigger(new Response("Say what?",ActionType.ENGAGE),list);
+        trigger.addTrigger(new Trigger(new Response("<user-defined>",ActionType.PRINT),"hello"));
         dialogChatbot.addTrigger(trigger);
         dialogChatbot.addTrigger(new Trigger(new Response("", ActionType.QUIT),"quit"));
 

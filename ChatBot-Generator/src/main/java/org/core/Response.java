@@ -19,7 +19,7 @@ public class Response {
     }
 
     public void activateResponse(){
-        if(action.equals(ActionType.PRINT)) System.out.println(responseText);
+        if(action != ActionType.QUIT) System.out.println(responseText);
     }
 
     public ActionType getActionType() {

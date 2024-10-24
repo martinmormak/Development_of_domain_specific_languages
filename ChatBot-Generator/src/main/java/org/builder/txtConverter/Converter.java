@@ -12,6 +12,42 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Converter {
+    private static String name;
+    private static String welcomeMessage;
+    private static String goodbyeMessage;
+    private static String noResponseMessage;
+
+    public static String getName() {
+        return name;
+    }
+
+    public static void setName(String name) {
+        Converter.name = name;
+    }
+
+    public static String getNoResponseMessage() {
+        return noResponseMessage;
+    }
+
+    private static void setNoResponseMessage(String noResponseMessage) {
+        Converter.noResponseMessage = noResponseMessage;
+    }
+
+    public static String getGoodbyeMessage() {
+        return goodbyeMessage;
+    }
+
+    private static void setGoodbyeMessage(String goodbyeMessage) {
+        Converter.goodbyeMessage = goodbyeMessage;
+    }
+
+    public static String getWelcomeMessage() {
+        return welcomeMessage;
+    }
+
+    private static void setWelcomeMessage(String welcomeMessage) {
+        Converter.welcomeMessage = welcomeMessage;
+    }
 
     public static List<Trigger> convertFileToChatBot(String pathname){
 
@@ -29,7 +65,10 @@ public class Converter {
 
             Matcher divideTriggerResponseMatcher = divideTriggerResponsePattern.matcher(line);
 
-            if(noSequenceFound(divideTriggerResponseMatcher) && ! isQuitDefineLine(line)) throw new ConverterException("Cannot process line: " + line);
+            if(noSequenceFound(divideTriggerResponseMatcher) && ! isQuitDefineLine(line)) {
+                if (isSpecialLine(line)) continue;
+                throw new ConverterException("Cannot process line: " + line);
+            }
             else if (isQuitDefineLine(line)) {
                 defineQuitTrigger(line, triggerList);
                 continue;
@@ -135,5 +174,34 @@ public class Converter {
         for (String trigger: triggers) listOfTriggers.add(trigger.stripLeading().stripTrailing());
 
         return listOfTriggers;
+    }
+
+    private static boolean isSpecialLine(String line) {
+        Pattern namePattern = Pattern.compile("Name\\s*=", Pattern.CASE_INSENSITIVE);
+        Pattern welcomePattern = Pattern.compile("WelcomeMessage\\s*=", Pattern.CASE_INSENSITIVE);
+        Pattern goodbyePattern = Pattern.compile("GoodbyeMessage\\s*=", Pattern.CASE_INSENSITIVE);
+        Pattern noResponsePattern = Pattern.compile("NoResponseMessage\\s*=", Pattern.CASE_INSENSITIVE);
+        Matcher nameMatcher = namePattern.matcher(line);
+        Matcher welcomeMatcher = welcomePattern.matcher(line);
+        Matcher goodbyeMatcher = goodbyePattern.matcher(line);
+        Matcher noResponseMatcher = noResponsePattern.matcher(line);
+        if (nameMatcher.find()) {
+            if(getName() != null) throw new ConverterException("More that one name found");
+            setName(getResponseText(line, nameMatcher));
+            return true;
+        }else if (welcomeMatcher.find()){
+            if(getWelcomeMessage() != null) throw new ConverterException("More that one welcome message found");
+            setWelcomeMessage(getResponseText(line, welcomeMatcher));
+            return true;
+        }else if (goodbyeMatcher.find()){
+            if(getGoodbyeMessage() != null) throw new ConverterException("More that one goodbye message found");
+            setGoodbyeMessage(getResponseText(line, goodbyeMatcher));
+            return true;
+        }else if (noResponseMatcher.find()){
+            if(getNoResponseMessage() != null) throw new ConverterException("More that one no response message found");
+            setNoResponseMessage(getResponseText(line, noResponseMatcher));
+            return true;
+        }
+        return false;
     }
 }

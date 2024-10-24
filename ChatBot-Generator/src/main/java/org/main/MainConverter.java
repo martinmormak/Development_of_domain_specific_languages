@@ -16,7 +16,12 @@ public class MainConverter {
         * */
 
         List<Trigger> triggers = Converter.convertFileToChatBot("./templates/domain_specific_language.txt");
-        DialogChatbot chatbot = new DialogChatbot("Test Bot", "Hello my name is TestBOT","See you next time");
+        DialogChatbot chatbot = new DialogChatbot(Converter.getName(), Converter.getWelcomeMessage(),Converter.getGoodbyeMessage());
+
+        System.out.println(Converter.getName());
+        System.out.println(Converter.getWelcomeMessage());
+        System.out.println(Converter.getGoodbyeMessage());
+        System.out.println(Converter.getNoResponseMessage());
 
         for (Trigger trigger : triggers) chatbot.addTrigger(trigger);
 

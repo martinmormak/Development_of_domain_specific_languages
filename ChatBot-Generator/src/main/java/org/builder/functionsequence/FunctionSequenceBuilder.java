@@ -10,6 +10,7 @@ import java.util.Collections;
 import java.util.List;
 
 public class FunctionSequenceBuilder {
+
     static private DialogChatbot dialogChatBot;
     static private final List<Trigger> triggerList = new ArrayList<>();
     static private List<Trigger> deepestTriggerList;

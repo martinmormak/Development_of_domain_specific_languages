@@ -53,13 +53,13 @@ public class DialogChatbot {
 
         this.printWelcomeMessage();
 
-        Trigger activeTrigger;
         Scanner input = new Scanner(System.in);
+
+        Trigger activeTrigger;
         String userInput;
 
         do {
-            System.out.print("# ");
-            userInput = input.nextLine();
+            userInput = getUserInput(input);
 
             activeTrigger = this.getTrigger(userInput,triggers);
 
@@ -70,10 +70,29 @@ public class DialogChatbot {
             else if(activeTrigger.getActionType() == ActionType.QUIT) break;
 
             activeTrigger.getResponse();
+            if(activeTrigger.getActionType() == ActionType.ENGAGE) this.engage(input,activeTrigger);
 
         } while (true);
 
         this.printGoodbyeMessage();
+    }
+
+    private void engage(Scanner input,Trigger oldTrigger){
+        if(oldTrigger == null || oldTrigger.getActionType() == null) return;
+
+        String userInput = getUserInput(input);
+
+        Trigger activeTrigger = this.getTrigger(userInput, oldTrigger.getTriggerList());
+
+        if(activeTrigger == null || activeTrigger.getActionType() == null){
+            this.printNoResponseMessage();
+            return;
+        }
+        else if(activeTrigger.getActionType() == ActionType.QUIT) return;
+
+        activeTrigger.getResponse();
+        if(activeTrigger.getActionType() == ActionType.ENGAGE) this.engage(input,activeTrigger);
+
     }
 
     private Trigger getTrigger(String input,List<Trigger> triggerList) {
@@ -81,17 +100,21 @@ public class DialogChatbot {
         input = input.toLowerCase();
 
         for (Trigger trigger : triggerList) {
-            if(trigger.matchesSequence(input)){
 
-                Trigger newTrigger = this.getTrigger(input,trigger.getTriggerList());
+            if(!trigger.matchesSequence(input)) continue;
 
-                if(newTrigger != null) return newTrigger;
-                return trigger;
+            Trigger newTrigger = this.getTrigger(input,trigger.getTriggerList());
 
-            }
+            if(newTrigger != null) return newTrigger;
+            return trigger;
         }
 
         return null;
+    }
+
+    private static String getUserInput(Scanner input) {
+        System.out.print("# ");
+        return input.nextLine();
     }
 
     public void addTrigger(Trigger trigger){

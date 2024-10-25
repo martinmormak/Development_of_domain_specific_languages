@@ -5,17 +5,12 @@ import org.exceptions.FunctionSequenceException;
 import static org.builder.functionsequence.FunctionSequenceBuilder.*;
 
 public class MainFunctionSequence {
-    public static void main(String[] args) throws FunctionSequenceException {
-
-        /*
-        * TODO:
-        *  1. Add noResponseMessage function
-        * */
+    public static void main(String[] args) {
 
         chatBot("FunctionSequenceBot");
         welcomeMessage("Welcome to Function Sequence Bot");
         goodbyeMessage("See you next time!");
-
+        noResponseMessage("Unfortunately, there are no results.");
 
         trigger(0, "joke");
         response("Here is a good one. Do you know how NASA organizes a party? They planet.");

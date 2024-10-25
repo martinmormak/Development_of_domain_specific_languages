@@ -1,6 +1,6 @@
 package org.exceptions;
 
-public class MethodChainingBuilderException  extends RuntimeException{
+public class MethodChainingBuilderException  extends RuntimeException {
 
     public MethodChainingBuilderException(String message){
         super(message);

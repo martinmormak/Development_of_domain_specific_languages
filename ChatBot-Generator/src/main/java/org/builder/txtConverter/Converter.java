@@ -1,5 +1,6 @@
 package org.builder.txtConverter;
 
+import org.core.DialogChatbot;
 import org.exceptions.ConverterException;
 import org.core.ActionType;
 import org.core.Response;
@@ -17,40 +18,7 @@ public class Converter {
     private static String goodbyeMessage;
     private static String noResponseMessage;
 
-    public static String getName() {
-        return name;
-    }
-
-    public static void setName(String name) {
-        Converter.name = name;
-    }
-
-    public static String getNoResponseMessage() {
-        return noResponseMessage;
-    }
-
-    private static void setNoResponseMessage(String noResponseMessage) {
-        Converter.noResponseMessage = noResponseMessage;
-    }
-
-    public static String getGoodbyeMessage() {
-        return goodbyeMessage;
-    }
-
-    private static void setGoodbyeMessage(String goodbyeMessage) {
-        Converter.goodbyeMessage = goodbyeMessage;
-    }
-
-    public static String getWelcomeMessage() {
-        return welcomeMessage;
-    }
-
-    private static void setWelcomeMessage(String welcomeMessage) {
-        Converter.welcomeMessage = welcomeMessage;
-    }
-
-    public static List<Trigger> convertFileToChatBot(String pathname){
-
+    public static DialogChatbot convertFileToChatBot(String pathname){
         Pattern divideTriggerResponsePattern = Pattern.compile("->");
 
         Scanner fileReader = getReader(pathname);
@@ -65,14 +33,10 @@ public class Converter {
 
             Matcher divideTriggerResponseMatcher = divideTriggerResponsePattern.matcher(line);
 
-            if(noSequenceFound(divideTriggerResponseMatcher) && ! isQuitDefineLine(line)) {
-                if (isSpecialLine(line)) continue;
-                throw new ConverterException("Cannot process line: " + line);
-            }
-            else if (isQuitDefineLine(line)) {
-                defineQuitTrigger(line, triggerList);
-                continue;
-            }
+            if (isQuitDefineLine(line, triggerList)) continue;
+            else if (isChatbotParameterLine(line)) continue;
+
+            if(noSequenceFound(divideTriggerResponseMatcher)) throw new ConverterException("Cannot process line: " + line);
 
             String triggerSequence = getTriggersSequence(line, divideTriggerResponseMatcher);
             String responseText = getResponseText(line, divideTriggerResponseMatcher);
@@ -97,8 +61,14 @@ public class Converter {
             triggerStack.push(newTrigger);
         }
 
-        return triggerList;
+        if(name == null) throw new ConverterException("No chatbot name defined");
+
+        DialogChatbot dialogChatbot = new DialogChatbot(name, welcomeMessage, goodbyeMessage, noResponseMessage);
+        dialogChatbot.addTrigger(triggerList);
+
+        return dialogChatbot;
     }
+
 
     private static Trigger getTriggerFromLine(String triggerSequence, String responseText, ActionType actionType) {
         if(hasMultipleTriggers(triggerSequence)) return new Trigger(new Response(responseText, actionType), getListOfTriggers(triggerSequence)) ;
@@ -112,8 +82,12 @@ public class Converter {
         triggerList.add(getTriggerFromLine(subLine, "", ActionType.QUIT));
     }
 
-    private static boolean isQuitDefineLine(String line) {
-        return line.contains("<") && line.contains(">") && !line.contains("->");
+    private static boolean isQuitDefineLine(String line, List<Trigger> triggerList) {
+        if( !line.contains("<") || !line.contains(">") || line.contains("->")) return false;
+
+        defineQuitTrigger(line, triggerList);
+
+        return true;
     }
 
     private static void validateTriggerAndResponse(String triggerSequence, String responseText) {
@@ -176,32 +150,57 @@ public class Converter {
         return listOfTriggers;
     }
 
-    private static boolean isSpecialLine(String line) {
+
+    private static boolean isChatbotParameterLine(String line) {
+        if(line.contains("->")) return false;
+
+
         Pattern namePattern = Pattern.compile("Name\\s*=", Pattern.CASE_INSENSITIVE);
-        Pattern welcomePattern = Pattern.compile("WelcomeMessage\\s*=", Pattern.CASE_INSENSITIVE);
-        Pattern goodbyePattern = Pattern.compile("GoodbyeMessage\\s*=", Pattern.CASE_INSENSITIVE);
-        Pattern noResponsePattern = Pattern.compile("NoResponseMessage\\s*=", Pattern.CASE_INSENSITIVE);
         Matcher nameMatcher = namePattern.matcher(line);
+        if (nameMatcher.find()) return setName(getResponseText(line, nameMatcher));
+
+        Pattern welcomePattern = Pattern.compile("WelcomeMessage\\s*=", Pattern.CASE_INSENSITIVE);
         Matcher welcomeMatcher = welcomePattern.matcher(line);
+        if (welcomeMatcher.find()) return setWelcomeMessage(getResponseText(line, welcomeMatcher));
+
+        Pattern goodbyePattern = Pattern.compile("GoodbyeMessage\\s*=", Pattern.CASE_INSENSITIVE);
         Matcher goodbyeMatcher = goodbyePattern.matcher(line);
+        if (goodbyeMatcher.find()) return setGoodbyeMessage(getResponseText(line, goodbyeMatcher));
+
+        Pattern noResponsePattern = Pattern.compile("NoResponseMessage\\s*=", Pattern.CASE_INSENSITIVE);
         Matcher noResponseMatcher = noResponsePattern.matcher(line);
-        if (nameMatcher.find()) {
-            if(getName() != null) throw new ConverterException("More that one name found");
-            setName(getResponseText(line, nameMatcher));
-            return true;
-        }else if (welcomeMatcher.find()){
-            if(getWelcomeMessage() != null) throw new ConverterException("More that one welcome message found");
-            setWelcomeMessage(getResponseText(line, welcomeMatcher));
-            return true;
-        }else if (goodbyeMatcher.find()){
-            if(getGoodbyeMessage() != null) throw new ConverterException("More that one goodbye message found");
-            setGoodbyeMessage(getResponseText(line, goodbyeMatcher));
-            return true;
-        }else if (noResponseMatcher.find()){
-            if(getNoResponseMessage() != null) throw new ConverterException("More that one no response message found");
-            setNoResponseMessage(getResponseText(line, noResponseMatcher));
-            return true;
-        }
+        if (noResponseMatcher.find()) return setNoResponseMessage(getResponseText(line, noResponseMatcher));
+
         return false;
     }
+
+    private static boolean setName(String name) {
+        if(name == null) throw new ConverterException("Chatbot name already defined");
+
+        Converter.name = name;
+        return true;
+    }
+
+    private static boolean setNoResponseMessage(String noResponseMessage) {
+        if(noResponseMessage == null) throw new ConverterException("No response message already defined");
+
+        Converter.noResponseMessage = noResponseMessage;
+        return true;
+    }
+
+    private static boolean setGoodbyeMessage(String goodbyeMessage) {
+        if(goodbyeMessage == null) throw new ConverterException("Goodbye message already defined");
+
+        Converter.goodbyeMessage = goodbyeMessage;
+        return true;
+    }
+
+    private static boolean setWelcomeMessage(String welcomeMessage) {
+        if(welcomeMessage == null) throw new ConverterException("Welcome message already defined");
+
+        Converter.welcomeMessage = welcomeMessage;
+        return true;
+    }
+
+
 }

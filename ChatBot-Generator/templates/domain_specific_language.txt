@@ -1,5 +1,5 @@
 name = ChatBot
-welcomeMessage = Welcome at this ChatBot
+welcomeMessage = Welcome to ChatBot
 goodbyeMessage = See you later
 noResponseMessage = This question is beyond my limit of knowledge
 

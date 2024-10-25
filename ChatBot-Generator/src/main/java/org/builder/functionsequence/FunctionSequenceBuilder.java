@@ -13,7 +13,7 @@ public class FunctionSequenceBuilder {
 
     static private DialogChatbot dialogChatBot;
     static private final List<Trigger> triggerList = new ArrayList<>();
-    static private List<Trigger> deepestTriggerList;
+    static private List<Trigger> listWhereTriggerIsAdded;
     static private final List<String> keywordsList = new ArrayList<>();
     static private int level = -1;
     static private boolean quitAdded = false;
@@ -34,15 +34,16 @@ public class FunctionSequenceBuilder {
             throw new FunctionSequenceException("Depth is not defined!");
         if (!keywordsList.isEmpty())
             throw new FunctionSequenceException("Previous trigger was not mapped to response!");
+
         Collections.addAll(keywordsList,keywords);
     }
 
     public static void response(String responseText) {
         if (keywordsList.isEmpty())
-            throw new FunctionSequenceException("There is no trigger to map the response!");
+            throw new FunctionSequenceException("There is no trigger for mapping the response!");
 
         Response response = new Response(responseText, "PRINT");
-        deepestTriggerList.add(new Trigger(response, keywordsList));
+        listWhereTriggerIsAdded.add(new Trigger(response, keywordsList));
 
         keywordsList.clear();
     }
@@ -87,7 +88,7 @@ public class FunctionSequenceBuilder {
         dialogChatBot.activateChatbot();
     }
 
-    private static Trigger getLast(List<Trigger> triggerList) {
+    private static Trigger getLastTrigger(List<Trigger> triggerList) {
         return triggerList.get(triggerList.size() - 1);
     }
 
@@ -97,9 +98,10 @@ public class FunctionSequenceBuilder {
         for (int curLevel = 0; curLevel < level; curLevel++) {
             if (triggers.isEmpty())
                 throw new FunctionSequenceException("Invalid depth!");
-            triggers = getLast(triggers).getTriggerList();
+
+            triggers = getLastTrigger(triggers).getTriggerList();
         }
 
-        deepestTriggerList = triggers;
+        listWhereTriggerIsAdded = triggers;
     }
 }

@@ -2,11 +2,15 @@
 
 ## Abstraktná syntax
 
-Doménový model jazyka je vyjadrený pomocou [UML diagramu tried]().
+Doménový model jazyka je vyjadrený pomocou nižšie uvedeného UML diagramu tried.
+
+![DSL UML diagram tried](diagram.png)
 
 Formálna definícia jazyka pomocou BNF:
 
-Definovanie chatbota: 
+**Definovanie chatbota:** Dialógový chatbot (DialogChatbot) má nadefinované rôzne kombinácie slov (Trigger), ktoré porovnáva so vstupom od používateľa. K týmto kombináciam sú priradené odpovede (Response). Každá odpoveď má svoj typ (ActionType), ktorý definuje reakciu chatbota na danú kombináciu slov.
+
+**Konverzácia s chatbotom:** Konverzácia začína úvodnou hláškou/pozdravom od chatbota. Používateľ posiela správy, na ktoré chatbot reaguje odpoveďou alebou akciou.
 
 
 <!-- ## Getting started

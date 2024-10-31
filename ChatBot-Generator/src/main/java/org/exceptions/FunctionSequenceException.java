@@ -1,6 +1,6 @@
-package org.builder.functionsequence;
+package org.exceptions;
 
-public class FunctionSequenceException extends Exception{
+public class FunctionSequenceException extends RuntimeException {
     public FunctionSequenceException(String message, Throwable throwable) {
         super(message, throwable);
     }

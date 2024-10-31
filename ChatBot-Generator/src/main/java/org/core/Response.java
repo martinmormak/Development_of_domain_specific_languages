@@ -1,4 +1,4 @@
-package org.main;
+package org.core;
 
 public class Response {
 
@@ -13,13 +13,13 @@ public class Response {
 
     }
 
-    public Response(ActionType action, String responseText) {
+    public Response( String responseText,ActionType action) {
         this.action = action;
         this.responseText = responseText;
     }
 
     public void activateResponse(){
-        if(action.equals(ActionType.PRINT)) System.out.println(responseText);
+        if(action != ActionType.QUIT) System.out.println(responseText);
     }
 
     public ActionType getActionType() {

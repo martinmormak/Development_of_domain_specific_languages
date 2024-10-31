@@ -1,4 +1,4 @@
-package org.main;
+package org.core;
 
 public enum ActionType {
     PRINT,

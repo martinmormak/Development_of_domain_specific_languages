@@ -1,63 +1,105 @@
 package org.builder.functionsequence;
 
-import org.main.DialogChatbot;
-import org.main.Response;
-import org.main.Trigger;
+import org.exceptions.FunctionSequenceException;
+import org.core.DialogChatbot;
+import org.core.Response;
+import org.core.Trigger;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 public class FunctionSequenceBuilder {
-    final private DialogChatbot dialogChatbot;
 
-    final private List<Trigger> triggerList;
+    static private DialogChatbot dialogChatBot;
+    static private final List<Trigger> triggerList = new ArrayList<>();
+    static private List<Trigger> deepestTriggerList;
+    static private final List<String> keywordsList = new ArrayList<>();
+    static private int level = -1;
+    static private boolean quitAdded = false;
 
-    final private List<String> keywordsList;
+    public static void trigger(int level, String... keywords) {
+        if (level < 0)
+            throw new FunctionSequenceException("Depth cannot be smaller than zero!");
+        else if (!keywordsList.isEmpty())
+            throw new FunctionSequenceException("Previous trigger was not mapped to response!");
 
-    private int level;
-
-    FunctionSequenceBuilder(DialogChatbot dialogChatbot) {
-        this.dialogChatbot = dialogChatbot;
-
-        this.triggerList = new ArrayList<>();
-        this.keywordsList = new ArrayList<>();
-
- }
-
-    public void trigger(String... keywords) {
-        this.keywordsList.clear();
-        Collections.addAll(this.keywordsList, keywords);
+        FunctionSequenceBuilder.level = level;
+        Collections.addAll(keywordsList, keywords);
+        validateDepth();
     }
 
-    public void nested_trigger(String ...keywords) {
-
+    public static void trigger(String... keywords) {
+        if (level == -1)
+            throw new FunctionSequenceException("Depth is not defined!");
+        if (!keywordsList.isEmpty())
+            throw new FunctionSequenceException("Previous trigger was not mapped to response!");
+        Collections.addAll(keywordsList,keywords);
     }
 
-    public void response(String responseText) throws FunctionSequenceException {
-        if (this.keywordsList.isEmpty()) {
+    public static void response(String responseText) {
+        if (keywordsList.isEmpty())
             throw new FunctionSequenceException("There is no trigger to map the response!");
+
+        Response response = new Response(responseText, "PRINT");
+        deepestTriggerList.add(new Trigger(response, keywordsList));
+
+        keywordsList.clear();
+    }
+
+    public static void chatBot(String name) {
+        dialogChatBot = new DialogChatbot(name);
+    }
+
+    public static void welcomeMessage(String message) {
+        if (dialogChatBot == null)
+            throw new FunctionSequenceException("Chat-bot is not declared!");
+
+        dialogChatBot.setWelcomeMessage(message);
+    }
+
+    public static void goodbyeMessage(String message) {
+        if (dialogChatBot == null)
+            throw new FunctionSequenceException("Chat-bot is not declared!");
+
+        dialogChatBot.setGoodbyeMessage(message);
+    }
+
+    public static void noResponseMessage(String message) {
+        if (dialogChatBot == null)
+            throw new FunctionSequenceException("Chat-bot is not declared!");
+
+        dialogChatBot.setNoResponseMessage(message);
+    }
+
+    public static void quit(String message) {
+        triggerList.add(new Trigger(new Response("", "QUIT"), message));
+        quitAdded = true;
+    }
+
+    public static void initializeChatBot() {
+        if (dialogChatBot == null)
+            throw new FunctionSequenceException("Chat-bot is not declared!");
+        else if (!quitAdded)
+            throw new FunctionSequenceException("There is no command for quitting!");
+
+        dialogChatBot.addTrigger(triggerList);
+        dialogChatBot.activateChatbot();
+    }
+
+    private static Trigger getLast(List<Trigger> triggerList) {
+        return triggerList.get(triggerList.size() - 1);
+    }
+
+    private static void validateDepth() {
+        List<Trigger> triggers = triggerList;
+
+        for (int curLevel = 0; curLevel < level; curLevel++) {
+            if (triggers.isEmpty())
+                throw new FunctionSequenceException("Invalid depth!");
+            triggers = getLast(triggers).getTriggerList();
         }
 
-        Response response = new Response(responseText, "");
-        triggerList.add(new Trigger(response, this.keywordsList));
+        deepestTriggerList = triggers;
     }
-
-
 }
-
-
-/*
-
-trigger('a', 'b');
-response('response1');
-    nested_trigger('c');
-    response('response2');
-        nested_trigger('d');
-        response('response3');
-    trigger('d');
-    response('response4');
-trigger('z');
-response('response5')
-
- */

@@ -7,10 +7,42 @@ Doménový model jazyka je vyjadrený pomocou nižšie uvedeného UML diagramu t
 ![DSL UML diagram tried](diagram.png)
 
 Formálna definícia jazyka pomocou BNF:
+```
+    Chatbot -> Name Intro Outro Trigger+
+    Trigger -> Keyword+ Trigger* Response
+    Keyword -> string
+    Response -> string ActionType
+    ActionType -> string
+    Name -> string
+    Intro -> string
+    Outro -> string 
+```
 
-**Definovanie chatbota:** Dialógový chatbot (DialogChatbot) má nadefinované rôzne kombinácie slov (Trigger), ktoré porovnáva so vstupom od používateľa. K týmto kombináciam sú priradené odpovede (Response). Každá odpoveď má svoj typ (ActionType), ktorý definuje reakciu chatbota na danú kombináciu slov.
+**Definovanie chatbota:** Dialógový chatbot (DialogChatbot) má nadefinované rôzne kombinácie slov/ (Trigger), ktoré porovnáva so vstupom od používateľa. K týmto kombináciam sú priradené odpovede (Response). Každá odpoveď má svoj typ (ActionType), ktorý definuje reakciu chatbota na danú kombináciu slov.
 
 **Konverzácia s chatbotom:** Konverzácia začína úvodnou hláškou/pozdravom od chatbota. Používateľ posiela správy, na ktoré chatbot reaguje odpoveďou alebou akciou.
+
+## Validácia
+
+Overenie správnosti jazyka je implementované v každej triede v priečinku `builder`. Triedy overujú nasledovné podmienky:
+- k vytvorenému triggeru bola vytvorená aj odpoveď
+- jazyk obsahuje trigger na ukončenie chatbota
+- správnosť hĺbky triggerov
+
+
+## Konkrétna syntax
+
+Konkrétna syntax jazyka bola implementovaná pomocou hostiteľského jazyka Java.
+
+### Interný doménovo-špecifický jazyk
+
+Jazyk bol definovaný pomocou niekoľkých vzorov.
+
+|        Vzor       |    Trieda    |   Ukážka   | 
+| :---------------- | :----------- | :--------- | 
+| Function Sequence | [FunctionSequenceBuilder](src/main/java/org/builder/functionsequence/FunctionSequenceBuilder.java)|[MainFunctionSequence](src/main/java/org/main/MainFunctionSequence.java)|
+
+
 
 
 <!-- ## Getting started

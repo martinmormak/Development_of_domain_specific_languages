@@ -56,7 +56,7 @@ public class MethodChainingBuilder {
     public MethodChainingBuilder trigger(int depth, String... keywordList) {
 
         if (!this.keywordList.isEmpty()) throw new MethodChainingBuilderException("Response to previous trigger is missing!");
-        else if (depth < 1) throw new MethodChainingBuilderException("Depth must be greater than 0!");
+        else if (depth < 0) throw new MethodChainingBuilderException("Depth must be at least 0");
         else if (depth > findDepth()) throw new MethodChainingBuilderException("Invalid depth!");
 
         this.depth = depth;
@@ -69,9 +69,21 @@ public class MethodChainingBuilder {
 
     }
 
+    public MethodChainingBuilder trigger(String... keywordList) {
+
+        if (!this.keywordList.isEmpty()) throw new MethodChainingBuilderException("Response to previous trigger is missing!");
+
+        Collections.addAll(this.keywordList, keywordList);
+
+        if (this.keywordList.isEmpty()) throw new MethodChainingBuilderException("Keyword list cannot be empty!");
+
+        return this;
+
+    }
+
     public MethodChainingBuilder exit_chatbot(String... keywordList) {
 
-        this.depth = 1;
+        this.depth = 0;
 
         Collections.addAll(this.keywordList, keywordList);
 
@@ -90,7 +102,7 @@ public class MethodChainingBuilder {
         if (this.keywordList.isEmpty()) throw new MethodChainingBuilderException("Trigger function must be called first!");
 
         List<Trigger> buildTriggerList = triggers;
-        for (int level = 1; level < depth; level++) {
+        for (int level = 0; level < depth; level++) {
             buildTriggerList = buildTriggerList.get(buildTriggerList.size() - 1).getTriggerList();
         }
 
@@ -102,7 +114,7 @@ public class MethodChainingBuilder {
     }
 
     private int findDepth() {
-        int depthIndex = 1;
+        int depthIndex = 0;
         List<Trigger> buildTriggerList = triggers;
         while (!buildTriggerList.isEmpty()) {
             buildTriggerList = buildTriggerList.get(buildTriggerList.size() - 1).getTriggerList();

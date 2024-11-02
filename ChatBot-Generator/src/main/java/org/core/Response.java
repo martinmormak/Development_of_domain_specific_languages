@@ -18,6 +18,12 @@ public class Response {
         this.responseText = responseText;
     }
 
+    public Response(ActionType action) {
+        if(action != ActionType.QUIT) throw new IllegalArgumentException("Invalid action");
+        this.action = action;
+        this.responseText = "";
+    }
+
     public void activateResponse(){
         if(action != ActionType.QUIT) System.out.println(responseText);
     }

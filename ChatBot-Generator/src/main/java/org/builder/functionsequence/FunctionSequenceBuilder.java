@@ -1,5 +1,6 @@
 package org.builder.functionsequence;
 
+import org.core.ActionType;
 import org.exceptions.FunctionSequenceException;
 import org.core.DialogChatbot;
 import org.core.Response;
@@ -41,7 +42,7 @@ public class FunctionSequenceBuilder {
         if (keywordsList.isEmpty())
             throw new FunctionSequenceException("There is no trigger to map the response!");
 
-        Response response = new Response(responseText, "PRINT");
+        Response response = new Response(responseText, ActionType.PRINT);
         deepestTriggerList.add(new Trigger(response, keywordsList));
 
         keywordsList.clear();
@@ -73,7 +74,7 @@ public class FunctionSequenceBuilder {
     }
 
     public static void quit(String message) {
-        triggerList.add(new Trigger(new Response("", "QUIT"), message));
+        triggerList.add(new Trigger(new Response(ActionType.QUIT), message));
         quitAdded = true;
     }
 

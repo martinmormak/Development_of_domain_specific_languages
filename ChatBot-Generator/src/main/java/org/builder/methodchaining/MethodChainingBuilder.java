@@ -77,7 +77,7 @@ public class MethodChainingBuilder {
 
         if (this.keywordList.isEmpty()) throw new IllegalArgumentException("Keyword list cannot be empty!");
 
-        triggers.add(new Trigger(new Response("", ActionType.QUIT), this.keywordList));
+        triggers.add(new Trigger(new Response(ActionType.QUIT), this.keywordList));
 
         this.keywordList = null;
         quitFunction = true;

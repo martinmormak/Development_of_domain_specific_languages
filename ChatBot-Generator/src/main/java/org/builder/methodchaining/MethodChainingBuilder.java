@@ -30,7 +30,7 @@ public class MethodChainingBuilder {
 
 
     public MethodChainingBuilder welcome_message(String message) {
-        if (this.dialogChatbot == null) throw new MethodChainingBuilderException("Call chatbot naming function first");
+        if (this.dialogChatbot == null) throw new MethodChainingBuilderException("Call chat-bot naming function first");
 
         this.dialogChatbot.setWelcomeMessage(message);
 
@@ -38,7 +38,7 @@ public class MethodChainingBuilder {
     }
 
     public MethodChainingBuilder goodbye_message(String message) {
-        if (this.dialogChatbot == null) throw new MethodChainingBuilderException("Call chatbot naming function first");
+        if (this.dialogChatbot == null) throw new MethodChainingBuilderException("Call chat-bot naming function first");
 
         this.dialogChatbot.setGoodbyeMessage(message);
 
@@ -46,7 +46,7 @@ public class MethodChainingBuilder {
     }
 
     public MethodChainingBuilder no_response_message(String message) {
-        if (this.dialogChatbot == null) throw new MethodChainingBuilderException("Call chatbot naming function first");
+        if (this.dialogChatbot == null) throw new MethodChainingBuilderException("Call chat-bot naming function first");
 
         this.dialogChatbot.setNoResponseMessage(message);
 
@@ -55,15 +55,15 @@ public class MethodChainingBuilder {
 
     public MethodChainingBuilder trigger(int depth, String... keywordList) {
 
-        if (!this.keywordList.isEmpty()) throw new MethodChainingBuilderException("Response to previous trigger missing");
-        else if (depth < 1) throw new MethodChainingBuilderException("Depth must be greater than 0");
-        else if (depth > findDepth()) throw new MethodChainingBuilderException("Invalid depth");
+        if (!this.keywordList.isEmpty()) throw new MethodChainingBuilderException("Response to previous trigger is missing!");
+        else if (depth < 1) throw new MethodChainingBuilderException("Depth must be greater than 0!");
+        else if (depth > findDepth()) throw new MethodChainingBuilderException("Invalid depth!");
 
         this.depth = depth;
 
         Collections.addAll(this.keywordList, keywordList);
 
-        if (this.keywordList.isEmpty()) throw new MethodChainingBuilderException("Keyword list cannot be empty");
+        if (this.keywordList.isEmpty()) throw new MethodChainingBuilderException("Keyword list cannot be empty!");
 
         return this;
 
@@ -75,7 +75,7 @@ public class MethodChainingBuilder {
 
         Collections.addAll(this.keywordList, keywordList);
 
-        if (this.keywordList.isEmpty()) throw new IllegalArgumentException("Keyword list cannot be empty");
+        if (this.keywordList.isEmpty()) throw new IllegalArgumentException("Keyword list cannot be empty!");
 
         triggers.add(new Trigger(new Response("", ActionType.QUIT), this.keywordList));
 
@@ -87,7 +87,7 @@ public class MethodChainingBuilder {
 
 
     public MethodChainingBuilder response(String response) {
-        if (this.keywordList.isEmpty()) throw new MethodChainingBuilderException("Trigger function must be called first");
+        if (this.keywordList.isEmpty()) throw new MethodChainingBuilderException("Trigger function must be called first!");
 
         List<Trigger> buildTriggerList = triggers;
         for (int level = 1; level < depth; level++) {
@@ -114,8 +114,8 @@ public class MethodChainingBuilder {
 
     public MethodChainingBuilder get() {
 
-        if (this.dialogChatbot == null) throw new MethodChainingBuilderException("Chatbot not initiated");
-        else if (!quitFunction) throw new MethodChainingBuilderException("Chatbot does not have a quit trigger");
+        if (this.dialogChatbot == null) throw new MethodChainingBuilderException("Chat-bot was not initiated!");
+        else if (!quitFunction) throw new MethodChainingBuilderException("Chat-bot does not have a quit trigger!");
 
         dialogChatbot.addTrigger(triggers);
         return this;

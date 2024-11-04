@@ -32,11 +32,9 @@ Overenie správnosti vety je implementované v každej triede v priečinku `buil
 
 ## Konkrétna syntax
 
-Na implementáciu konkrétnej syntaxe bola ako hostiteľský jazyk použitá Java.
-
 ### Interný doménovo-špecifický jazyk
 
-Konkrétna syntax bola implementovaná podľa niekoľkých vzorov.
+Na implementáciu interného DSL bola ako hostiteľský jazyk použitá Java. Implementácia bola urobená podľa niekoľkých vzorov.
 
 |        Vzor       |    Trieda    |   Ukážka   | 
 | :---------------- | :----------- | :--------- | 

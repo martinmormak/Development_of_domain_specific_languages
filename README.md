@@ -8,8 +8,8 @@ Doménový model jazyka je vyjadrený pomocou nižšie uvedeného UML diagramu t
 
 Formálna definícia jazyka pomocou EBNF:
 ```
-    Chatbot -> Name Intro Outro Trigger+
-    Trigger -> Keyword+ Trigger* Response
+    Chatbot -> Name Intro Outro TriggerResponseMapper+
+    TriggerResponseMapper -> Keyword+ TriggerResponseMapper* Response
     Keyword -> string
     Response -> string ActionType
     ActionType -> string
@@ -18,16 +18,16 @@ Formálna definícia jazyka pomocou EBNF:
     Outro -> string 
 ```
 
-**Definovanie chatbota:** Dialógový chatbot (DialogChatbot) má nadefinované rôzne kombinácie kľúčových slov (Trigger), ktoré porovnáva so vstupom od používateľa. K týmto kombináciám sú priradené odpovede (Response). Každá odpoveď má svoj typ (ActionType), ktorý opisuje reakciu chatbota na danú kombináciu slov.
+**Definovanie chatbota:** Dialógový chatbot (DialogChatbot) má nadefinované rôzne kombinácie kľúčových slov (TriggerResponseMapper), ktoré porovnáva so vstupom od používateľa. K týmto kombináciám sú priradené odpovede (Response). Každá odpoveď má svoj typ (ActionType), ktorý opisuje reakciu chatbota na danú kombináciu slov.
 
 **Konverzácia s chatbotom:** Konverzácia začína úvodnou hláškou/pozdravom od chatbota. Používateľ posiela správy, na ktoré chatbot reaguje príslušnou akciou.
 
 ## Validácia
 
 Overenie správnosti vety je implementované v každej triede v priečinku `builder`. Triedy overujú nasledovné podmienky:
-- k vytvorenému triggeru bola vytvorená aj odpoveď
-- jazyk obsahuje trigger na ukončenie chatbota
-- správnosť hĺbky triggerov
+- k vytvoreným kľúčovým slovám bola vytvorená aj odpoveď
+- jazyk obsahuje kľúčové slovo na ukončenie chatbota
+- správnosť hĺbky kľúčových slov
 
 
 ## Konkrétna syntax

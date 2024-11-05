@@ -23,11 +23,11 @@ public class Main {
         dialogChatbot.addTrigger(trigger);
         dialogChatbot.addTrigger(new Trigger(new Response( ActionType.QUIT),"quit"));
 
-        Trigger VD_SJ = new Trigger(new Response("Vývoj doménovo špefických jazykov je predmet na druhom stupni vysokoškolského štúdia v obore informatika na TUKE.","print"),"vdsj");
-        VD_SJ.addTrigger(new Trigger(new Response("Počas semestra sú štyri odvzdania vašeho projektu a každé odovzdanie je za 10 bodov.","print"),"body"));
+        Trigger VD_SJ = new Trigger(new Response("Vývoj doménovo špefických jazykov je predmet na druhom stupni vysokoškolského štúdia v obore informatika na TUKE.",ActionType.PRINT),"vdsj");
+        VD_SJ.addTrigger(new Trigger(new Response("Počas semestra sú štyri odvzdania vašeho projektu a každé odovzdanie je za 10 bodov.",ActionType.PRINT),"body"));
         dialogChatbot.addTrigger(VD_SJ);
 
-        Trigger help = new Trigger(new Response("Try asking some questions about VDSJ or make me say Hello","print"),"help");
+        Trigger help = new Trigger(new Response("Try asking some questions about VDSJ or make me say Hello",ActionType.PRINT),"help");
         dialogChatbot.addTrigger(help);
 
         dialogChatbot.activateChatbot();

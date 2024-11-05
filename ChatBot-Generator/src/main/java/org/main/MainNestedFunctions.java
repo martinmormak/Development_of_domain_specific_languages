@@ -1,7 +1,7 @@
 package org.main;
 
-import java.util.Arrays;
-import java.util.List;
+import org.core.ActionType;
+
 
 import static org.builder.nestedfunctions.NestedFunctionsBuilder.*;
 
@@ -50,7 +50,7 @@ public class MainNestedFunctions {
                 )
             ),
             trigger("quit",
-            response("Goodbye", "QUIT")
+            response("Goodbye", ActionType.QUIT)
             )
         );
 

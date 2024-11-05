@@ -1,5 +1,6 @@
 package org.builder.nestedfunctions;
 
+import org.core.ActionType;
 import org.core.DialogChatbot;
 import org.core.Response;
 import org.core.Trigger;
@@ -46,14 +47,14 @@ public class NestedFunctionsBuilder {
     }
 
     public static Response response(String message) {
-        return new Response(message, "PRINT");
+        return new Response(message, ActionType.PRINT);
     }
 
-    public static Response response(String message, String action) {
-        if (action.equals("QUIT"))
+    public static Response response(String message, ActionType actionType) {
+        if (actionType == ActionType.QUIT)
             quitAdded = true;
 
-        return new Response(message, action);
+        return new Response(message, actionType);
     }
 
     public static void activateChatbot() {

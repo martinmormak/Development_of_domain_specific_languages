@@ -4,7 +4,7 @@ import org.core.DialogChatbot;
 import org.exceptions.ConverterException;
 import org.core.ActionType;
 import org.core.Response;
-import org.core.Trigger;
+import org.core.TriggerResponseMapper;
 
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -23,8 +23,8 @@ public class Converter {
 
         Scanner fileReader = getReader(pathname);
 
-        Stack<Trigger> triggerStack = new Stack<>();
-        List<Trigger> triggerList = new ArrayList<>();
+        Stack<TriggerResponseMapper> triggerResponseMapperStack = new Stack<>();
+        List<TriggerResponseMapper> triggerResponseMapperList = new ArrayList<>();
 
         while (fileReader.hasNextLine()) {
 
@@ -33,7 +33,7 @@ public class Converter {
 
             Matcher divideTriggerResponseMatcher = divideTriggerResponsePattern.matcher(line);
 
-            if (isQuitDefineLine(line, triggerList)) continue;
+            if (isQuitDefineLine(line, triggerResponseMapperList)) continue;
             else if (isChatbotParameterLine(line)) continue;
 
             if(noSequenceFound(divideTriggerResponseMatcher)) throw new ConverterException("Cannot process line: " + line);
@@ -46,46 +46,46 @@ public class Converter {
             int nestingLevel = getNestingLevel(triggerSequence);
             triggerSequence = getTrigger(triggerSequence, nestingLevel);
 
-            Trigger newTrigger = getTriggerFromLine(triggerSequence, responseText, ActionType.PRINT);
-            Trigger parentTrigger = null;
+            TriggerResponseMapper newTriggerResponseMapper = getTriggerFromLine(triggerSequence, responseText, ActionType.PRINT);
+            TriggerResponseMapper parentTriggerResponseMapper = null;
 
             // Remove triggers that are deeper nested than newTrigger
-            while (triggerStack.size() >= nestingLevel && !triggerStack.isEmpty()) parentTrigger = triggerStack.pop();
+            while (triggerResponseMapperStack.size() >= nestingLevel && !triggerResponseMapperStack.isEmpty()) parentTriggerResponseMapper = triggerResponseMapperStack.pop();
 
-            if(nestingLevel == 0) triggerList.add(newTrigger);
-            else if( parentTrigger != null ) {
-                parentTrigger.addTrigger(newTrigger);
-                triggerStack.push(parentTrigger);
+            if(nestingLevel == 0) triggerResponseMapperList.add(newTriggerResponseMapper);
+            else if( parentTriggerResponseMapper != null ) {
+                parentTriggerResponseMapper.addMapper(newTriggerResponseMapper);
+                triggerResponseMapperStack.push(parentTriggerResponseMapper);
             }
 
-            triggerStack.push(newTrigger);
+            triggerResponseMapperStack.push(newTriggerResponseMapper);
         }
 
         if(name == null) throw new ConverterException("No chatbot name defined");
 
         DialogChatbot dialogChatbot = new DialogChatbot(name, welcomeMessage, goodbyeMessage, noResponseMessage);
-        dialogChatbot.addTrigger(triggerList);
+        dialogChatbot.addTrigger(triggerResponseMapperList);
 
         return dialogChatbot;
     }
 
 
-    private static Trigger getTriggerFromLine(String triggerSequence, String responseText, ActionType actionType) {
-        if(hasMultipleTriggers(triggerSequence)) return new Trigger(new Response(responseText, actionType), getListOfTriggers(triggerSequence)) ;
+    private static TriggerResponseMapper getTriggerFromLine(String triggerSequence, String responseText, ActionType actionType) {
+        if(hasMultipleTriggers(triggerSequence)) return new TriggerResponseMapper(new Response(responseText, actionType), getListOfTriggers(triggerSequence)) ;
 
-        return new Trigger(new Response(responseText, actionType), triggerSequence);
+        return new TriggerResponseMapper(new Response(responseText, actionType), triggerSequence);
     }
 
-    private static void defineQuitTrigger(String line, List<Trigger> triggerList) {
+    private static void defineQuitTrigger(String line, List<TriggerResponseMapper> triggerResponseMapperList) {
         String subLine = line.substring(line.indexOf("<") + 1, line.indexOf(">"));
 
-        triggerList.add(getTriggerFromLine(subLine, "", ActionType.QUIT));
+        triggerResponseMapperList.add(getTriggerFromLine(subLine, "", ActionType.QUIT));
     }
 
-    private static boolean isQuitDefineLine(String line, List<Trigger> triggerList) {
+    private static boolean isQuitDefineLine(String line, List<TriggerResponseMapper> triggerResponseMapperList) {
         if( !line.contains("<") || !line.contains(">") || line.contains("->")) return false;
 
-        defineQuitTrigger(line, triggerList);
+        defineQuitTrigger(line, triggerResponseMapperList);
 
         return true;
     }

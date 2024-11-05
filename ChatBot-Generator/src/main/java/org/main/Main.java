@@ -4,7 +4,7 @@ package org.main;
 import org.core.ActionType;
 import org.core.DialogChatbot;
 import org.core.Response;
-import org.core.Trigger;
+import org.core.TriggerResponseMapper;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,16 +18,16 @@ public class Main {
         list.add("povedz");
 
         DialogChatbot dialogChatbot = new DialogChatbot("CHADbot","Welcome to the dialogChatbot. We aim to help you create a suitable chatbot for any purpose.");
-        Trigger trigger  = new Trigger(new Response("Say what?",ActionType.ENGAGE),list);
-        trigger.addTrigger(new Trigger(new Response("<user-defined>",ActionType.PRINT),"hello"));
-        dialogChatbot.addTrigger(trigger);
-        dialogChatbot.addTrigger(new Trigger(new Response("", ActionType.QUIT),"quit"));
+        TriggerResponseMapper triggerResponseMapper = new TriggerResponseMapper(new Response("Say what?",ActionType.ENGAGE),list);
+        triggerResponseMapper.addMapper(new TriggerResponseMapper(new Response("Hello there",ActionType.PRINT),"hello"));
+        dialogChatbot.addTrigger(triggerResponseMapper);
+        dialogChatbot.addTrigger(new TriggerResponseMapper(new Response( ActionType.QUIT),"quit"));
 
-        Trigger VD_SJ = new Trigger(new Response("Vývoj doménovo špefických jazykov je predmet na druhom stupni vysokoškolského štúdia v obore informatika na TUKE.","print"),"vdsj");
-        VD_SJ.addTrigger(new Trigger(new Response("Počas semestra sú štyri odvzdania vašeho projektu a každé odovzdanie je za 10 bodov.","print"),"body"));
+        TriggerResponseMapper VD_SJ = new TriggerResponseMapper(new Response("Vývoj doménovo špefických jazykov je predmet na druhom stupni vysokoškolského štúdia v obore informatika na TUKE.",ActionType.PRINT),"vdsj");
+        VD_SJ.addMapper(new TriggerResponseMapper(new Response("Počas semestra sú štyri odvzdania vašeho projektu a každé odovzdanie je za 10 bodov.",ActionType.PRINT),"body"));
         dialogChatbot.addTrigger(VD_SJ);
 
-        Trigger help = new Trigger(new Response("Try asking some questions about VDSJ or make me say Hello","print"),"help");
+        TriggerResponseMapper help = new TriggerResponseMapper(new Response("Try asking some questions about VDSJ or make me say Hello",ActionType.PRINT),"help");
         dialogChatbot.addTrigger(help);
 
         dialogChatbot.activateChatbot();

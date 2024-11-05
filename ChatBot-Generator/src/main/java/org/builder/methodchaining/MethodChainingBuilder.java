@@ -5,7 +5,7 @@ import org.exceptions.MethodChainingBuilderException;
 import org.core.ActionType;
 import org.core.DialogChatbot;
 import org.core.Response;
-import org.core.Trigger;
+import org.core.TriggerResponseMapper;
 
 import java.util.*;
 
@@ -14,7 +14,7 @@ public class MethodChainingBuilder {
     private DialogChatbot dialogChatbot;
     private int depth;
     private List<String> keywordList = new ArrayList<>();
-    private final List<Trigger> triggers = new ArrayList<>();
+    private final List<TriggerResponseMapper> triggerResponseMappers = new ArrayList<>();
     private boolean quitFunction = false;
 
     public static MethodChainingBuilder chatbot() {
@@ -77,7 +77,7 @@ public class MethodChainingBuilder {
 
         if (this.keywordList.isEmpty()) throw new IllegalArgumentException("Keyword list cannot be empty!");
 
-        triggers.add(new Trigger(new Response("", ActionType.QUIT), this.keywordList));
+        triggerResponseMappers.add(new TriggerResponseMapper(new Response(ActionType.QUIT), this.keywordList));
 
         this.keywordList = null;
         quitFunction = true;
@@ -89,12 +89,12 @@ public class MethodChainingBuilder {
     public MethodChainingBuilder response(String response) {
         if (this.keywordList.isEmpty()) throw new MethodChainingBuilderException("Trigger function must be called first!");
 
-        List<Trigger> buildTriggerList = triggers;
+        List<TriggerResponseMapper> buildTriggerResponseMapperList = triggerResponseMappers;
         for (int level = 1; level < depth; level++) {
-            buildTriggerList = buildTriggerList.get(buildTriggerList.size() - 1).getTriggerList();
+            buildTriggerResponseMapperList = buildTriggerResponseMapperList.get(buildTriggerResponseMapperList.size() - 1).getTriggerResponseMapperList();
         }
 
-        buildTriggerList.add(new Trigger(new Response(response, ActionType.PRINT), keywordList));
+        buildTriggerResponseMapperList.add(new TriggerResponseMapper(new Response(response, ActionType.PRINT), keywordList));
         this.keywordList.clear();
 
         return this;
@@ -103,9 +103,9 @@ public class MethodChainingBuilder {
 
     private int findDepth() {
         int depthIndex = 1;
-        List<Trigger> buildTriggerList = triggers;
-        while (!buildTriggerList.isEmpty()) {
-            buildTriggerList = buildTriggerList.get(buildTriggerList.size() - 1).getTriggerList();
+        List<TriggerResponseMapper> buildTriggerResponseMapperList = triggerResponseMappers;
+        while (!buildTriggerResponseMapperList.isEmpty()) {
+            buildTriggerResponseMapperList = buildTriggerResponseMapperList.get(buildTriggerResponseMapperList.size() - 1).getTriggerResponseMapperList();
             depthIndex++;
         }
 
@@ -117,7 +117,7 @@ public class MethodChainingBuilder {
         if (this.dialogChatbot == null) throw new MethodChainingBuilderException("Chat-bot was not initiated!");
         else if (!quitFunction) throw new MethodChainingBuilderException("Chat-bot does not have a quit trigger!");
 
-        dialogChatbot.addTrigger(triggers);
+        dialogChatbot.addTrigger(triggerResponseMappers);
         return this;
     }
 

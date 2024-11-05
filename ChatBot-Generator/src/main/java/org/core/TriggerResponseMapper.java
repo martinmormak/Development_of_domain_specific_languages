@@ -3,18 +3,18 @@ package org.core;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Trigger {
+public class TriggerResponseMapper {
 
     private final Response triggerResponse;
-    private final List<Trigger> triggerList = new ArrayList<>();
+    private final List<TriggerResponseMapper> triggerResponseMapperList = new ArrayList<>();
     private final List<String> keywordList = new ArrayList<>();
 
-    public Trigger(Response response, String keyword) {
+    public TriggerResponseMapper(Response response, String keyword) {
         this.triggerResponse = response;
         this.keywordList.add(keyword);
     }
 
-    public Trigger(Response response, List<String> keywordList) {
+    public TriggerResponseMapper(Response response, List<String> keywordList) {
         this.triggerResponse = response;
         this.keywordList.addAll(keywordList);
     }
@@ -28,15 +28,15 @@ public class Trigger {
     }
 
 
-    public void addTrigger(Trigger trigger){
-        this.triggerList.add(trigger);
+    public void addMapper(TriggerResponseMapper triggerResponseMapper){
+        this.triggerResponseMapperList.add(triggerResponseMapper);
     }
 
-    public List<Trigger> getTriggerList(){
-        return this.triggerList;
+    public List<TriggerResponseMapper> getTriggerResponseMapperList(){
+        return this.triggerResponseMapperList;
     }
 
-    public List<String> getTriggerSequenceList(){
+    public List<String> getKeywordList(){
         return this.keywordList;
     }
 

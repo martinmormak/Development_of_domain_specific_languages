@@ -3,7 +3,7 @@ package org.builder.nestedfunctions;
 import org.core.ActionType;
 import org.core.DialogChatbot;
 import org.core.Response;
-import org.core.Trigger;
+import org.core.TriggerResponseMapper;
 import org.exceptions.NestedFunctionsException;
 
 import java.util.Arrays;
@@ -14,13 +14,13 @@ public class NestedFunctionsBuilder {
     static private boolean quitAdded = false;
 
     public static void chatBot(String name, String welcomeMessage, String goodbyeMessage,
-                               String noResponseMessage, Trigger... triggers) {
+                               String noResponseMessage, TriggerResponseMapper... triggerResponseMappers) {
         dialogChatbot = new DialogChatbot(name, welcomeMessage, goodbyeMessage, noResponseMessage);
 
-        if (triggers.length == 0)
+        if (triggerResponseMappers.length == 0)
             throw new NestedFunctionsException("There are not any triggers defined!");
 
-        dialogChatbot.addTrigger(Arrays.stream(triggers).toList());
+        dialogChatbot.addTrigger(Arrays.stream(triggerResponseMappers).toList());
     }
 
     public static String welcomeMessage(String message) {
@@ -35,15 +35,15 @@ public class NestedFunctionsBuilder {
         return message;
     }
 
-    public static Trigger trigger(String keywords, Response response, Trigger... triggers) {
+    public static TriggerResponseMapper trigger(String keywords, Response response, TriggerResponseMapper... triggerResponseMappers) {
         String[] keywordsSplit = keywords.split("\\s+");
-        Trigger trigger = new Trigger(response, List.of(keywordsSplit));
+        TriggerResponseMapper triggerResponseMapper = new TriggerResponseMapper(response, List.of(keywordsSplit));
 
-        for (Trigger trig: triggers) {
-            trigger.addTrigger(trig);
+        for (TriggerResponseMapper trig: triggerResponseMappers) {
+            triggerResponseMapper.addMapper(trig);
         }
 
-        return trigger;
+        return triggerResponseMapper;
     }
 
     public static Response response(String message) {

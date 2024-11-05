@@ -10,7 +10,7 @@ public class DialogChatbot {
     private String goodbyeMessage;
     private final String chatBotName;
     private String noResponseMessage;
-    private final List<Trigger> triggers = new ArrayList<>();
+    private final List<TriggerResponseMapper> triggerResponseMappers = new ArrayList<>();
 
 
     public DialogChatbot(String chatBotName, String welcomeMessage, String goodbyeMessage, String noResponseMessage) {
@@ -55,58 +55,58 @@ public class DialogChatbot {
 
         Scanner input = new Scanner(System.in);
 
-        Trigger activeTrigger;
+        TriggerResponseMapper activeTriggerResponseMapper;
         String userInput;
 
         do {
             userInput = getUserInput(input);
 
-            activeTrigger = this.getTrigger(userInput,triggers);
+            activeTriggerResponseMapper = this.getTrigger(userInput, triggerResponseMappers);
 
-            if(activeTrigger == null || activeTrigger.getActionType() == null){
+            if(activeTriggerResponseMapper == null || activeTriggerResponseMapper.getActionType() == null){
                 this.printNoResponseMessage();
                 continue;
             }
-            else if(activeTrigger.getActionType() == ActionType.QUIT) break;
+            else if(activeTriggerResponseMapper.getActionType() == ActionType.QUIT) break;
 
-            activeTrigger.getResponse();
-            if(activeTrigger.getActionType() == ActionType.ENGAGE) this.engage(input,activeTrigger);
+            activeTriggerResponseMapper.getResponse();
+            if(activeTriggerResponseMapper.getActionType() == ActionType.ENGAGE) this.engage(input, activeTriggerResponseMapper);
 
         } while (true);
 
         this.printGoodbyeMessage();
     }
 
-    private void engage(Scanner input,Trigger oldTrigger){
-        if(oldTrigger == null || oldTrigger.getActionType() == null) return;
+    private void engage(Scanner input, TriggerResponseMapper oldTriggerResponseMapper){
+        if(oldTriggerResponseMapper == null || oldTriggerResponseMapper.getActionType() == null) return;
 
         String userInput = getUserInput(input);
 
-        Trigger activeTrigger = this.getTrigger(userInput, oldTrigger.getTriggerList());
+        TriggerResponseMapper activeTriggerResponseMapper = this.getTrigger(userInput, oldTriggerResponseMapper.getTriggerResponseMapperList());
 
-        if(activeTrigger == null || activeTrigger.getActionType() == null){
+        if(activeTriggerResponseMapper == null || activeTriggerResponseMapper.getActionType() == null){
             this.printNoResponseMessage();
             return;
         }
-        else if(activeTrigger.getActionType() == ActionType.QUIT) return;
+        else if(activeTriggerResponseMapper.getActionType() == ActionType.QUIT) return;
 
-        activeTrigger.getResponse();
-        if(activeTrigger.getActionType() == ActionType.ENGAGE) this.engage(input,activeTrigger);
+        activeTriggerResponseMapper.getResponse();
+        if(activeTriggerResponseMapper.getActionType() == ActionType.ENGAGE) this.engage(input, activeTriggerResponseMapper);
 
     }
 
-    private Trigger getTrigger(String input,List<Trigger> triggerList) {
+    private TriggerResponseMapper getTrigger(String input, List<TriggerResponseMapper> triggerResponseMapperList) {
 
         input = input.toLowerCase();
 
-        for (Trigger trigger : triggerList) {
+        for (TriggerResponseMapper triggerResponseMapper : triggerResponseMapperList) {
 
-            if(!trigger.matchesSequence(input)) continue;
+            if(!triggerResponseMapper.matchesSequence(input)) continue;
 
-            Trigger newTrigger = this.getTrigger(input,trigger.getTriggerList());
+            TriggerResponseMapper newTriggerResponseMapper = this.getTrigger(input, triggerResponseMapper.getTriggerResponseMapperList());
 
-            if(newTrigger != null) return newTrigger;
-            return trigger;
+            if(newTriggerResponseMapper != null) return newTriggerResponseMapper;
+            return triggerResponseMapper;
         }
 
         return null;
@@ -117,12 +117,12 @@ public class DialogChatbot {
         return input.nextLine();
     }
 
-    public void addTrigger(Trigger trigger){
-        this.triggers.add(trigger);
+    public void addTrigger(TriggerResponseMapper triggerResponseMapper){
+        this.triggerResponseMappers.add(triggerResponseMapper);
     }
 
-    public void addTrigger(List<Trigger> triggers){
-        this.triggers.addAll(triggers);
+    public void addTrigger(List<TriggerResponseMapper> triggerResponseMappers){
+        this.triggerResponseMappers.addAll(triggerResponseMappers);
     }
 
     public void setWelcomeMessage(String welcomeMessage) {

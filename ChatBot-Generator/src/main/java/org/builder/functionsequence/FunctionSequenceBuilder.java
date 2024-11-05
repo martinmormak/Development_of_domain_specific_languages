@@ -4,7 +4,7 @@ import org.core.ActionType;
 import org.exceptions.FunctionSequenceException;
 import org.core.DialogChatbot;
 import org.core.Response;
-import org.core.Trigger;
+import org.core.TriggerResponseMapper;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -13,8 +13,8 @@ import java.util.List;
 public class FunctionSequenceBuilder {
 
     static private DialogChatbot dialogChatBot;
-    static private final List<Trigger> triggerList = new ArrayList<>();
-    static private List<Trigger> deepestTriggerList;
+    static private final List<TriggerResponseMapper> TRIGGER_RESPONSE_MAPPER_LIST = new ArrayList<>();
+    static private List<TriggerResponseMapper> deepestTriggerResponseMapperList;
     static private final List<String> keywordsList = new ArrayList<>();
     static private int level = -1;
     static private boolean quitAdded = false;
@@ -43,7 +43,7 @@ public class FunctionSequenceBuilder {
             throw new FunctionSequenceException("There is no trigger to map the response!");
 
         Response response = new Response(responseText, ActionType.PRINT);
-        deepestTriggerList.add(new Trigger(response, keywordsList));
+        deepestTriggerResponseMapperList.add(new TriggerResponseMapper(response, keywordsList));
 
         keywordsList.clear();
     }
@@ -74,7 +74,7 @@ public class FunctionSequenceBuilder {
     }
 
     public static void quit(String message) {
-        triggerList.add(new Trigger(new Response(ActionType.QUIT), message));
+        TRIGGER_RESPONSE_MAPPER_LIST.add(new TriggerResponseMapper(new Response(ActionType.QUIT), message));
         quitAdded = true;
     }
 
@@ -84,23 +84,23 @@ public class FunctionSequenceBuilder {
         else if (!quitAdded)
             throw new FunctionSequenceException("There is no command for quitting!");
 
-        dialogChatBot.addTrigger(triggerList);
+        dialogChatBot.addTrigger(TRIGGER_RESPONSE_MAPPER_LIST);
         dialogChatBot.activateChatbot();
     }
 
-    private static Trigger getLast(List<Trigger> triggerList) {
-        return triggerList.get(triggerList.size() - 1);
+    private static TriggerResponseMapper getLast(List<TriggerResponseMapper> triggerResponseMapperList) {
+        return triggerResponseMapperList.get(triggerResponseMapperList.size() - 1);
     }
 
     private static void validateDepth() {
-        List<Trigger> triggers = triggerList;
+        List<TriggerResponseMapper> triggerResponseMappers = TRIGGER_RESPONSE_MAPPER_LIST;
 
         for (int curLevel = 0; curLevel < level; curLevel++) {
-            if (triggers.isEmpty())
+            if (triggerResponseMappers.isEmpty())
                 throw new FunctionSequenceException("Invalid depth!");
-            triggers = getLast(triggers).getTriggerList();
+            triggerResponseMappers = getLast(triggerResponseMappers).getTriggerResponseMapperList();
         }
 
-        deepestTriggerList = triggers;
+        deepestTriggerResponseMapperList = triggerResponseMappers;
     }
 }

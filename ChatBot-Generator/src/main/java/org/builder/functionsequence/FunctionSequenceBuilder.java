@@ -39,10 +39,18 @@ public class FunctionSequenceBuilder {
     }
 
     public static void response(String responseText) {
+        createTriggerResponseMapper(responseText, ActionType.PRINT);
+    }
+
+    public static void engage(String responseText) {
+        createTriggerResponseMapper(responseText, ActionType.ENGAGE);
+    }
+
+    private static void createTriggerResponseMapper(String responseText, ActionType actionType) {
         if (keywordsList.isEmpty())
             throw new FunctionSequenceException("There is no trigger to map the response!");
 
-        Response response = new Response(responseText, ActionType.PRINT);
+        Response response = new Response(responseText, actionType);
         deepestTriggerResponseMapperList.add(new TriggerResponseMapper(response, keywordsList));
 
         keywordsList.clear();

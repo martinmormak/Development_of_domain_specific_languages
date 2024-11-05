@@ -49,6 +49,6 @@ Projekt obsahuje aj triedu [Converter](ChatBot-Generator/src/main/java/org/build
 
 Sémantika je definovaná pomocou:
 
-- Interptetátora - trieda [DialogChatbot](ChatBot-Generator/src/main/java/org/core/DialogChatbot.java)
+- Interpretátora - trieda [DialogChatbot](ChatBot-Generator/src/main/java/org/core/DialogChatbot.java)
 
 Balík: [sk.tuke.dsl.gamelang.semantics](ChatBot-Generator/src/main/java/org/core)

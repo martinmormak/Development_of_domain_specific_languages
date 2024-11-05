@@ -18,7 +18,7 @@ Formálna definícia jazyka pomocou EBNF:
     Outro -> string 
 ```
 
-**Definovanie chatbota:** Dialógový chatbot (DialogChatbot) má nadefinované rôzne kombinácie kľúčových slov (TriggerResponseMapper), ktoré porovnáva so vstupom od používateľa. K týmto kombináciám sú priradené odpovede (Response). Každá odpoveď má svoj typ (ActionType), ktorý opisuje reakciu chatbota na danú kombináciu slov.
+**Definovanie chatbota:** Dialógový chatbot [DialogChatbot](ChatBot-Generator/src/main/java/org/core/DialogChatbot.java) má nadefinované rôzne kombinácie kľúčových slov [TriggerResponseMapper](ChatBot-Generator/src/main/java/org/core/TriggerResponseMapper.java), ktoré porovnáva so vstupom od používateľa. K týmto kombináciám sú priradené odpovede [Response](ChatBot-Generator/src/main/java/org/core/Response.java). Každá odpoveď má svoj typ [ActionType](ChatBot-Generator/src/main/java/org/core/ActionType.java), ktorý opisuje reakciu chatbota na danú kombináciu slov.
 
 **Konverzácia s chatbotom:** Konverzácia začína úvodnou hláškou/pozdravom od chatbota. Používateľ posiela správy, na ktoré chatbot reaguje príslušnou akciou.
 

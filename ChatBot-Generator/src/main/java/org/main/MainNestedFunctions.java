@@ -49,9 +49,7 @@ public class MainNestedFunctions {
                 response("How about one of these games? <list of games>")
                 )
             ),
-            trigger("quit",
-            response("Goodbye", ActionType.QUIT)
-            )
+            quit("quit")
         );
 
         activateChatbot();

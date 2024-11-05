@@ -46,6 +46,12 @@ public class NestedFunctionsBuilder {
         return triggerResponseMapper;
     }
 
+    public static TriggerResponseMapper quit(String keywords) {
+        String[] keywordsSplit = keywords.split("\\s+");
+        return new TriggerResponseMapper(new Response("", ActionType.QUIT),
+                List.of(keywordsSplit));
+    }
+
     public static Response response(String message) {
         return new Response(message, ActionType.PRINT);
     }

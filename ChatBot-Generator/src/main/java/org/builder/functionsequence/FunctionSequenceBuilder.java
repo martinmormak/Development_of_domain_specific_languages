@@ -13,7 +13,7 @@ import java.util.List;
 public class FunctionSequenceBuilder {
 
     static private DialogChatbot dialogChatBot;
-    static private final List<TriggerResponseMapper> TRIGGER_RESPONSE_MAPPER_LIST = new ArrayList<>();
+    static private final List<TriggerResponseMapper> triggerResponseMapperList = new ArrayList<>();
     static private List<TriggerResponseMapper> deepestTriggerResponseMapperList;
     static private final List<String> keywordsList = new ArrayList<>();
     static private int level = -1;
@@ -39,10 +39,18 @@ public class FunctionSequenceBuilder {
     }
 
     public static void response(String responseText) {
+        createTriggerResponseMapper(responseText, ActionType.PRINT);
+    }
+
+    public static void engage(String responseText) {
+        createTriggerResponseMapper(responseText, ActionType.ENGAGE);
+    }
+
+    private static void createTriggerResponseMapper(String responseText, ActionType actionType) {
         if (keywordsList.isEmpty())
             throw new FunctionSequenceException("There is no trigger to map the response!");
 
-        Response response = new Response(responseText, ActionType.PRINT);
+        Response response = new Response(responseText, actionType);
         deepestTriggerResponseMapperList.add(new TriggerResponseMapper(response, keywordsList));
 
         keywordsList.clear();
@@ -74,7 +82,7 @@ public class FunctionSequenceBuilder {
     }
 
     public static void quit(String message) {
-        TRIGGER_RESPONSE_MAPPER_LIST.add(new TriggerResponseMapper(new Response(ActionType.QUIT), message));
+        triggerResponseMapperList.add(new TriggerResponseMapper(new Response(ActionType.QUIT), message));
         quitAdded = true;
     }
 
@@ -84,7 +92,7 @@ public class FunctionSequenceBuilder {
         else if (!quitAdded)
             throw new FunctionSequenceException("There is no command for quitting!");
 
-        dialogChatBot.addTrigger(TRIGGER_RESPONSE_MAPPER_LIST);
+        dialogChatBot.addTrigger(triggerResponseMapperList);
         dialogChatBot.activateChatbot();
     }
 
@@ -93,7 +101,7 @@ public class FunctionSequenceBuilder {
     }
 
     private static void validateDepth() {
-        List<TriggerResponseMapper> triggerResponseMappers = TRIGGER_RESPONSE_MAPPER_LIST;
+        List<TriggerResponseMapper> triggerResponseMappers = triggerResponseMapperList;
 
         for (int curLevel = 0; curLevel < level; curLevel++) {
             if (triggerResponseMappers.isEmpty())

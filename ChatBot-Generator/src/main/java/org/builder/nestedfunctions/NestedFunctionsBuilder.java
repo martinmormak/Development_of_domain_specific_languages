@@ -50,11 +50,12 @@ public class NestedFunctionsBuilder {
         return new Response(message, ActionType.PRINT);
     }
 
-    public static Response response(String message, ActionType actionType) {
-        if (actionType == ActionType.QUIT)
-            quitAdded = true;
+    public static Response engage(String message) { return new Response(message, ActionType.ENGAGE);}
 
-        return new Response(message, actionType);
+    public static TriggerResponseMapper quit(String keywords) {
+        String[] keywordsSplit = keywords.split("\\s+");
+        return new TriggerResponseMapper(new Response("", ActionType.QUIT),
+                List.of(keywordsSplit));
     }
 
     public static void activateChatbot() {

@@ -1,7 +1,7 @@
 package org.core;
 
 public enum ActionType {
-    PRINT,
-    QUIT,
-    ENGAGE
+    RESPOND,
+    QUESTION,
+    QUIT
 }

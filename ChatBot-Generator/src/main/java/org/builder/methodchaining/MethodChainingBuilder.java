@@ -106,7 +106,7 @@ public class MethodChainingBuilder {
             buildTriggerList = buildTriggerList.get(buildTriggerList.size() - 1).getTriggerList();
         }
 
-        buildTriggerList.add(new Trigger(new Response(response, ActionType.PRINT), keywordList));
+        buildTriggerList.add(new Trigger(new Response(response, ActionType.RESPOND), keywordList));
         this.keywordList.clear();
 
         return this;

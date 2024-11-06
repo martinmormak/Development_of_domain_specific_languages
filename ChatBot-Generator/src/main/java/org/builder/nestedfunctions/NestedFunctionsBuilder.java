@@ -47,10 +47,10 @@ public class NestedFunctionsBuilder {
     }
 
     public static Response response(String message) {
-        return new Response(message, ActionType.PRINT);
+        return new Response(message, ActionType.RESPOND);
     }
 
-    public static Response engage(String message) { return new Response(message, ActionType.ENGAGE);}
+    public static Response engage(String message) { return new Response(message, ActionType.QUESTION);}
 
     public static TriggerResponseMapper quit(String keywords) {
         String[] keywordsSplit = keywords.split("\\s+");

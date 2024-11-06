@@ -46,7 +46,7 @@ public class Converter {
             int nestingLevel = getNestingLevel(triggerSequence);
             triggerSequence = getTrigger(triggerSequence, nestingLevel);
 
-            TriggerResponseMapper newTriggerResponseMapper = getTriggerFromLine(triggerSequence, responseText, ActionType.PRINT);
+            TriggerResponseMapper newTriggerResponseMapper = getTriggerFromLine(triggerSequence, responseText, ActionType.RESPOND);
             TriggerResponseMapper parentTriggerResponseMapper = null;
 
             // Remove triggers that are deeper nested than newTrigger

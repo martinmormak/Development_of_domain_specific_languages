@@ -70,7 +70,7 @@ public class DialogChatbot {
             else if(activeTriggerResponseMapper.getActionType() == ActionType.QUIT) break;
 
             activeTriggerResponseMapper.getResponse();
-            if(activeTriggerResponseMapper.getActionType() == ActionType.ENGAGE) this.engage(input, activeTriggerResponseMapper);
+            if(activeTriggerResponseMapper.getActionType() == ActionType.QUESTION) this.engage(input, activeTriggerResponseMapper);
 
         } while (true);
 
@@ -91,7 +91,7 @@ public class DialogChatbot {
         else if(activeTriggerResponseMapper.getActionType() == ActionType.QUIT) return;
 
         activeTriggerResponseMapper.getResponse();
-        if(activeTriggerResponseMapper.getActionType() == ActionType.ENGAGE) this.engage(input, activeTriggerResponseMapper);
+        if(activeTriggerResponseMapper.getActionType() == ActionType.QUESTION) this.engage(input, activeTriggerResponseMapper);
 
     }
 

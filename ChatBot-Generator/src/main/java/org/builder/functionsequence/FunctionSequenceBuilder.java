@@ -39,11 +39,11 @@ public class FunctionSequenceBuilder {
     }
 
     public static void response(String responseText) {
-        createTriggerResponseMapper(responseText, ActionType.PRINT);
+        createTriggerResponseMapper(responseText, ActionType.RESPOND);
     }
 
     public static void engage(String responseText) {
-        createTriggerResponseMapper(responseText, ActionType.ENGAGE);
+        createTriggerResponseMapper(responseText, ActionType.QUESTION);
     }
 
     private static void createTriggerResponseMapper(String responseText, ActionType actionType) {

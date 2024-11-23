@@ -1,5 +1,7 @@
 package org.core;
 
+import org.exceptions.DialogBotException;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -117,6 +119,24 @@ public class DialogChatbot {
         return input.nextLine();
     }
 
+    public void validate(){
+
+        // Check if variables contain values
+        if(welcomeMessage == null || welcomeMessage.isEmpty()) throw  new DialogBotException("Welcome message not set");
+        else if(goodbyeMessage == null || goodbyeMessage.isEmpty()) throw  new DialogBotException("Goodbye message not set");
+        else if(noResponseMessage == null || noResponseMessage.isEmpty()) throw  new DialogBotException("No response message not set");
+        else if(chatBotName == null || chatBotName.isEmpty()) throw  new DialogBotException("Chatbot name not set");
+
+        // Check if there are any triggers
+        if(triggerResponseMappers.isEmpty()) throw  new DialogBotException("There are no trigger mappers in dialog chatbot");
+
+        // Validate trigger mapper objects
+        for(TriggerResponseMapper triggerResponseMapper : triggerResponseMappers){
+            triggerResponseMapper.validate();
+        }
+    }
+
+
     public void addTrigger(TriggerResponseMapper triggerResponseMapper){
         this.triggerResponseMappers.add(triggerResponseMapper);
     }
@@ -136,7 +156,5 @@ public class DialogChatbot {
     public void setGoodbyeMessage(String goodbyeMessage) {
         this.goodbyeMessage = goodbyeMessage;
     }
-
-
 
 }

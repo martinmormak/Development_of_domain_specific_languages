@@ -134,6 +134,10 @@ public class DialogChatbot {
         for(TriggerResponseMapper triggerResponseMapper : triggerResponseMappers){
             triggerResponseMapper.validate();
         }
+
+        // Check if there is a not nested keyword mapped for quitting
+        if(!canExit(triggerResponseMappers)) throw new DialogBotException("No keyword is mapped to exit the dialog");
+
     }
 
 
@@ -157,4 +161,12 @@ public class DialogChatbot {
         this.goodbyeMessage = goodbyeMessage;
     }
 
+    private boolean canExit(List<TriggerResponseMapper> triggerResponseMappers){
+
+        for(TriggerResponseMapper triggerResponseMapper : triggerResponseMappers){
+            if (triggerResponseMapper.getActionType() == ActionType.QUIT) return true;
+        }
+
+        return false;
+    }
 }

@@ -1,8 +1,8 @@
 grammar DialogChatbot;
 
-chatbot: name NL intro NL outro NL noResponse NL triggerResponseMapper+ NL;
+chatbot: name NL intro NL outro NL noResponse NL triggerResponseMapper (NL triggerResponseMapper)*;
 triggerResponseMapper:
-    '-'* keyword ('|' keyword)* '->' response NL (triggerResponseMapper)* #ResponseDefined
+    '-'* keyword ('|' keyword)* '->' response #ResponseDefined
     | '<' keyword ('|' keyword)* '>' #QuitDefined
     ;
 keyword: STRING;

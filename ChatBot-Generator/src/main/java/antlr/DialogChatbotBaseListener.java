@@ -17,7 +17,8 @@ public class DialogChatbotBaseListener implements DialogChatbotListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterChatbot(DialogChatbotParser.ChatbotContext ctx) { }
+	@Override public void enterChatbot(DialogChatbotParser.ChatbotContext ctx) {
+	}
 	/**
 	 * {@inheritDoc}
 	 *
@@ -101,7 +102,8 @@ public class DialogChatbotBaseListener implements DialogChatbotListener {
 	 *
 	 * <p>The default implementation does nothing.</p>
 	 */
-	@Override public void enterName(DialogChatbotParser.NameContext ctx) { }
+	@Override public void enterName(DialogChatbotParser.NameContext ctx) {
+	}
 	/**
 	 * {@inheritDoc}
 	 *

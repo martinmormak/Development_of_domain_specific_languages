@@ -28,4 +28,9 @@ public class Response {
     public String toString() {
         return this.responseText;
     }
+
+    public void validte(){
+        if(action != ActionType.QUIT && (responseText == null || responseText.isEmpty()))
+            throw new IllegalArgumentException("No response text provided");
+    }
 }

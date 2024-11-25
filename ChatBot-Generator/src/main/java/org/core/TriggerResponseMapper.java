@@ -63,7 +63,7 @@ public class TriggerResponseMapper {
             if (keyword.trim().isEmpty()) throw new DialogBotException("Keyword list contains empty word");
         }
 
-        // Check if there is a existing response
+        // Check if there is an existing response
         if (triggerResponse == null) throw new DialogBotException("No mapped response for trigger " + this.keywordList.get(0) );
 
         // Validate all nested triggerResponseMappers
@@ -71,6 +71,7 @@ public class TriggerResponseMapper {
             triggerResponseMapper.validate();
         }
 
+        triggerResponse.validte();
     }
 
 }

@@ -11,8 +11,10 @@ import java.util.List;
 public class DialogChatbotCustomListener extends DialogChatbotBaseListener {
     private DialogChatbot dialogChatbot;
     private final List<TriggerResponseMapper> triggerResponseMapperList = new ArrayList<>();
+    private List<String> keywordList = new ArrayList<>();
 
     public DialogChatbot getDialogChatbot() {
+        dialogChatbot.addTrigger(triggerResponseMapperList);
         return dialogChatbot;
     }
 
@@ -38,41 +40,54 @@ public class DialogChatbotCustomListener extends DialogChatbotBaseListener {
 
     @Override
     public void enterResponseDefined(DialogChatbotParser.ResponseDefinedContext ctx) {
+
         List<String> keywords = new ArrayList<>();
-        for(DialogChatbotParser.KeywordContext keyword : ctx.keyword()) {
+
+        for(DialogChatbotParser.KeywordContext keyword : ctx.keyword())
             keywords.add(keyword.STRING().getText().trim());
-        }
+
         String response = ctx.response().STRING().getText();
+
         ActionType action = ActionType.RESPOND;
-        if(response.charAt(response.length()-1) == '?') {
-            action = ActionType.QUESTION;
-        }
+        if(response.charAt(response.length() - 1) == '?') action = ActionType.QUESTION;
+
         TriggerResponseMapper triggerResponseMapper = new TriggerResponseMapper(new Response(response,action),keywords);
 
-        int dashes = ctx.dashes().getText().length();
+        int dashCount = ctx.dashes().getText().length();
 
-        if(triggerResponseMapperList.isEmpty() || dashes==0)
+        if(triggerResponseMapperList.isEmpty() || dashCount == 0) {
             triggerResponseMapperList.add(triggerResponseMapper);
-        else {
-            TriggerResponseMapper lastVisitedTRM = triggerResponseMapperList.get(triggerResponseMapperList.size() - 1);
-            for (int level = 1; level < dashes; level++) {
-                if (!lastVisitedTRM.getTriggerResponseMapperList().isEmpty()) {
-                    lastVisitedTRM = lastVisitedTRM.getTriggerResponseMapperList().get(lastVisitedTRM.getTriggerResponseMapperList().size() - 1);
-                }
-            }
-            lastVisitedTRM.getTriggerResponseMapperList().add(triggerResponseMapper);
+            return;
         }
+
+        int lastIndex = triggerResponseMapperList.size() - 1;
+        TriggerResponseMapper visitedTRM = triggerResponseMapperList.get(lastIndex);
+        for (int level = 1; level < dashCount; level++) {
+
+            if (visitedTRM.getTriggerResponseMapperList().isEmpty()) continue;
+
+            int visitedLastIndex = visitedTRM.getTriggerResponseMapperList().size() - 1;
+            visitedTRM = visitedTRM.getTriggerResponseMapperList().get(visitedLastIndex);
+        }
+
+        visitedTRM.getTriggerResponseMapperList().add(triggerResponseMapper);
     }
 
     @Override
     public void exitQuitDefined(DialogChatbotParser.QuitDefinedContext ctx) {
+
         List<String> keywords = new ArrayList<>();
-        for(DialogChatbotParser.KeywordContext keyword : ctx.keyword()) {
+
+        for(DialogChatbotParser.KeywordContext keyword : ctx.keyword())
             keywords.add(keyword.STRING().getText().trim());
-        }
 
         TriggerResponseMapper triggerResponseMapper = new TriggerResponseMapper(new Response(null,ActionType.QUIT),keywords);
-        triggerResponseMapperList.add(triggerResponseMapper);
-        dialogChatbot.addTrigger(triggerResponseMapperList);
+        dialogChatbot.addTrigger(triggerResponseMapper);
     }
+
+    @Override
+    public void enterKeyword(DialogChatbotParser.KeywordContext ctx) {
+        keywordList.add(ctx.STRING().getText().trim());
+    }
+
 }

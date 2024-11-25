@@ -15,7 +15,7 @@ public class MainAntlr {
     public static void main(String[] args) {
         DialogChatbotLexer lexer;
         try {
-            lexer = new DialogChatbotLexer(CharStreams.fromFileName("./templates/domain_specific_language.txt"));
+            lexer = new DialogChatbotLexer(CharStreams.fromFileName("./templates/weather_report.txt"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -25,6 +25,7 @@ public class MainAntlr {
         ParseTreeWalker treeWalker = new ParseTreeWalker();
         DialogChatbotCustomListener listener = new DialogChatbotCustomListener();
         treeWalker.walk(listener, tree);
+
         listener.getDialogChatbot().validate();
         listener.getDialogChatbot().activateChatbot();
     }

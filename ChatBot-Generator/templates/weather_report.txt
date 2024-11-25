@@ -1,0 +1,32 @@
+"name" WeatherBot
+"intro" Hi there! :) I’m a WeatherBot. I can tell you about weather conditions.
+"outro" Goodbye! Stay safe, whatever the weather!
+"noResponse" I'm sorry. I do not have the knowledge to answer your question right now.
+
+help -> I’m Weather Bot, here to answer simple weather questions. You can ask things like Is it going to rain? or What’s the forecast? or Is it sunny outside?
+
+weather -> Today’s weather should be sunny in the morning and stormy in afternoon!
+- night -> It's going to be storming all night!
+- week -> The weather this week will have ups and downs sunshine, rain, and even storms.
+-- next -> The weather next week will be mostly sunny.
+- tomorrow -> It's going to be sunny all day!
+-- night -> The sky is going to be clear all night tomorrow.
+- Sunday -> The sky is going to be a bit cloudy on Sunday. There are low chances of rain though.
+
+rain -> Prepare for a heavy storm this afternoon.
+- night -> It will be storming and raining heavily all night.
+- week -> It is going to be raining several days this week.
+-- next -> It is going to be raining next week on Monday.
+- tomorrow -> There's no sign of rain for tomorrow.
+-- night -> It should not rain tomorrow night.
+- Sunday -> The sky is going to be a bit cloudy on Sunday. There are low chances of rain though.
+
+temperature -> The outside temperature is currently 25°C. It's going to drop to 20°C this afternoon.
+- night -> The temperature tonight will be 17°C.
+- week -> The temperature this week will vary quite a lot between 17°C to 25°C.
+-- next -> The temperature next week will be around 20°C to 26°C.
+- tomorrow -> The temperature tomorrow will be 24°C.
+-- night -> The temperature tomorrow night will be 18°C.
+- Sunday -> The temperature on Sunday is going to drop to 19°C during the day and 15°C during the night.
+
+< quit | end >

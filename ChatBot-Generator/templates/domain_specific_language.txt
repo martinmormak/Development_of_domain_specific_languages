@@ -1,7 +1,7 @@
-'name' ChatBot
-'intro' Welcome to ChatBot
-'outro' See you later
-'noResponse' This question is beyond my limit of knowledge
+"name" ChatBot
+"intro" Welcome to ChatBot
+"outro" See you later
+"noResponse" This question is beyond my limit of knowledge
 
 joke | sad -> Here is a good one. Do you know how NASA organizes a party? They planet.
 - dog -> Why do dogs run in circles? Because it would be hard for them to run in squares.

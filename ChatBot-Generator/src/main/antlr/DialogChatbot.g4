@@ -10,13 +10,13 @@ triggerResponseMapper:
 keyword: STRING;
 response: STRING;
 
-name: '\'name\'' STRING;
-intro: '\'intro\'' STRING;
-outro: '\'outro\'' STRING;
-noResponse: '\'noResponse\'' STRING;
+name: '"name"' STRING;
+intro: '"intro"' STRING;
+outro: '"outro"' STRING;
+noResponse: '"noResponse"' STRING;
 
 dashes: '-'*;
 
-STRING: [a-zA-Z0-9 .?]+;
+STRING: [a-zA-Z0-9 .?!°':)’,]+;
 NL: '\r'? '\n';
 WS : [ \t\r]+ -> skip;

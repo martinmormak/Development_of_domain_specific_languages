@@ -160,22 +160,24 @@ public class DialogChatbotParser extends Parser {
 			noResponse();
 			setState(25);
 			match(NL);
-			setState(27); 
+			setState(26);
+			triggerResponseMapper();
+			setState(31);
 			_errHandler.sync(this);
 			_la = _input.LA(1);
-			do {
+			while (_la==NL) {
 				{
 				{
-				setState(26);
+				setState(27);
+				match(NL);
+				setState(28);
 				triggerResponseMapper();
 				}
 				}
-				setState(29); 
+				setState(33);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
-			} while ( (((_la) & ~0x3f) == 0 && ((1L << _la) & 8210L) != 0) );
-			setState(31);
-			match(NL);
+			}
 			}
 		}
 		catch (RecognitionException re) {
@@ -211,13 +213,6 @@ public class DialogChatbotParser extends Parser {
 		}
 		public ResponseContext response() {
 			return getRuleContext(ResponseContext.class,0);
-		}
-		public TerminalNode NL() { return getToken(DialogChatbotParser.NL, 0); }
-		public List<TriggerResponseMapperContext> triggerResponseMapper() {
-			return getRuleContexts(TriggerResponseMapperContext.class);
-		}
-		public TriggerResponseMapperContext triggerResponseMapper(int i) {
-			return getRuleContext(TriggerResponseMapperContext.class,i);
 		}
 		public ResponseDefinedContext(TriggerResponseMapperContext ctx) { copyFrom(ctx); }
 		@Override
@@ -263,8 +258,7 @@ public class DialogChatbotParser extends Parser {
 		enterRule(_localctx, 2, RULE_triggerResponseMapper);
 		int _la;
 		try {
-			int _alt;
-			setState(67);
+			setState(62);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
 			case T__0:
@@ -272,87 +266,69 @@ public class DialogChatbotParser extends Parser {
 				_localctx = new ResponseDefinedContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(36);
+				setState(37);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 				while (_la==T__0) {
 					{
 					{
-					setState(33);
+					setState(34);
 					match(T__0);
 					}
 					}
-					setState(38);
+					setState(39);
 					_errHandler.sync(this);
 					_la = _input.LA(1);
 				}
-				setState(39);
+				setState(40);
 				keyword();
-				setState(44);
+				setState(45);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 				while (_la==T__1) {
 					{
 					{
-					setState(40);
-					match(T__1);
 					setState(41);
+					match(T__1);
+					setState(42);
 					keyword();
 					}
 					}
-					setState(46);
+					setState(47);
 					_errHandler.sync(this);
 					_la = _input.LA(1);
 				}
-				setState(47);
-				match(T__2);
 				setState(48);
-				response();
+				match(T__2);
 				setState(49);
-				match(NL);
-				setState(53);
-				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,3,_ctx);
-				while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
-					if ( _alt==1 ) {
-						{
-						{
-						setState(50);
-						triggerResponseMapper();
-						}
-						} 
-					}
-					setState(55);
-					_errHandler.sync(this);
-					_alt = getInterpreter().adaptivePredict(_input,3,_ctx);
-				}
+				response();
 				}
 				break;
 			case T__3:
 				_localctx = new QuitDefinedContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(56);
+				setState(51);
 				match(T__3);
-				setState(57);
+				setState(52);
 				keyword();
-				setState(62);
+				setState(57);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 				while (_la==T__1) {
 					{
 					{
-					setState(58);
+					setState(53);
 					match(T__1);
-					setState(59);
+					setState(54);
 					keyword();
 					}
 					}
-					setState(64);
+					setState(59);
 					_errHandler.sync(this);
 					_la = _input.LA(1);
 				}
-				setState(65);
+				setState(60);
 				match(T__4);
 				}
 				break;
@@ -399,7 +375,7 @@ public class DialogChatbotParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(69);
+			setState(64);
 			match(STRING);
 			}
 		}
@@ -445,9 +421,9 @@ public class DialogChatbotParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(71);
+			setState(66);
 			match(STRING);
-			setState(72);
+			setState(67);
 			actionType();
 			}
 		}
@@ -514,20 +490,21 @@ public class DialogChatbotParser extends Parser {
 		enterRule(_localctx, 8, RULE_actionType);
 		int _la;
 		try {
-			setState(78);
+			setState(73);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
+			case EOF:
 			case T__5:
 			case NL:
 				_localctx = new StatementContext(_localctx);
 				enterOuterAlt(_localctx, 1);
 				{
-				setState(75);
+				setState(70);
 				_errHandler.sync(this);
 				_la = _input.LA(1);
 				if (_la==T__5) {
 					{
-					setState(74);
+					setState(69);
 					match(T__5);
 					}
 				}
@@ -538,7 +515,7 @@ public class DialogChatbotParser extends Parser {
 				_localctx = new QuestionContext(_localctx);
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(77);
+				setState(72);
 				match(T__6);
 				}
 				break;
@@ -585,9 +562,9 @@ public class DialogChatbotParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(80);
+			setState(75);
 			match(T__7);
-			setState(81);
+			setState(76);
 			match(STRING);
 			}
 		}
@@ -630,9 +607,9 @@ public class DialogChatbotParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(83);
+			setState(78);
 			match(T__8);
-			setState(84);
+			setState(79);
 			match(STRING);
 			}
 		}
@@ -675,9 +652,9 @@ public class DialogChatbotParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(86);
+			setState(81);
 			match(T__9);
-			setState(87);
+			setState(82);
 			match(STRING);
 			}
 		}
@@ -720,9 +697,9 @@ public class DialogChatbotParser extends Parser {
 		try {
 			enterOuterAlt(_localctx, 1);
 			{
-			setState(89);
+			setState(84);
 			match(T__10);
-			setState(90);
+			setState(85);
 			match(STRING);
 			}
 		}
@@ -738,58 +715,55 @@ public class DialogChatbotParser extends Parser {
 	}
 
 	public static final String _serializedATN =
-		"\u0004\u0001\u000e]\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0002"+
+		"\u0004\u0001\u000eX\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0002"+
 		"\u0002\u0007\u0002\u0002\u0003\u0007\u0003\u0002\u0004\u0007\u0004\u0002"+
 		"\u0005\u0007\u0005\u0002\u0006\u0007\u0006\u0002\u0007\u0007\u0007\u0002"+
 		"\b\u0007\b\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000"+
-		"\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0004\u0000\u001c\b\u0000"+
-		"\u000b\u0000\f\u0000\u001d\u0001\u0000\u0001\u0000\u0001\u0001\u0005\u0001"+
-		"#\b\u0001\n\u0001\f\u0001&\t\u0001\u0001\u0001\u0001\u0001\u0001\u0001"+
-		"\u0005\u0001+\b\u0001\n\u0001\f\u0001.\t\u0001\u0001\u0001\u0001\u0001"+
-		"\u0001\u0001\u0001\u0001\u0005\u00014\b\u0001\n\u0001\f\u00017\t\u0001"+
-		"\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0005\u0001=\b\u0001"+
-		"\n\u0001\f\u0001@\t\u0001\u0001\u0001\u0001\u0001\u0003\u0001D\b\u0001"+
-		"\u0001\u0002\u0001\u0002\u0001\u0003\u0001\u0003\u0001\u0003\u0001\u0004"+
-		"\u0003\u0004L\b\u0004\u0001\u0004\u0003\u0004O\b\u0004\u0001\u0005\u0001"+
-		"\u0005\u0001\u0005\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0007\u0001"+
-		"\u0007\u0001\u0007\u0001\b\u0001\b\u0001\b\u0001\b\u0000\u0000\t\u0000"+
-		"\u0002\u0004\u0006\b\n\f\u000e\u0010\u0000\u0000[\u0000\u0012\u0001\u0000"+
-		"\u0000\u0000\u0002C\u0001\u0000\u0000\u0000\u0004E\u0001\u0000\u0000\u0000"+
-		"\u0006G\u0001\u0000\u0000\u0000\bN\u0001\u0000\u0000\u0000\nP\u0001\u0000"+
-		"\u0000\u0000\fS\u0001\u0000\u0000\u0000\u000eV\u0001\u0000\u0000\u0000"+
-		"\u0010Y\u0001\u0000\u0000\u0000\u0012\u0013\u0003\n\u0005\u0000\u0013"+
-		"\u0014\u0005\f\u0000\u0000\u0014\u0015\u0003\f\u0006\u0000\u0015\u0016"+
-		"\u0005\f\u0000\u0000\u0016\u0017\u0003\u000e\u0007\u0000\u0017\u0018\u0005"+
-		"\f\u0000\u0000\u0018\u0019\u0003\u0010\b\u0000\u0019\u001b\u0005\f\u0000"+
-		"\u0000\u001a\u001c\u0003\u0002\u0001\u0000\u001b\u001a\u0001\u0000\u0000"+
-		"\u0000\u001c\u001d\u0001\u0000\u0000\u0000\u001d\u001b\u0001\u0000\u0000"+
-		"\u0000\u001d\u001e\u0001\u0000\u0000\u0000\u001e\u001f\u0001\u0000\u0000"+
-		"\u0000\u001f \u0005\f\u0000\u0000 \u0001\u0001\u0000\u0000\u0000!#\u0005"+
-		"\u0001\u0000\u0000\"!\u0001\u0000\u0000\u0000#&\u0001\u0000\u0000\u0000"+
-		"$\"\u0001\u0000\u0000\u0000$%\u0001\u0000\u0000\u0000%\'\u0001\u0000\u0000"+
-		"\u0000&$\u0001\u0000\u0000\u0000\',\u0003\u0004\u0002\u0000()\u0005\u0002"+
-		"\u0000\u0000)+\u0003\u0004\u0002\u0000*(\u0001\u0000\u0000\u0000+.\u0001"+
-		"\u0000\u0000\u0000,*\u0001\u0000\u0000\u0000,-\u0001\u0000\u0000\u0000"+
-		"-/\u0001\u0000\u0000\u0000.,\u0001\u0000\u0000\u0000/0\u0005\u0003\u0000"+
-		"\u000001\u0003\u0006\u0003\u000015\u0005\f\u0000\u000024\u0003\u0002\u0001"+
-		"\u000032\u0001\u0000\u0000\u000047\u0001\u0000\u0000\u000053\u0001\u0000"+
-		"\u0000\u000056\u0001\u0000\u0000\u00006D\u0001\u0000\u0000\u000075\u0001"+
-		"\u0000\u0000\u000089\u0005\u0004\u0000\u00009>\u0003\u0004\u0002\u0000"+
-		":;\u0005\u0002\u0000\u0000;=\u0003\u0004\u0002\u0000<:\u0001\u0000\u0000"+
-		"\u0000=@\u0001\u0000\u0000\u0000><\u0001\u0000\u0000\u0000>?\u0001\u0000"+
-		"\u0000\u0000?A\u0001\u0000\u0000\u0000@>\u0001\u0000\u0000\u0000AB\u0005"+
-		"\u0005\u0000\u0000BD\u0001\u0000\u0000\u0000C$\u0001\u0000\u0000\u0000"+
-		"C8\u0001\u0000\u0000\u0000D\u0003\u0001\u0000\u0000\u0000EF\u0005\r\u0000"+
-		"\u0000F\u0005\u0001\u0000\u0000\u0000GH\u0005\r\u0000\u0000HI\u0003\b"+
-		"\u0004\u0000I\u0007\u0001\u0000\u0000\u0000JL\u0005\u0006\u0000\u0000"+
-		"KJ\u0001\u0000\u0000\u0000KL\u0001\u0000\u0000\u0000LO\u0001\u0000\u0000"+
-		"\u0000MO\u0005\u0007\u0000\u0000NK\u0001\u0000\u0000\u0000NM\u0001\u0000"+
-		"\u0000\u0000O\t\u0001\u0000\u0000\u0000PQ\u0005\b\u0000\u0000QR\u0005"+
-		"\r\u0000\u0000R\u000b\u0001\u0000\u0000\u0000ST\u0005\t\u0000\u0000TU"+
-		"\u0005\r\u0000\u0000U\r\u0001\u0000\u0000\u0000VW\u0005\n\u0000\u0000"+
-		"WX\u0005\r\u0000\u0000X\u000f\u0001\u0000\u0000\u0000YZ\u0005\u000b\u0000"+
-		"\u0000Z[\u0005\r\u0000\u0000[\u0011\u0001\u0000\u0000\u0000\b\u001d$,"+
-		"5>CKN";
+		"\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000"+
+		"\u0005\u0000\u001e\b\u0000\n\u0000\f\u0000!\t\u0000\u0001\u0001\u0005"+
+		"\u0001$\b\u0001\n\u0001\f\u0001\'\t\u0001\u0001\u0001\u0001\u0001\u0001"+
+		"\u0001\u0005\u0001,\b\u0001\n\u0001\f\u0001/\t\u0001\u0001\u0001\u0001"+
+		"\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0005"+
+		"\u00018\b\u0001\n\u0001\f\u0001;\t\u0001\u0001\u0001\u0001\u0001\u0003"+
+		"\u0001?\b\u0001\u0001\u0002\u0001\u0002\u0001\u0003\u0001\u0003\u0001"+
+		"\u0003\u0001\u0004\u0003\u0004G\b\u0004\u0001\u0004\u0003\u0004J\b\u0004"+
+		"\u0001\u0005\u0001\u0005\u0001\u0005\u0001\u0006\u0001\u0006\u0001\u0006"+
+		"\u0001\u0007\u0001\u0007\u0001\u0007\u0001\b\u0001\b\u0001\b\u0001\b\u0000"+
+		"\u0000\t\u0000\u0002\u0004\u0006\b\n\f\u000e\u0010\u0000\u0000U\u0000"+
+		"\u0012\u0001\u0000\u0000\u0000\u0002>\u0001\u0000\u0000\u0000\u0004@\u0001"+
+		"\u0000\u0000\u0000\u0006B\u0001\u0000\u0000\u0000\bI\u0001\u0000\u0000"+
+		"\u0000\nK\u0001\u0000\u0000\u0000\fN\u0001\u0000\u0000\u0000\u000eQ\u0001"+
+		"\u0000\u0000\u0000\u0010T\u0001\u0000\u0000\u0000\u0012\u0013\u0003\n"+
+		"\u0005\u0000\u0013\u0014\u0005\f\u0000\u0000\u0014\u0015\u0003\f\u0006"+
+		"\u0000\u0015\u0016\u0005\f\u0000\u0000\u0016\u0017\u0003\u000e\u0007\u0000"+
+		"\u0017\u0018\u0005\f\u0000\u0000\u0018\u0019\u0003\u0010\b\u0000\u0019"+
+		"\u001a\u0005\f\u0000\u0000\u001a\u001f\u0003\u0002\u0001\u0000\u001b\u001c"+
+		"\u0005\f\u0000\u0000\u001c\u001e\u0003\u0002\u0001\u0000\u001d\u001b\u0001"+
+		"\u0000\u0000\u0000\u001e!\u0001\u0000\u0000\u0000\u001f\u001d\u0001\u0000"+
+		"\u0000\u0000\u001f \u0001\u0000\u0000\u0000 \u0001\u0001\u0000\u0000\u0000"+
+		"!\u001f\u0001\u0000\u0000\u0000\"$\u0005\u0001\u0000\u0000#\"\u0001\u0000"+
+		"\u0000\u0000$\'\u0001\u0000\u0000\u0000%#\u0001\u0000\u0000\u0000%&\u0001"+
+		"\u0000\u0000\u0000&(\u0001\u0000\u0000\u0000\'%\u0001\u0000\u0000\u0000"+
+		"(-\u0003\u0004\u0002\u0000)*\u0005\u0002\u0000\u0000*,\u0003\u0004\u0002"+
+		"\u0000+)\u0001\u0000\u0000\u0000,/\u0001\u0000\u0000\u0000-+\u0001\u0000"+
+		"\u0000\u0000-.\u0001\u0000\u0000\u0000.0\u0001\u0000\u0000\u0000/-\u0001"+
+		"\u0000\u0000\u000001\u0005\u0003\u0000\u000012\u0003\u0006\u0003\u0000"+
+		"2?\u0001\u0000\u0000\u000034\u0005\u0004\u0000\u000049\u0003\u0004\u0002"+
+		"\u000056\u0005\u0002\u0000\u000068\u0003\u0004\u0002\u000075\u0001\u0000"+
+		"\u0000\u00008;\u0001\u0000\u0000\u000097\u0001\u0000\u0000\u00009:\u0001"+
+		"\u0000\u0000\u0000:<\u0001\u0000\u0000\u0000;9\u0001\u0000\u0000\u0000"+
+		"<=\u0005\u0005\u0000\u0000=?\u0001\u0000\u0000\u0000>%\u0001\u0000\u0000"+
+		"\u0000>3\u0001\u0000\u0000\u0000?\u0003\u0001\u0000\u0000\u0000@A\u0005"+
+		"\r\u0000\u0000A\u0005\u0001\u0000\u0000\u0000BC\u0005\r\u0000\u0000CD"+
+		"\u0003\b\u0004\u0000D\u0007\u0001\u0000\u0000\u0000EG\u0005\u0006\u0000"+
+		"\u0000FE\u0001\u0000\u0000\u0000FG\u0001\u0000\u0000\u0000GJ\u0001\u0000"+
+		"\u0000\u0000HJ\u0005\u0007\u0000\u0000IF\u0001\u0000\u0000\u0000IH\u0001"+
+		"\u0000\u0000\u0000J\t\u0001\u0000\u0000\u0000KL\u0005\b\u0000\u0000LM"+
+		"\u0005\r\u0000\u0000M\u000b\u0001\u0000\u0000\u0000NO\u0005\t\u0000\u0000"+
+		"OP\u0005\r\u0000\u0000P\r\u0001\u0000\u0000\u0000QR\u0005\n\u0000\u0000"+
+		"RS\u0005\r\u0000\u0000S\u000f\u0001\u0000\u0000\u0000TU\u0005\u000b\u0000"+
+		"\u0000UV\u0005\r\u0000\u0000V\u0011\u0001\u0000\u0000\u0000\u0007\u001f"+
+		"%-9>FI";
 	public static final ATN _ATN =
 		new ATNDeserializer().deserialize(_serializedATN.toCharArray());
 	static {

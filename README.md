@@ -24,10 +24,12 @@ Formálna definícia jazyka pomocou EBNF:
 
 ## Validácia
 
-Overenie správnosti vety je implementované v každej triede v priečinku `builder`. Triedy overujú nasledovné podmienky:
-- k vytvoreným kľúčovým slovám bola vytvorená aj odpoveď
-- jazyk obsahuje kľúčové slovo na ukončenie chatbota
-- správnosť hĺbky kľúčových slov
+Validácia je súčasťou tried modelu jazyka - metóda **validate()** zahŕňa overenie:
+ - Prázdne a `null` reťazce
+ - Prázdny zoznam kľúčových slov
+ - Prázdny zoznam objektov mapujúcich kľúčové slová a odpovede
+ - Existenciu odpovede pre každý zoznam kľúčových slovo
+ - Možnosť ukončenia konverzácie s chatbotom
 
 
 ## Konkrétna syntax

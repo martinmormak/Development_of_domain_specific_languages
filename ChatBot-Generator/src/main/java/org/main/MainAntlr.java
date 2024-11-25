@@ -25,5 +25,7 @@ public class MainAntlr {
         ParseTreeWalker treeWalker = new ParseTreeWalker();
         DialogChatbotCustomListener listener = new DialogChatbotCustomListener();
         treeWalker.walk(listener, tree);
+        listener.getDialogChatbot().validate();
+        listener.getDialogChatbot().activateChatbot();
     }
 }

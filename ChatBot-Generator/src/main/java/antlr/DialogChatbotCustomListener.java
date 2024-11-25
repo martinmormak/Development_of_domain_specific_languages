@@ -8,7 +8,6 @@ public class DialogChatbotCustomListener extends DialogChatbotBaseListener {
     @Override
     public void exitName(DialogChatbotParser.NameContext ctx) {
         dialogChatbot = new DialogChatbot(ctx.STRING().getText());
-        System.out.println(ctx.STRING().getText());
     }
 
     @Override
@@ -18,11 +17,11 @@ public class DialogChatbotCustomListener extends DialogChatbotBaseListener {
 
     @Override
     public void exitOutro(DialogChatbotParser.OutroContext ctx) {
-        super.exitOutro(ctx);
+        dialogChatbot.setGoodbyeMessage(ctx.STRING().getText());
     }
 
     @Override
     public void exitNoResponse(DialogChatbotParser.NoResponseContext ctx) {
-        super.exitNoResponse(ctx);
+        dialogChatbot.setNoResponseMessage(ctx.STRING().getText());
     }
 }

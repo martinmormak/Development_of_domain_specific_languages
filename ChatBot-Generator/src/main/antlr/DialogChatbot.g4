@@ -1,6 +1,6 @@
 grammar DialogChatbot;
 
-chatbot: name NL intro NL outro NL noResponse NL triggerResponseMapper (NL triggerResponseMapper)*;
+chatbot: name NL+ intro NL+ outro NL+ noResponse NL+ triggerResponseMapper (NL+ triggerResponseMapper)*;
 triggerResponseMapper:
     '-'* keyword ('|' keyword)* '->' response #ResponseDefined
     | '<' keyword ('|' keyword)* '>' #QuitDefined
@@ -16,7 +16,7 @@ intro: 'intro' STRING;
 outro: 'outro' STRING;
 noResponse: 'noResponse' STRING;
 
-NL: '\r'? '\n';
-STRING: [a-zA-Z0-9:]~[\n]*;
-WS : [ \t\r\n]+ -> skip;
 
+NL: '\r'? '\n';
+STRING: '"'.*?'"';
+WS : [ \t\r]+ -> skip;

@@ -1,18 +1,18 @@
-name = ChatBot
-welcomeMessage = Welcome to ChatBot
-goodbyeMessage = See you later
-noResponseMessage = This question is beyond my limit of knowledge
+name "ChatBot"
+intro "Welcome to ChatBot"
+outro "See you later"
+noResponse "This question is beyond my limit of knowledge"
 
-joke -> Here is a good one. Do you know how NASA organizes a party? They planet.
-- dog -> Why do dogs run in circles? Because it would be hard for them to run in squares.
-book -> Here is a list of recommended books: <list of books>
-- flight -> Here is a list of scheduled flights from nearest airports: <list of flights>
--- new york -> Here is a list of scheduled flights from nearest airports to New York: <list of flights>
-- hotel -> Here are available hotels in this area: <list of hotels>
--- frankfurt -> Here are available hotels in Frankfurt: <list of hotels>
-- history -> Here are some recommended history books: <list of books>
-- fantasy -> Here are some recommended fantasy books: <list of books>
-game -> What kind of game do you wanna play?
-- board -> These board games have been popular recently: <list of games>
-- video -> How about one of these games? <list of games>
-< quit | end >
+"joke" -> "Here is a good one. Do you know how NASA organizes a party? They planet."
+- "dog" -> "Why do dogs run in circles? Because it would be hard for them to run in squares."
+"book" -> "Here is a list of recommended books: <list of books>"
+- "flight" -> "Here is a list of scheduled flights from nearest airports: <list of flights>"
+-- "new york" -> "Here is a list of scheduled flights from nearest airports to New York: <list of flights>"
+- "hotel" -> "Here are available hotels in this area: <list of hotels>"
+-- "frankfurt" -> "Here are available hotels in Frankfurt: <list of hotels>"
+- "history" -> "Here are some recommended history books: <list of books>"
+- "fantasy" -> "Here are some recommended fantasy books: <list of books>"
+"game" -> "What kind of game do you wanna play?"
+- "board" -> "These board games have been popular recently: <list of games>"
+- "video" -> "How about one of these games? <list of games>"
+< "quit" | "end" >

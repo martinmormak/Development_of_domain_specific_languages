@@ -9,9 +9,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DialogChatbotCustomListener extends DialogChatbotBaseListener {
+
     private DialogChatbot dialogChatbot;
     private final List<TriggerResponseMapper> triggerResponseMapperList = new ArrayList<>();
-    private List<String> keywordList = new ArrayList<>();
+    private String responseString;
+    private ActionType actionType;
+    private final List<String> keywordList = new ArrayList<>();
+    private  int dashCount = 0;
 
     public DialogChatbot getDialogChatbot() {
         dialogChatbot.addTrigger(triggerResponseMapperList);
@@ -39,21 +43,25 @@ public class DialogChatbotCustomListener extends DialogChatbotBaseListener {
     }
 
     @Override
-    public void enterResponseDefined(DialogChatbotParser.ResponseDefinedContext ctx) {
+    public void enterResponse(DialogChatbotParser.ResponseContext ctx) {
+        responseString = ctx.STRING().getText();
 
-        List<String> keywords = new ArrayList<>();
+        if(responseString.charAt(responseString.length() - 1) == '?') actionType = ActionType.QUESTION;
+        else actionType = ActionType.RESPOND;
+    }
 
-        for(DialogChatbotParser.KeywordContext keyword : ctx.keyword())
-            keywords.add(keyword.STRING().getText().trim());
+    @Override
+    public void enterDashes(DialogChatbotParser.DashesContext ctx) {
+        dashCount = ctx.getText().length();
+    }
 
-        String response = ctx.response().STRING().getText();
+    @Override
+    public void exitResponseDefined(DialogChatbotParser.ResponseDefinedContext ctx) {
 
-        ActionType action = ActionType.RESPOND;
-        if(response.charAt(response.length() - 1) == '?') action = ActionType.QUESTION;
+        List<String> keywords = new ArrayList<>(keywordList);
+        keywordList.clear();
 
-        TriggerResponseMapper triggerResponseMapper = new TriggerResponseMapper(new Response(response,action),keywords);
-
-        int dashCount = ctx.dashes().getText().length();
+        TriggerResponseMapper triggerResponseMapper = new TriggerResponseMapper(new Response(responseString,actionType),keywords);
 
         if(triggerResponseMapperList.isEmpty() || dashCount == 0) {
             triggerResponseMapperList.add(triggerResponseMapper);
@@ -71,22 +79,19 @@ public class DialogChatbotCustomListener extends DialogChatbotBaseListener {
         }
 
         visitedTRM.getTriggerResponseMapperList().add(triggerResponseMapper);
+
     }
 
     @Override
     public void exitQuitDefined(DialogChatbotParser.QuitDefinedContext ctx) {
 
-        List<String> keywords = new ArrayList<>();
-
-        for(DialogChatbotParser.KeywordContext keyword : ctx.keyword())
-            keywords.add(keyword.STRING().getText().trim());
-
-        TriggerResponseMapper triggerResponseMapper = new TriggerResponseMapper(new Response(null,ActionType.QUIT),keywords);
+        TriggerResponseMapper triggerResponseMapper = new TriggerResponseMapper(new Response(null,ActionType.QUIT),keywordList);
         dialogChatbot.addTrigger(triggerResponseMapper);
+        keywordList.clear();
     }
 
     @Override
-    public void enterKeyword(DialogChatbotParser.KeywordContext ctx) {
+    public void exitKeyword(DialogChatbotParser.KeywordContext ctx) {
         keywordList.add(ctx.STRING().getText().trim());
     }
 

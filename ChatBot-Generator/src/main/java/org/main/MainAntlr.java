@@ -7,6 +7,7 @@ import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CommonTokenStream;
 import org.antlr.v4.runtime.tree.ParseTree;
 import org.antlr.v4.runtime.tree.ParseTreeWalker;
+import org.core.DialogChatbot;
 
 import java.io.IOException;
 
@@ -26,7 +27,8 @@ public class MainAntlr {
         DialogChatbotCustomListener listener = new DialogChatbotCustomListener();
         treeWalker.walk(listener, tree);
 
-        listener.getDialogChatbot().validate();
-        listener.getDialogChatbot().activateChatbot();
+        DialogChatbot dialogChatBot = listener.getDialogChatbot();
+        dialogChatBot.validate();
+        dialogChatBot.activateChatbot();
     }
 }

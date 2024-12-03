@@ -47,6 +47,14 @@ Na implementáciu interného DSL bola ako hostiteľský jazyk použitá Java. Im
 
 Projekt obsahuje aj triedu [Converter](ChatBot-Generator/src/main/java/org/builder/txtConverter/Converter.java), ktorá spracuváva vetu napísanú v textovom súbore [domain_specific_language.txt](ChatBot-Generator/templates/domain_specific_language.txt) (ukážka: [MainConverter](ChatBot-Generator/src/main/java/org/main/MainConverter.java)). 
 
+### Externý doménovo-špecifický jazyk
+Konkrétna sytax je definovaná prostredníctvom gramatiky [DialogChatbot.g4](ChatBot-Generator/src/main/antlr/DialogChatbot.g4) pre nástroj ANTLR 4. <br>
+Strom odvodenia je spracovaný podľa vzoru Listener, trieda [DialogChatbotCustomListener](ChatBot-Generator/src/main/java/antlr/DialogChatbotCustomListener.java).<br>
+Balík: [antlr](ChatBot-Generator/src/main/java/antlr)<br>
+Ukážkové vety z jazyka:<br>
+ - [WeatherBot](ChatBot-Generator/templates/weather_report.txt)
+ - [Chatbot](ChatBot-Generator/templates/domain_specific_language.txt)
+
 
 ## Sémantika
 

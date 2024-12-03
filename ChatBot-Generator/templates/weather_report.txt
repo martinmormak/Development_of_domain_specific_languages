@@ -29,4 +29,6 @@ temperature -> The outside temperature is currently 25°C. It's going to drop to
 -- night -> The temperature tomorrow night will be 18°C.
 - Sunday -> The temperature on Sunday is going to drop to 19°C during the day and 15°C during the night.
 
+thank -> You're welcome! :)
+
 < quit | end >

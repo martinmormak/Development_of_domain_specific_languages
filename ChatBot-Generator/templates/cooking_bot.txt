@@ -3,7 +3,6 @@
 "outro" Thanks for cooking with me today! I hope your meal turns out great.
 "noResponse" I'm sorry. I do not have the knowledge to answer your prompt right now.
 
-
 recipe -> How about a simple vegetable soup? Saute onions and garlic, then add mixed vegetables, diced tomatoes, and broth. Season with salt, pepper, and herbs, then simmer for 20-30 minutes.
 
 soup -> How about a creamy tomato soup? Saute onions and garlic, then add canned tomatoes, vegetable broth, and a bit of sugar. Simmer for 20 minutes, blend until smooth, and stir in a splash of cream.
@@ -31,3 +30,6 @@ bake -> Here's a classic apple pie recipe. Fill a pie crust with sliced apples, 
 - simple -> Try banana bread! You’ll need ripe bananas, flour, sugar, eggs, and butter. It’s easy to make and really delicious.
 - gluten-free -> Try this flourless chocolate cake! You’ll need eggs, sugar, butter, and cocoa powder. It’s completely gluten-free.
 
+thank -> You're welcome! :)
+
+< quit | end >

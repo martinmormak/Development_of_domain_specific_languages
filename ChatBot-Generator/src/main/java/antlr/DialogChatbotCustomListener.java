@@ -63,7 +63,7 @@ public class DialogChatbotCustomListener extends DialogChatbotBaseListener {
 
         TriggerResponseMapper triggerResponseMapper = new TriggerResponseMapper(new Response(responseString,actionType),keywords);
 
-        if(triggerResponseMapperList.isEmpty() || dashCount == 0) {
+        if(dashCount == 0) {
             triggerResponseMapperList.add(triggerResponseMapper);
             return;
         }

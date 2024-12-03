@@ -1,0 +1,33 @@
+"name" CookingBot
+"intro" Hi there! I'm CookingBot, your cooking assistant. What would you like to cook today?
+"outro" Thanks for cooking with me today! I hope your meal turns out great.
+"noResponse" I'm sorry. I do not have the knowledge to answer your prompt right now.
+
+
+recipe -> How about a simple vegetable soup? Sauté onions and garlic, then add mixed vegetables, diced tomatoes, and broth. Season with salt, pepper, and herbs, then simmer for 20-30 minutes.
+
+soup -> How about a creamy tomato soup? Sauté onions and garlic, then add canned tomatoes, vegetable broth, and a bit of sugar. Simmer for 20 minutes, blend until smooth, and stir in a splash of cream.
+
+quick -> Here's a quick 20 minute stir-fry recipe. Sauté some chicken or tofu with your favorite veggies and a soy sauce-based marinade. Serve over rice or noodles!
+
+simple -> You can bake some classic muffins. You'll need flour, sugar, baking powder, milk, an egg, and butter. Mix everything together, pour into a muffin tin, and bake at 190°C for about 20 minutes.
+
+vegetarian -> How about a vegetable curry? Saute onions, garlic, and spices, then add your favorite veggies and coconut milk. Serve with rice or naan bread.
+
+chicken -> Try making a chicken salad! Shred cooked chicken and mix with mayo, mustard, and a bit of lemon juice. Add in some chopped celery and onions.
+- potatoes -> You can roast chicken and potatoes together. Season the chicken and potatoes with olive oil, garlic, and your favorite spices. Bake at 200°C for about 45 minutes.
+-- carrots -> Toss chicken, chopped potatoes, and carrots with olive oil, garlic, and your favorite herbs. Roast at 200°C for about 40-45 minutes, or until the chicken is cooked through and the veggies are tender.
+- rice -> How about a one-pan chicken and rice dish! Saute chicken in a pan with garlic, then add rice, chicken broth, and your favorite seasonings. Cover and simmer until the rice is cooked and the chicken is tender. Simple and flavorful!
+- pasta -> Here's a creamy chicken pasta recipe! Saute chicken in a pan, then add garlic, cream, and parmesan cheese to create a rich sauce. Toss with cooked pasta, season with salt and pepper, and enjoy a comforting meal!
+-- tomato -> You can try making a chicken pasta in tomato sauce. Cook the chicken and slice it, then saute garlic in olive oil, add canned tomatoes, and season with salt, pepper, and herbs. Toss in cooked pasta and chicken, simmer for a few minutes, and serve with parmesan.
+
+salad -> Toss together lettuce, cherry tomatoes, cucumber, and red onion. Add some grilled chicken or chickpeas for protein, then drizzle with olive oil, lemon juice, and your favorite dressing.
+
+pasta -> You can try some spaghetti aglio e olio. Sauté garlic in olive oil, add red pepper flakes, and toss in cooked pasta. Top with freshly grated parmesan and parsley.
+
+bake -> Here's a classic apple pie recipe. Fill a pie crust with sliced apples, sugar, cinnamon, and a bit of lemon juice. Top with another crust, seal the edges, and bake at 190°C for about 45 minutes.
+- savory -> How about the ultimate comfort food, a chicken pot pie? Mix cooked chicken, peas, carrots, and a creamy sauce made from flour, chicken broth, and milk. Put it in a pie crust, top with another crust, and bake at 200°C for 30-35 minutes.
+- quick -> How about making some quick chocolate chip cookies? You'll need flour, sugar, butter, an egg, vanilla extract, and chocolate chips. Mix the ingredients, scoop onto a baking tray, and bake at 190°C for about 10 minutes.
+- simple -> Try banana bread! You’ll need ripe bananas, flour, sugar, eggs, and butter. It’s easy to make and really delicious.
+- gluten-free -> Try this flourless chocolate cake! You’ll need eggs, sugar, butter, and cocoa powder. It’s completely gluten-free.
+

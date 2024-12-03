@@ -54,6 +54,7 @@ Balík: [antlr](ChatBot-Generator/src/main/java/antlr)<br>
 Ukážkové vety z jazyka:<br>
  - [WeatherBot](ChatBot-Generator/templates/weather_report.txt)
  - [Chatbot](ChatBot-Generator/templates/domain_specific_language.txt)
+ - [CookingBot](ChatBot-Generator/templates/cooking_bot.txt)
 
 
 ## Sémantika

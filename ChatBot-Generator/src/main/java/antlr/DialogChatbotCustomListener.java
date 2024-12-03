@@ -68,17 +68,12 @@ public class DialogChatbotCustomListener extends DialogChatbotBaseListener {
             return;
         }
 
-        int lastIndex = triggerResponseMapperList.size() - 1;
-        TriggerResponseMapper visitedTRM = triggerResponseMapperList.get(lastIndex);
-        for (int level = 1; level < dashCount; level++) {
-
-            if (visitedTRM.getTriggerResponseMapperList().isEmpty()) continue;
-
-            int visitedLastIndex = visitedTRM.getTriggerResponseMapperList().size() - 1;
-            visitedTRM = visitedTRM.getTriggerResponseMapperList().get(visitedLastIndex);
+        TriggerResponseMapper trm = triggerResponseMapperList.get(triggerResponseMapperList.size() - 1);
+        for (int lvl = 0; lvl < dashCount - 1; lvl++) {
+                List<TriggerResponseMapper> trmList = trm.getTriggerResponseMapperList();
+                trm = trmList.get(trmList.size() - 1);
         }
-
-        visitedTRM.getTriggerResponseMapperList().add(triggerResponseMapper);
+        trm.getTriggerResponseMapperList().add(triggerResponseMapper);
 
     }
 

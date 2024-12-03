@@ -4,11 +4,11 @@
 "noResponse" I'm sorry. I do not have the knowledge to answer your prompt right now.
 
 
-recipe -> How about a simple vegetable soup? Sauté onions and garlic, then add mixed vegetables, diced tomatoes, and broth. Season with salt, pepper, and herbs, then simmer for 20-30 minutes.
+recipe -> How about a simple vegetable soup? Saute onions and garlic, then add mixed vegetables, diced tomatoes, and broth. Season with salt, pepper, and herbs, then simmer for 20-30 minutes.
 
-soup -> How about a creamy tomato soup? Sauté onions and garlic, then add canned tomatoes, vegetable broth, and a bit of sugar. Simmer for 20 minutes, blend until smooth, and stir in a splash of cream.
+soup -> How about a creamy tomato soup? Saute onions and garlic, then add canned tomatoes, vegetable broth, and a bit of sugar. Simmer for 20 minutes, blend until smooth, and stir in a splash of cream.
 
-quick -> Here's a quick 20 minute stir-fry recipe. Sauté some chicken or tofu with your favorite veggies and a soy sauce-based marinade. Serve over rice or noodles!
+quick -> Here's a quick 20 minute stir-fry recipe. Saute some chicken or tofu with your favorite veggies and a soy sauce-based marinade. Serve over rice or noodles!
 
 simple -> You can bake some classic muffins. You'll need flour, sugar, baking powder, milk, an egg, and butter. Mix everything together, pour into a muffin tin, and bake at 190°C for about 20 minutes.
 
@@ -23,7 +23,7 @@ chicken -> Try making a chicken salad! Shred cooked chicken and mix with mayo, m
 
 salad -> Toss together lettuce, cherry tomatoes, cucumber, and red onion. Add some grilled chicken or chickpeas for protein, then drizzle with olive oil, lemon juice, and your favorite dressing.
 
-pasta -> You can try some spaghetti aglio e olio. Sauté garlic in olive oil, add red pepper flakes, and toss in cooked pasta. Top with freshly grated parmesan and parsley.
+pasta -> You can try some spaghetti aglio e olio. Saute garlic in olive oil, add red pepper flakes, and toss in cooked pasta. Top with freshly grated parmesan and parsley.
 
 bake -> Here's a classic apple pie recipe. Fill a pie crust with sliced apples, sugar, cinnamon, and a bit of lemon juice. Top with another crust, seal the edges, and bake at 190°C for about 45 minutes.
 - savory -> How about the ultimate comfort food, a chicken pot pie? Mix cooked chicken, peas, carrots, and a creamy sauce made from flour, chicken broth, and milk. Put it in a pie crust, top with another crust, and bake at 200°C for 30-35 minutes.

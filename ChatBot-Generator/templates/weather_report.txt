@@ -3,7 +3,7 @@
 "outro" Goodbye! Stay safe, whatever the weather!
 "noResponse" I'm sorry. I do not have the knowledge to answer your question right now.
 
-help -> I’m Weather Bot, here to answer simple weather questions. You can ask things like Is it going to rain? or What’s the forecast? or Is it sunny outside?
+help -> I’m Weather Bot, here to answer simple weather questions. You can ask things like Is it going to rain? or What’s the forecast? or similar questions.
 
 weather -> Today’s weather should be sunny in the morning and stormy in afternoon!
 - night -> It's going to be storming all night!

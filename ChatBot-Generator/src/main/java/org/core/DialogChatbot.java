@@ -37,17 +37,17 @@ public class DialogChatbot {
 
 
     private void printWelcomeMessage() {
-        if(welcomeMessage != null && !welcomeMessage.isEmpty())System.out.println(welcomeMessage);
+        if(welcomeMessage != null && !welcomeMessage.isEmpty()) System.out.println(welcomeMessage);
         else System.out.println("Welcome to " + chatBotName + "!");
     }
 
     private void printGoodbyeMessage() {
-        if(goodbyeMessage != null && !goodbyeMessage.isEmpty())System.out.println(goodbyeMessage);
+        if(goodbyeMessage != null && !goodbyeMessage.isEmpty()) System.out.println(goodbyeMessage);
         else System.out.println("Goodbye! Thanks for using " + chatBotName + "!");
     }
 
     private void printNoResponseMessage() {
-        if(noResponseMessage != null && !noResponseMessage.isEmpty())System.out.println(noResponseMessage);
+        if(noResponseMessage != null && !noResponseMessage.isEmpty()) System.out.println(noResponseMessage);
         else System.out.println("At this time cannot provide an answer to this specific prompt!");
     }
 

@@ -23,22 +23,22 @@ public class DialogChatbotCustomListener extends DialogChatbotBaseListener {
     }
 
     @Override
-    public void exitName(DialogChatbotParser.NameContext ctx) {
+    public void enterName(DialogChatbotParser.NameContext ctx) {
         dialogChatbot = new DialogChatbot(ctx.STRING().getText());
     }
 
     @Override
-    public void exitIntro(DialogChatbotParser.IntroContext ctx) {
+    public void enterIntro(DialogChatbotParser.IntroContext ctx) {
         dialogChatbot.setWelcomeMessage(ctx.STRING().getText());
     }
 
     @Override
-    public void exitOutro(DialogChatbotParser.OutroContext ctx) {
+    public void enterOutro(DialogChatbotParser.OutroContext ctx) {
         dialogChatbot.setGoodbyeMessage(ctx.STRING().getText());
     }
 
     @Override
-    public void exitNoResponse(DialogChatbotParser.NoResponseContext ctx) {
+    public void enterNoResponse(DialogChatbotParser.NoResponseContext ctx) {
         dialogChatbot.setNoResponseMessage(ctx.STRING().getText());
     }
 

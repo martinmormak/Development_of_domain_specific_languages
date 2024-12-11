@@ -53,6 +53,9 @@
       <node concept="3F0A7n" id="owVii8vhrh" role="3EZMnx">
         <ref role="1NtTu8" to="tpck:h0TrG11" resolve="name" />
       </node>
+      <node concept="3F0ifn" id="1COCBgi8qAp" role="3EZMnx">
+        <property role="3F0ifm" value="\n Welcome message: " />
+      </node>
       <node concept="l2Vlx" id="owVii8vhrb" role="2iSdaV" />
       <node concept="3F0A7n" id="owVii8vhrA" role="3EZMnx">
         <ref role="1NtTu8" to="ghhj:owVii8veeE" resolve="WecomeMessage" />

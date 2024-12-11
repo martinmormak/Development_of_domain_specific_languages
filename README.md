@@ -8,7 +8,7 @@ Doménový model jazyka je vyjadrený pomocou nižšie uvedeného UML diagramu t
 
 Formálna definícia jazyka pomocou EBNF:
 ```
-    Chatbot -> Name Intro Outro noResponse TriggerResponseMapper+
+    Chatbot -> Name Intro Outro TriggerResponseMapper+
     TriggerResponseMapper -> Keyword+ TriggerResponseMapper* Response
     Keyword -> string
     Response -> string ActionType
@@ -16,7 +16,6 @@ Formálna definícia jazyka pomocou EBNF:
     Name -> string
     Intro -> string
     Outro -> string 
-    noResponse -> string
 ```
 
 **Definovanie chatbota:** Dialógový chatbot [DialogChatbot](ChatBot-Generator/src/main/java/org/core/DialogChatbot.java) má nadefinované rôzne kombinácie kľúčových slov [TriggerResponseMapper](ChatBot-Generator/src/main/java/org/core/TriggerResponseMapper.java), ktoré porovnáva so vstupom od používateľa. K týmto kombináciám sú priradené odpovede [Response](ChatBot-Generator/src/main/java/org/core/Response.java). Každá odpoveď má svoj typ [ActionType](ChatBot-Generator/src/main/java/org/core/ActionType.java), ktorý opisuje reakciu chatbota na danú kombináciu slov.

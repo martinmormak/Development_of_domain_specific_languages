@@ -15,6 +15,7 @@
       <concept id="1071666914219" name="jetbrains.mps.lang.editor.structure.ConceptEditorDeclaration" flags="ig" index="24kQdi" />
       <concept id="1140524381322" name="jetbrains.mps.lang.editor.structure.CellModel_ListWithRole" flags="ng" index="2czfm3">
         <child id="1140524464360" name="cellLayout" index="2czzBx" />
+        <child id="1140524464359" name="emptyCellModel" index="2czzBI" />
       </concept>
       <concept id="1237303669825" name="jetbrains.mps.lang.editor.structure.CellLayout_Indent" flags="nn" index="l2Vlx" />
       <concept id="1237307900041" name="jetbrains.mps.lang.editor.structure.IndentLayoutIndentStyleClassItem" flags="ln" index="lj46D" />
@@ -50,21 +51,42 @@
   <node concept="24kQdi" id="owVii8vhr6">
     <ref role="1XX52x" to="ghhj:owVii8veeC" resolve="DialogChatbot" />
     <node concept="3EZMnI" id="owVii8vhr8" role="2wV5jI">
+      <node concept="3F0ifn" id="1COCBgi8ZoW" role="3EZMnx">
+        <property role="3F0ifm" value="Name: " />
+      </node>
       <node concept="3F0A7n" id="owVii8vhrh" role="3EZMnx">
         <ref role="1NtTu8" to="tpck:h0TrG11" resolve="name" />
+        <node concept="ljvvj" id="1COCBgi8Zon" role="3F10Kt">
+          <property role="VOm3f" value="true" />
+        </node>
       </node>
-      <node concept="3F0ifn" id="1COCBgi8qAp" role="3EZMnx">
-        <property role="3F0ifm" value="\n Welcome message: " />
+      <node concept="3F0ifn" id="1COCBgi8Zp8" role="3EZMnx">
+        <property role="3F0ifm" value="Welcome message: " />
       </node>
       <node concept="l2Vlx" id="owVii8vhrb" role="2iSdaV" />
       <node concept="3F0A7n" id="owVii8vhrA" role="3EZMnx">
         <ref role="1NtTu8" to="ghhj:owVii8veeE" resolve="WecomeMessage" />
+        <node concept="ljvvj" id="1COCBgi8Zo_" role="3F10Kt">
+          <property role="VOm3f" value="true" />
+        </node>
+      </node>
+      <node concept="3F0ifn" id="1COCBgi8Zpt" role="3EZMnx">
+        <property role="3F0ifm" value="Goodbye message: " />
       </node>
       <node concept="3F0A7n" id="owVii8vhrD" role="3EZMnx">
         <ref role="1NtTu8" to="ghhj:owVii8veeF" resolve="GoodbyeMessage" />
+        <node concept="ljvvj" id="1COCBgi8Zou" role="3F10Kt">
+          <property role="VOm3f" value="true" />
+        </node>
+      </node>
+      <node concept="3F0ifn" id="1COCBgi8ZpV" role="3EZMnx">
+        <property role="3F0ifm" value="No response message: " />
       </node>
       <node concept="3F0A7n" id="owVii8vhrG" role="3EZMnx">
         <ref role="1NtTu8" to="ghhj:owVii8veeG" resolve="NoRepsonseMessage" />
+        <node concept="ljvvj" id="1COCBgi8Zqp" role="3F10Kt">
+          <property role="VOm3f" value="true" />
+        </node>
       </node>
       <node concept="3F0ifn" id="owVii8vhrK" role="3EZMnx">
         <property role="3F0ifm" value="triggerResponseMapers:" />
@@ -108,6 +130,7 @@
           <property role="VOm3f" value="true" />
         </node>
         <node concept="l2Vlx" id="owVii8vhsk" role="2czzBx" />
+        <node concept="3F0ifn" id="5UuLRva$WZM" role="2czzBI" />
       </node>
       <node concept="l2Vlx" id="owVii8vhs3" role="2iSdaV" />
       <node concept="3F0ifn" id="owVii8vhsm" role="3EZMnx">
@@ -176,16 +199,13 @@
   <node concept="24kQdi" id="owVii8vht7">
     <ref role="1XX52x" to="ghhj:owVii8vhsZ" resolve="Question" />
     <node concept="3EZMnI" id="owVii8vht9" role="2wV5jI">
-      <node concept="3F0A7n" id="owVii8vhtc" role="3EZMnx">
+      <node concept="3F0A7n" id="5UuLRva_uFz" role="3EZMnx">
         <ref role="1NtTu8" to="ghhj:owVii8vht0" resolve="response" />
-        <node concept="ljvvj" id="owVii8vhtd" role="3F10Kt">
-          <property role="VOm3f" value="true" />
-        </node>
-      </node>
-      <node concept="3F0ifn" id="owVii8vhtf" role="3EZMnx">
-        <property role="3F0ifm" value="?" />
       </node>
       <node concept="l2Vlx" id="owVii8vhtb" role="2iSdaV" />
+      <node concept="3F0ifn" id="5UuLRva_uFA" role="3EZMnx">
+        <property role="3F0ifm" value="?" />
+      </node>
     </node>
   </node>
   <node concept="24kQdi" id="owVii8vhtk">

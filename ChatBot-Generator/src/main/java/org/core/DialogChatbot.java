@@ -101,17 +101,39 @@ public class DialogChatbot {
 
         input = input.toLowerCase();
 
+        List<DepthTriggerResponseMapperPair> depthTriggerResponseMapperPairList = new ArrayList<>();
         for (TriggerResponseMapper triggerResponseMapper : triggerResponseMapperList) {
 
             if(!triggerResponseMapper.matchesSequence(input)) continue;
-
-            TriggerResponseMapper newTriggerResponseMapper = this.getTrigger(input, triggerResponseMapper.getTriggerResponseMapperList());
-
-            if(newTriggerResponseMapper != null) return newTriggerResponseMapper;
-            return triggerResponseMapper;
+            depthTriggerResponseMapperPairList.addAll(this.getTRMLIST(0, input, triggerResponseMapper));
         }
 
-        return null;
+        return getDeepestTriggerResponseMapper(depthTriggerResponseMapperPairList);
+    }
+
+    private List<DepthTriggerResponseMapperPair> getTRMLIST(int depth, String input, TriggerResponseMapper trm){
+        List<TriggerResponseMapper> triggerResponseMapperList = trm.getTriggerResponseMapperList();
+        List<DepthTriggerResponseMapperPair> newTriggerResponseMapper = new ArrayList<>();
+
+        for (TriggerResponseMapper triggerResponseMapper : triggerResponseMapperList) {
+
+            if(!triggerResponseMapper.matchesSequence(input)) continue;
+            newTriggerResponseMapper.addAll(this.getTRMLIST(++depth, input, triggerResponseMapper));
+        }
+
+        if(newTriggerResponseMapper.isEmpty()) newTriggerResponseMapper.add(new DepthTriggerResponseMapperPair(depth,trm)) ;
+        return newTriggerResponseMapper;
+    }
+
+    private TriggerResponseMapper getDeepestTriggerResponseMapper(List<DepthTriggerResponseMapperPair> depthTriggerResponseMapperPairList){
+        if(depthTriggerResponseMapperPairList == null || depthTriggerResponseMapperPairList.isEmpty()) return null;
+
+        DepthTriggerResponseMapperPair depthTriggerResponseMapperPair = depthTriggerResponseMapperPairList.get(0);
+        for (DepthTriggerResponseMapperPair dtrmp : depthTriggerResponseMapperPairList) {
+            if(dtrmp.depth() > depthTriggerResponseMapperPair.depth()) depthTriggerResponseMapperPair = dtrmp;
+        }
+
+        return depthTriggerResponseMapperPair.triggerResponseMapper();
     }
 
     private static String getUserInput(Scanner input) {

@@ -9,11 +9,11 @@ weather -> Today’s weather should be sunny in the morning and stormy in aftern
 - night -> It's going to be storming all night!
 - week -> The weather this week will have ups and downs sunshine, rain, and even storms.
 -- next -> The weather next week will be mostly sunny.
-- tomorrow -> It's going to be sunny all day!
+- tomorrow -> It's going to be sunny all day.
 -- night -> The sky is going to be clear all night tomorrow.
 - Sunday -> The sky is going to be a bit cloudy on Sunday. There are low chances of rain though.
 
-rain -> Prepare for a heavy storm this afternoon.
+rain -> Prepare for a heavy storm this afternoon?
 - night -> It will be storming and raining heavily all night.
 - week -> It is going to be raining several days this week.
 -- next -> It is going to be raining next week on Monday.

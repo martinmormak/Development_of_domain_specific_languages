@@ -16,7 +16,7 @@ public class MainAntlr {
     public static void main(String[] args) {
         DialogChatbotLexer lexer;
         try {
-            lexer = new DialogChatbotLexer(CharStreams.fromFileName("./templates/weather_report.txt"));
+            lexer = new DialogChatbotLexer(CharStreams.fromFileName("./templates/cooking_bot.txt"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

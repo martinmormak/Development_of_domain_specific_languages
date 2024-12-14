@@ -26,6 +26,9 @@
       <concept id="441613504646800336" name="ChatBotLanguage.structure.KeyWord" flags="ng" index="2en0VO">
         <property id="441613504646800337" name="keyWord" index="2en0VP" />
       </concept>
+      <concept id="441613504646813503" name="ChatBotLanguage.structure.Question" flags="ng" index="2envCr">
+        <property id="441613504646813504" name="response" index="2envD$" />
+      </concept>
       <concept id="441613504646813496" name="ChatBotLanguage.structure.Quit" flags="ng" index="2envCs" />
       <concept id="441613504646813497" name="ChatBotLanguage.structure.Respond" flags="ng" index="2envCt">
         <property id="441613504646813500" name="response" index="2envCo" />
@@ -37,27 +40,45 @@
     <property role="2en0Ue" value="Hello and welcome to this chatBot" />
     <property role="2en0Uf" value="Goodbye" />
     <property role="2en0U8" value="Cannot responed to this message" />
-    <node concept="2en0Ua" id="5JVhFeLBULs" role="2en0U9">
-      <node concept="2en0VO" id="5JVhFeLBULt" role="2en0VE">
-        <property role="2en0VP" value="slovicko" />
-      </node>
-      <node concept="2en0Ua" id="5JVhFeLC2as" role="2en0Ur">
-        <node concept="2en0VO" id="5JVhFeLC2at" role="2en0VE">
-          <property role="2en0VP" value="word" />
+    <node concept="2en0Ua" id="18SS9O7diWN" role="2en0U9">
+      <node concept="2en0Ua" id="18SS9O7diWZ" role="2en0Ur">
+        <node concept="2en0VO" id="18SS9O7diX0" role="2en0VE">
+          <property role="2en0VP" value="quit" />
         </node>
-        <node concept="2envCt" id="5JVhFeLC2av" role="2en0Uq">
-          <property role="2envCo" value="pes" />
+        <node concept="2en0VO" id="18SS9O7diX4" role="2en0VE">
+          <property role="2en0VP" value="end" />
         </node>
+        <node concept="2en0VO" id="18SS9O7diX5" role="2en0VE">
+          <property role="2en0VP" value="odid" />
+        </node>
+        <node concept="2envCs" id="18SS9O7diX2" role="2en0Uq" />
       </node>
-      <node concept="2envCt" id="5JVhFeLC2a$" role="2en0Uq">
-        <property role="2envCo" value="pes1" />
+      <node concept="2en0VO" id="18SS9O7diWO" role="2en0VE">
+        <property role="2en0VP" value="ahoj" />
+      </node>
+      <node concept="2en0VO" id="18SS9O7diWQ" role="2en0VE">
+        <property role="2en0VP" value="ja" />
+      </node>
+      <node concept="2en0VO" id="18SS9O7diWR" role="2en0VE">
+        <property role="2en0VP" value="sa" />
+      </node>
+      <node concept="2en0VO" id="18SS9O7diWS" role="2en0VE">
+        <property role="2en0VP" value="volam" />
+      </node>
+      <node concept="2envCt" id="18SS9O7diWU" role="2en0Uq">
+        <property role="2envCo" value="peter" />
       </node>
     </node>
-    <node concept="2en0Ua" id="5JVhFeLC2aA" role="2en0U9">
-      <node concept="2en0VO" id="5JVhFeLC2aB" role="2en0VE">
-        <property role="2en0VP" value="quit" />
+    <node concept="2en0Ua" id="18SS9O7diWW" role="2en0U9">
+      <node concept="2en0VO" id="18SS9O7diWX" role="2en0VE">
+        <property role="2en0VP" value="help" />
       </node>
-      <node concept="2envCs" id="5JVhFeLC9Ns" role="2en0Uq" />
+      <node concept="2en0VO" id="18SS9O7diX7" role="2en0VE">
+        <property role="2en0VP" value="pomoc" />
+      </node>
+      <node concept="2envCr" id="18SS9O7diX8" role="2en0Uq">
+        <property role="2envD$" value="Do you need help" />
+      </node>
     </node>
   </node>
 </model>

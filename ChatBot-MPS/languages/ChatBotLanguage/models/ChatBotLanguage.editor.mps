@@ -15,8 +15,10 @@
     <language id="18bc6592-03a6-4e29-a83a-7ff23bde13ba" name="jetbrains.mps.lang.editor">
       <concept id="1071666914219" name="jetbrains.mps.lang.editor.structure.ConceptEditorDeclaration" flags="ig" index="24kQdi" />
       <concept id="1140524381322" name="jetbrains.mps.lang.editor.structure.CellModel_ListWithRole" flags="ng" index="2czfm3">
+        <property id="1140524450557" name="separatorText" index="2czwfO" />
         <child id="1140524464360" name="cellLayout" index="2czzBx" />
       </concept>
+      <concept id="1106270549637" name="jetbrains.mps.lang.editor.structure.CellLayout_Horizontal" flags="nn" index="2iRfu4" />
       <concept id="1237303669825" name="jetbrains.mps.lang.editor.structure.CellLayout_Indent" flags="nn" index="l2Vlx" />
       <concept id="1237307900041" name="jetbrains.mps.lang.editor.structure.IndentLayoutIndentStyleClassItem" flags="ln" index="lj46D" />
       <concept id="1237308012275" name="jetbrains.mps.lang.editor.structure.IndentLayoutNewLineStyleClassItem" flags="ln" index="ljvvj" />
@@ -88,7 +90,13 @@
           <property role="VOm3f" value="true" />
         </node>
       </node>
+      <node concept="3F0ifn" id="18SS9O7d4hj" role="3EZMnx">
+        <node concept="ljvvj" id="18SS9O7d4hl" role="3F10Kt">
+          <property role="VOm3f" value="true" />
+        </node>
+      </node>
       <node concept="3F0ifn" id="5JVhFeLC2pI" role="3EZMnx">
+        <property role="3F0ifm" value="Trigger to response mappers:" />
         <node concept="ljvvj" id="5JVhFeLC2pL" role="3F10Kt">
           <property role="VOm3f" value="true" />
         </node>
@@ -111,38 +119,24 @@
   <node concept="24kQdi" id="owVii8vhrR">
     <ref role="1XX52x" to="ghhj:owVii8veeI" resolve="TriggerResponseMapper" />
     <node concept="3EZMnI" id="owVii8vhs0" role="2wV5jI">
-      <node concept="3F0ifn" id="5JVhFeLBNo7" role="3EZMnx">
-        <property role="3F0ifm" value="#Trigger Response Mapper#" />
-        <node concept="ljvvj" id="5JVhFeLBNo9" role="3F10Kt">
-          <property role="VOm3f" value="true" />
-        </node>
-      </node>
       <node concept="3F0ifn" id="owVii8vhse" role="3EZMnx">
-        <property role="3F0ifm" value="keyWords:" />
+        <property role="3F0ifm" value="Map:" />
         <node concept="ljvvj" id="owVii8vhsf" role="3F10Kt">
           <property role="VOm3f" value="true" />
         </node>
       </node>
-      <node concept="3F2HdR" id="owVii8vhsg" role="3EZMnx">
-        <ref role="1NtTu8" to="ghhj:owVii8vefe" resolve="keyWords" />
-        <node concept="lj46D" id="owVii8vhsh" role="3F10Kt">
-          <property role="VOm3f" value="true" />
+      <node concept="3EZMnI" id="18SS9O7bT4A" role="3EZMnx">
+        <node concept="2iRfu4" id="18SS9O7bT4B" role="2iSdaV" />
+        <node concept="3F2HdR" id="18SS9O7bT4D" role="3EZMnx">
+          <property role="2czwfO" value="   |" />
+          <ref role="1NtTu8" to="ghhj:owVii8vefe" resolve="keyWords" />
+          <node concept="2iRfu4" id="18SS9O7bT4F" role="2czzBx" />
         </node>
-        <node concept="ljvvj" id="owVii8vhsi" role="3F10Kt">
-          <property role="VOm3f" value="true" />
-        </node>
-        <node concept="pj6Ft" id="owVii8vhsj" role="3F10Kt">
-          <property role="VOm3f" value="true" />
-        </node>
-        <node concept="l2Vlx" id="owVii8vhsk" role="2czzBx" />
+      </node>
+      <node concept="3F0ifn" id="18SS9O7ah$w" role="3EZMnx">
+        <property role="3F0ifm" value="--&gt;" />
       </node>
       <node concept="l2Vlx" id="owVii8vhs3" role="2iSdaV" />
-      <node concept="3F0ifn" id="owVii8vhsm" role="3EZMnx">
-        <property role="3F0ifm" value="response:" />
-        <node concept="ljvvj" id="owVii8vhsn" role="3F10Kt">
-          <property role="VOm3f" value="true" />
-        </node>
-      </node>
       <node concept="3F1sOY" id="owVii8vhso" role="3EZMnx">
         <ref role="1NtTu8" to="ghhj:owVii8veeY" resolve="response" />
         <node concept="lj46D" id="owVii8vhsp" role="3F10Kt">
@@ -153,10 +147,7 @@
         </node>
       </node>
       <node concept="3F0ifn" id="5JVhFeLBFZg" role="3EZMnx">
-        <property role="3F0ifm" value="- Nested Trigger" />
-        <node concept="ljvvj" id="5JVhFeLBFZi" role="3F10Kt">
-          <property role="VOm3f" value="true" />
-        </node>
+        <property role="3F0ifm" value="- Nested " />
       </node>
       <node concept="3F2HdR" id="owVii8vhsu" role="3EZMnx">
         <ref role="1NtTu8" to="ghhj:owVii8veeZ" resolve="triggerResponseMapper" />
@@ -167,9 +158,6 @@
           <property role="VOm3f" value="true" />
         </node>
         <node concept="l2Vlx" id="owVii8vhsy" role="2czzBx" />
-      </node>
-      <node concept="3F0ifn" id="5JVhFeLBULz" role="3EZMnx">
-        <property role="3F0ifm" value="#End of mapper#" />
       </node>
     </node>
   </node>
@@ -190,7 +178,7 @@
     <node concept="3EZMnI" id="owVii8vhsM" role="2wV5jI">
       <node concept="3F0A7n" id="owVii8vhsP" role="3EZMnx">
         <ref role="1NtTu8" to="ghhj:owVii8vefh" resolve="keyWord" />
-        <node concept="ljvvj" id="owVii8vhsQ" role="3F10Kt">
+        <node concept="lj46D" id="18SS9O7c0rx" role="3F10Kt">
           <property role="VOm3f" value="true" />
         </node>
       </node>
@@ -200,10 +188,10 @@
   <node concept="24kQdi" id="owVii8vht7">
     <ref role="1XX52x" to="ghhj:owVii8vhsZ" resolve="Question" />
     <node concept="3EZMnI" id="owVii8vht9" role="2wV5jI">
-      <node concept="3F0A7n" id="5JVhFeLBe_0" role="3EZMnx">
+      <node concept="3F0A7n" id="18SS9O7diXa" role="3EZMnx">
         <ref role="1NtTu8" to="ghhj:owVii8vht0" resolve="response" />
       </node>
-      <node concept="3F0ifn" id="5JVhFeLBe_3" role="3EZMnx">
+      <node concept="3F0ifn" id="18SS9O7diXd" role="3EZMnx">
         <property role="3F0ifm" value="?" />
       </node>
       <node concept="l2Vlx" id="owVii8vhtb" role="2iSdaV" />

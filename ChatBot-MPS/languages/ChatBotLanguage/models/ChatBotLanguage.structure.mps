@@ -68,6 +68,13 @@
       <property role="20lbJX" value="fLJekj6/_1__n" />
       <ref role="20lvS9" node="owVii8veeI" resolve="TriggerResponseMapper" />
     </node>
+    <node concept="1TJgyj" id="2q933IQuVvW" role="1TKVEi">
+      <property role="IQ2ns" value="2776764095854786556" />
+      <property role="20lmBu" value="fLJjDmT/aggregation" />
+      <property role="20kJfa" value="quit" />
+      <property role="20lbJX" value="fLJekj4/_1" />
+      <ref role="20lvS9" node="owVii8vhsS" resolve="Quit" />
+    </node>
     <node concept="PrWs8" id="owVii8veeL" role="PzmwI">
       <ref role="PrY4T" to="tpck:h0TrEE$" resolve="INamedConcept" />
     </node>
@@ -117,7 +124,14 @@
   <node concept="1TIwiD" id="owVii8vhsS">
     <property role="EcuMT" value="441613504646813496" />
     <property role="TrG5h" value="Quit" />
-    <ref role="1TJDcQ" node="owVii8vef2" resolve="Response" />
+    <ref role="1TJDcQ" to="tpck:gw2VY9q" resolve="BaseConcept" />
+    <node concept="1TJgyj" id="2q933IQuVvZ" role="1TKVEi">
+      <property role="IQ2ns" value="2776764095854786559" />
+      <property role="20lmBu" value="fLJjDmT/aggregation" />
+      <property role="20kJfa" value="keyWords" />
+      <property role="20lbJX" value="fLJekj6/_1__n" />
+      <ref role="20lvS9" node="owVii8vefg" resolve="KeyWord" />
+    </node>
   </node>
   <node concept="1TIwiD" id="owVii8vhsT">
     <property role="EcuMT" value="441613504646813497" />

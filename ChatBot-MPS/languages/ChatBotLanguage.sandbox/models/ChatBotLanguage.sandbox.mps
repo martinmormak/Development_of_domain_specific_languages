@@ -22,6 +22,7 @@
         <property id="441613504646800298" name="WecomeMessage" index="2en0Ue" />
         <property id="441613504646800299" name="GoodbyeMessage" index="2en0Uf" />
         <child id="441613504646800301" name="triggerResponseMapers" index="2en0U9" />
+        <child id="2776764095854786556" name="quit" index="2gWFJ7" />
       </concept>
       <concept id="441613504646800336" name="ChatBotLanguage.structure.KeyWord" flags="ng" index="2en0VO">
         <property id="441613504646800337" name="keyWord" index="2en0VP" />
@@ -29,7 +30,9 @@
       <concept id="441613504646813503" name="ChatBotLanguage.structure.Question" flags="ng" index="2envCr">
         <property id="441613504646813504" name="response" index="2envD$" />
       </concept>
-      <concept id="441613504646813496" name="ChatBotLanguage.structure.Quit" flags="ng" index="2envCs" />
+      <concept id="441613504646813496" name="ChatBotLanguage.structure.Quit" flags="ng" index="2envCs">
+        <child id="2776764095854786559" name="keyWords" index="2gWFJ4" />
+      </concept>
       <concept id="441613504646813497" name="ChatBotLanguage.structure.Respond" flags="ng" index="2envCt">
         <property id="441613504646813500" name="response" index="2envCo" />
       </concept>
@@ -51,7 +54,25 @@
         <node concept="2en0VO" id="18SS9O7diX5" role="2en0VE">
           <property role="2en0VP" value="odid" />
         </node>
-        <node concept="2envCs" id="18SS9O7diX2" role="2en0Uq" />
+        <node concept="2envCt" id="6GrBbmj64Fi" role="2en0Uq">
+          <property role="2envCo" value="quit" />
+        </node>
+      </node>
+      <node concept="2en0Ua" id="6GrBbmj7fEP" role="2en0Ur">
+        <node concept="2en0Ua" id="6GrBbmj7fEX" role="2en0Ur">
+          <node concept="2en0VO" id="6GrBbmj7fEY" role="2en0VE">
+            <property role="2en0VP" value="ina" />
+          </node>
+          <node concept="2envCt" id="6GrBbmj7fF0" role="2en0Uq">
+            <property role="2envCo" value="a toto je uz ina uroven" />
+          </node>
+        </node>
+        <node concept="2en0VO" id="6GrBbmj7fEQ" role="2en0VE">
+          <property role="2en0VP" value="ta ista uroven" />
+        </node>
+        <node concept="2envCr" id="6GrBbmj7fES" role="2en0Uq">
+          <property role="2envD$" value="som na rovnakej urovni" />
+        </node>
       </node>
       <node concept="2en0VO" id="18SS9O7diWO" role="2en0VE">
         <property role="2en0VP" value="ahoj" />
@@ -78,6 +99,14 @@
       </node>
       <node concept="2envCr" id="18SS9O7diX8" role="2en0Uq">
         <property role="2envD$" value="Do you need help" />
+      </node>
+    </node>
+    <node concept="2envCs" id="6GrBbmj6gQs" role="2gWFJ7">
+      <node concept="2en0VO" id="6GrBbmj6gQt" role="2gWFJ4">
+        <property role="2en0VP" value="quit" />
+      </node>
+      <node concept="2en0VO" id="6GrBbmj6DKG" role="2gWFJ4">
+        <property role="2en0VP" value="koniec" />
       </node>
     </node>
   </node>

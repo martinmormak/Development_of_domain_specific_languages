@@ -83,3 +83,50 @@ h1 {
   box-shadow: #3c4fe0 0 3px 7px inset;
   transform: translateY(2px);
 }
+
+.bubble {
+  --r: 1em;
+  --t: 1.5em;
+
+  max-width: 300px;
+  padding: 1em;
+  border-inline: var(--t) solid #0000;
+  border-radius: calc(var(--r) + var(--t))/var(--r);
+  mask:
+          radial-gradient(100% 100% at var(--_p) 0,#0000 99%,#000 102%)
+          var(--_p) 100%/var(--t) var(--t) no-repeat,
+          linear-gradient(#000 0 0) padding-box;
+  /*background: linear-gradient(135deg,#FE6D00,#1384C5) border-box;*/
+  color: #fff;
+}
+.chatbot {
+  --_p: 0;
+  border-bottom-left-radius: 0 0;
+  place-self: start;
+  background: #399898;
+}
+.user {
+  --_p: 100%;
+  border-bottom-right-radius: 0 0;
+  place-self: end;
+  background: #3f3fa8;
+}
+
+
+.send-button {
+  padding: 16px 42px;
+  border-radius: 3px;
+  box-shadow: 0px 0px 12px -2px rgba(0,0,0,0.5);
+  line-height: 1.25;
+  background: #FC6E51;
+  text-decoration: none;
+  user-select: none;
+  color: white;
+  font-size: 16px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  position: relative;
+  transition: background-color .6s ease;
+  overflow: hidden;
+
+}

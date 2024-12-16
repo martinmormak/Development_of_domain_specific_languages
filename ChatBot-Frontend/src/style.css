@@ -4,6 +4,10 @@
   padding: 0;
 }
 
+main {
+  padding: 2rem;
+}
+
 body {
   background-color: rgba(149, 197, 223, 0.11);
   background-image:  repeating-radial-gradient(transparent 0, rgba(92, 63, 22, 0.07) ), repeating-linear-gradient( rgba(94, 108, 174, 0.38), rgba(155, 198, 248, 0.44));
@@ -16,6 +20,8 @@ body {
 
 #app {
   width: 45rem;
+  min-height: 30rem;
+
   text-align: center;
 
   margin: 2rem auto auto auto;
@@ -28,16 +34,11 @@ body {
 
   box-shadow: rgba(17, 17, 26, 0.1) 0px 4px 16px, rgba(17, 17, 26, 0.1) 0px 8px 24px, rgba(17, 17, 26, 0.1) 0px 16px 56px;}
 
-  main {
-  padding: 2rem;
-  height: 20rem;
-}
-
 h1 {
   margin-top: 1rem;
 }
 
-.button {
+.btn {
   align-items: center;
   appearance: none;
   background-image: radial-gradient(100% 100% at 100% 0, #5adaff 0, #5468ff 100%);
@@ -69,16 +70,63 @@ h1 {
   margin-top: 2rem;
 }
 
-.button:focus {
+.btn:focus {
   box-shadow: #3c4fe0 0 0 0 1.5px inset, rgba(45, 35, 66, .4) 0 2px 4px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #3c4fe0 0 -3px 0 inset;
 }
 
-.button:hover {
+.btn:hover {
   box-shadow: rgba(45, 35, 66, .4) 0 4px 8px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #3c4fe0 0 -3px 0 inset;
   transform: translateY(-2px);
 }
 
-.button:active {
+.btn:active {
   box-shadow: #3c4fe0 0 3px 7px inset;
   transform: translateY(2px);
+}
+
+.bubble {
+  --r: 1em;
+  --t: 1.5em;
+
+  max-width: 300px;
+  padding: 1em;
+  border-inline: var(--t) solid #0000;
+  border-radius: calc(var(--r) + var(--t))/var(--r);
+  mask:
+          radial-gradient(100% 100% at var(--_p) 0,#0000 99%,#000 102%)
+          var(--_p) 100%/var(--t) var(--t) no-repeat,
+          linear-gradient(#000 0 0) padding-box;
+  /*background: linear-gradient(135deg,#FE6D00,#1384C5) border-box;*/
+  color: #fff;
+}
+.chatbot {
+  --_p: 0;
+  border-bottom-left-radius: 0 0;
+  place-self: start;
+  background: #399898;
+}
+.user {
+  --_p: 100%;
+  border-bottom-right-radius: 0 0;
+  place-self: end;
+  background: #3f3fa8;
+}
+
+
+.send-button {
+  padding: 16px 42px;
+  border-radius: 3px;
+  box-shadow: 0px 0px 12px -2px rgba(0,0,0,0.5);
+  line-height: 1.25;
+  background: #FC6E51;
+  text-decoration: none;
+  user-select: none;
+  color: white;
+  font-size: 16px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  position: relative;
+  transition: background-color .6s ease;
+  overflow: hidden;
+
 }

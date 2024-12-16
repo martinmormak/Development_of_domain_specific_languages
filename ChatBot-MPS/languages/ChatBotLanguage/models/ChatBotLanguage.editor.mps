@@ -29,7 +29,6 @@
       <concept id="1186414536763" name="jetbrains.mps.lang.editor.structure.BooleanStyleSheetItem" flags="ln" index="VOi$J">
         <property id="1186414551515" name="flag" index="VOm3f" />
       </concept>
-      <concept id="1186414928363" name="jetbrains.mps.lang.editor.structure.SelectableStyleSheetItem" flags="ln" index="VPM3Z" />
       <concept id="1139848536355" name="jetbrains.mps.lang.editor.structure.CellModel_WithRole" flags="ng" index="1$h60E">
         <reference id="1140103550593" name="relationDeclaration" index="1NtTu8" />
       </concept>
@@ -206,14 +205,19 @@
   </node>
   <node concept="24kQdi" id="owVii8vhtk">
     <ref role="1XX52x" to="ghhj:owVii8vhsS" resolve="Quit" />
-    <node concept="3EZMnI" id="6GrBbmj6he$" role="2wV5jI">
-      <node concept="3F2HdR" id="6GrBbmj6heC" role="3EZMnx">
-        <property role="2czwfO" value="  |" />
-        <ref role="1NtTu8" to="ghhj:2q933IQuVvZ" />
-        <node concept="2iRfu4" id="6GrBbmj6heF" role="2czzBx" />
-        <node concept="VPM3Z" id="6GrBbmj6heG" role="3F10Kt" />
+    <node concept="3EZMnI" id="2IUuwqLsiV6" role="2wV5jI">
+      <node concept="l2Vlx" id="2IUuwqLsiV7" role="2iSdaV" />
+      <node concept="3F0ifn" id="2IUuwqLsiV8" role="3EZMnx">
+        <property role="3F0ifm" value="Quit keywords:" />
+        <node concept="ljvvj" id="2IUuwqLsiVq" role="3F10Kt">
+          <property role="VOm3f" value="true" />
+        </node>
       </node>
-      <node concept="2iRfu4" id="6GrBbmj6heB" role="2iSdaV" />
+      <node concept="3F2HdR" id="2IUuwqLsiVi" role="3EZMnx">
+        <property role="2czwfO" value="  |" />
+        <ref role="1NtTu8" to="ghhj:2q933IQuVvZ" resolve="keyWords" />
+        <node concept="l2Vlx" id="2IUuwqLsiVj" role="2czzBx" />
+      </node>
     </node>
   </node>
 </model>

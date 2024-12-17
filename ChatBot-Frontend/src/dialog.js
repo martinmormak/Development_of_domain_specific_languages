@@ -1,6 +1,9 @@
+import { Client as PahoClient, Message as PahoMessage } from 'paho-mqtt';
+
+import { init } from './main.js'
+
 const appDiv = document.getElementById('app');
 const chatWindow = document.createElement("div");
-import { Client as PahoClient, Message as PahoMessage } from 'paho-mqtt';
 
 export function startDialog() {
     appDiv.innerHTML = '';
@@ -52,10 +55,14 @@ export function startDialog() {
                 })
             })
             .then(response => {
-                return response.text();
+                return response.json();
             })
             .then(data => {
-                addUserChatBubble("chatbot", data);
+                addUserChatBubble("chatbot", data.response);
+                if (data.quit === 'true') {
+                    client.disconnect();
+                    setTimeout(() => init(), 3000);
+                }
             })
             .catch(error => {
                 console.log(error);
@@ -82,8 +89,6 @@ export function startDialog() {
                 console.log(`${new Date().toISOString()} - Message sent: "${payload}"`);
 
                 // Optional: Disconnect client
-                // client.disconnect();
-                // console.log(`${new Date().toISOString()} - Client disconnected.`);
             }, 2000);
         },
         onFailure: (error) => {
@@ -98,7 +103,6 @@ export function startDialog() {
 }
 
 function addUserChatBubble(sender, message) {
-
     const messageContainer = document.createElement("div");
 
     if (sender === "chatbot") {

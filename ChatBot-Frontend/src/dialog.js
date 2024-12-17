@@ -8,17 +8,24 @@ export function startDialog() {
     appDiv.appendChild(chatWindow);
     chatWindow.className = 'chatWindow';
 
-    // addUserChatBubble("user", "hello");
-    // addUserChatBubble("chatbot", "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.");
-    // addUserChatBubble("user", "ok");
-
     // Create client and connect it to OpenLab student broker
-    const clientId = `zm777gy`;
+    const clientId = `vr651eh`;
     const host = "openlab.kpi.fei.tuke.sk";
     const port = 80;
 
     // Create Paho MQTT Client
     const client = new PahoClient(host, port, clientId);
+
+    fetch("http://localhost:8080/welcomeMessage")
+        .then(response => {
+            return response.text();
+        })
+        .then(data => {
+            addUserChatBubble("chatbot", data);
+        })
+        .catch(error => {
+            console.log(error);
+        })
 
 // Event: Connection lost
     client.onConnectionLost = (responseObject) => {
@@ -32,6 +39,27 @@ export function startDialog() {
 
         if (spokenMessage.status === "recognized" && spokenMessage.recognized !== "") {
             addUserChatBubble("user", spokenMessage.recognized);
+
+            console.log("message " + spokenMessage.recognized);
+
+            fetch("http://localhost:8080/prompt", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    input:  spokenMessage.recognized
+                })
+            })
+            .then(response => {
+                return response.text();
+            })
+            .then(data => {
+                addUserChatBubble("chatbot", data);
+            })
+            .catch(error => {
+                console.log(error);
+            })
         }
     };
 
@@ -41,7 +69,7 @@ export function startDialog() {
             console.log(`${new Date().toISOString()} - Connected to MQTT broker.`);
 
             // Subscribe to a topic
-            const topic = 'experiments/voice/recognition/zm777gy';
+            const topic = 'experiments/voice/recognition/' + clientId;
             client.subscribe(topic);
             console.log(`${new Date().toISOString()} - Subscribed to topic: ${topic}`);
 
@@ -96,11 +124,12 @@ function addUserChatBubble(sender, message) {
         messageContainer.appendChild(userIcon);
     }
 
-
-
     chatWindow.appendChild(messageContainer);
 
+    appDiv.scrollTop = appDiv.scrollHeight - appDiv.clientHeight;
 
-
-
+    appDiv.scrollTo({
+        top: appDiv.scrollHeight,
+        behavior: 'smooth'
+    });
 }

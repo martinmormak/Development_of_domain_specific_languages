@@ -14,6 +14,10 @@ import java.io.IOException;
 public class MainAntlr {
 
     public static void main(String[] args) {
+        createDialogChatbot().activateChatbot();
+    }
+
+    public static DialogChatbot createDialogChatbot() {
         DialogChatbotLexer lexer;
         try {
             lexer = new DialogChatbotLexer(CharStreams.fromFileName("./templates/cooking_bot.txt"));
@@ -29,6 +33,7 @@ public class MainAntlr {
 
         DialogChatbot dialogChatBot = listener.getDialogChatbot();
         dialogChatBot.validate();
-        dialogChatBot.activateChatbot();
+
+        return dialogChatBot;
     }
 }

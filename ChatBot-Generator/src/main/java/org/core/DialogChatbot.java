@@ -79,6 +79,18 @@ public class DialogChatbot {
         this.printGoodbyeMessage();
     }
 
+    public String getResponse(String prompt) {
+        TriggerResponseMapper activeTriggerResponseMapper = this.getTrigger(prompt, triggerResponseMappers);
+        if(activeTriggerResponseMapper == null || activeTriggerResponseMapper.getActionType() == null){
+            return this.noResponseMessage;
+        }
+        else if(activeTriggerResponseMapper.getActionType() == ActionType.QUIT)  {
+            System.out.println(1);
+            return this.goodbyeMessage;
+        }
+        return activeTriggerResponseMapper.getResponseObject().getResponseText();
+    }
+
     private void engage(Scanner input, TriggerResponseMapper oldTriggerResponseMapper){
         if(oldTriggerResponseMapper == null || oldTriggerResponseMapper.getActionType() == null) return;
 
@@ -173,6 +185,10 @@ public class DialogChatbot {
 
     public void setWelcomeMessage(String welcomeMessage) {
         this.welcomeMessage = welcomeMessage;
+    }
+
+    public String getWelcomeMessage() {
+        return this.welcomeMessage;
     }
 
     public void setNoResponseMessage(String noResponseMessage) {

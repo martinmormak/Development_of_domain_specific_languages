@@ -17,6 +17,6 @@ noResponse: '"noResponse"' STRING;
 
 dashes: '-'*;
 
-STRING: [a-zA-Z0-9 .?!°':)’,]+;
+STRING: [a-zA-Z0-9 .?!°':)’,áäéóíýúôňščťďžľĺ]+;
 NL: '\r'? '\n';
 WS : [ \t\r]+ -> skip;

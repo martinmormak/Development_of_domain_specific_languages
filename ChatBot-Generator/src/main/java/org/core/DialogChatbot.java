@@ -14,6 +14,8 @@ public class DialogChatbot {
     private String noResponseMessage;
     private final List<TriggerResponseMapper> triggerResponseMappers = new ArrayList<>();
 
+    private  List<TriggerResponseMapper> currentTriggerResponseMappers;
+    private ActionType previousResponseActionType = null;
 
     public DialogChatbot(String chatBotName, String welcomeMessage, String goodbyeMessage, String noResponseMessage) {
         this.chatBotName = chatBotName;
@@ -79,6 +81,32 @@ public class DialogChatbot {
         this.printGoodbyeMessage();
     }
 
+    public String getResponse(String prompt) {
+        System.out.println(previousResponseActionType);
+        TriggerResponseMapper activeTriggerResponseMapper = this.getTrigger(prompt, currentTriggerResponseMappers);
+        if(activeTriggerResponseMapper == null || activeTriggerResponseMapper.getActionType() == null){
+            if (previousResponseActionType == ActionType.QUESTION) {
+                currentTriggerResponseMappers = triggerResponseMappers;
+                previousResponseActionType = null;
+                return getResponse(prompt);
+            }
+            return this.noResponseMessage;
+        }
+        else if(activeTriggerResponseMapper.getActionType() == ActionType.QUIT)  {
+            return this.goodbyeMessage;
+        }
+
+        if (activeTriggerResponseMapper.getActionType() != ActionType.QUESTION ||
+            activeTriggerResponseMapper.getTriggerResponseMapperList().isEmpty()) {
+            currentTriggerResponseMappers = triggerResponseMappers;
+        } else {
+            currentTriggerResponseMappers = activeTriggerResponseMapper.getTriggerResponseMapperList();
+        }
+
+        previousResponseActionType = activeTriggerResponseMapper.getActionType();
+        return activeTriggerResponseMapper.getResponseObject().getResponseText();
+    }
+
     private void engage(Scanner input, TriggerResponseMapper oldTriggerResponseMapper){
         if(oldTriggerResponseMapper == null || oldTriggerResponseMapper.getActionType() == null) return;
 
@@ -93,8 +121,9 @@ public class DialogChatbot {
         else if(activeTriggerResponseMapper.getActionType() == ActionType.QUIT) return;
 
         activeTriggerResponseMapper.getResponse();
-        if(activeTriggerResponseMapper.getActionType() == ActionType.QUESTION) this.engage(input, activeTriggerResponseMapper);
-
+        if(activeTriggerResponseMapper.getActionType() == ActionType.QUESTION) {
+            this.engage(input, activeTriggerResponseMapper);
+        }
     }
 
     private TriggerResponseMapper getTrigger(String input, List<TriggerResponseMapper> triggerResponseMapperList) {
@@ -165,14 +194,20 @@ public class DialogChatbot {
 
     public void addTrigger(TriggerResponseMapper triggerResponseMapper){
         this.triggerResponseMappers.add(triggerResponseMapper);
+        currentTriggerResponseMappers = triggerResponseMappers;
     }
 
     public void addTrigger(List<TriggerResponseMapper> triggerResponseMappers){
         this.triggerResponseMappers.addAll(triggerResponseMappers);
+        currentTriggerResponseMappers = triggerResponseMappers;
     }
 
     public void setWelcomeMessage(String welcomeMessage) {
         this.welcomeMessage = welcomeMessage;
+    }
+
+    public String getWelcomeMessage() {
+        return this.welcomeMessage;
     }
 
     public void setNoResponseMessage(String noResponseMessage) {
@@ -181,6 +216,10 @@ public class DialogChatbot {
 
     public void setGoodbyeMessage(String goodbyeMessage) {
         this.goodbyeMessage = goodbyeMessage;
+    }
+
+    public String getGoodbyeMessage() {
+        return this.goodbyeMessage;
     }
 
     private boolean canExit(List<TriggerResponseMapper> triggerResponseMappers){

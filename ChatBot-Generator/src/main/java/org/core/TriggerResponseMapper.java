@@ -25,6 +25,10 @@ public class TriggerResponseMapper {
         triggerResponse.activateResponse();
     }
 
+    public Response getResponseObject(){
+        return triggerResponse;
+    }
+
     public ActionType getActionType() {
         return triggerResponse.getActionType();
     }

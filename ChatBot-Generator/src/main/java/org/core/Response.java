@@ -24,6 +24,10 @@ public class Response {
         return action;
     }
 
+    public String getResponseText() {
+        return responseText;
+    }
+
     @Override
     public String toString() {
         return this.responseText;

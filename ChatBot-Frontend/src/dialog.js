@@ -58,6 +58,11 @@ export function startDialog() {
                 return response.json();
             })
             .then(data => {
+                const payload = JSON.stringify({say: data.response, lang: 'en-US'});
+                const message = new PahoMessage(payload);
+                message.destinationName = 'openlab/audio';
+                client.send(message)
+
                 addUserChatBubble("chatbot", data.response);
                 if (data.quit === 'true') {
                     client.disconnect();
@@ -76,19 +81,17 @@ export function startDialog() {
             console.log(`${new Date().toISOString()} - Connected to MQTT broker.`);
 
             // Subscribe to a topic
-            const topic = 'experiments/voice/recognition/' + clientId;
-            client.subscribe(topic);
-            console.log(`${new Date().toISOString()} - Subscribed to topic: ${topic}`);
+                const topic = 'openlab/voice/recognition';
+                client.subscribe(topic);
+                console.log(`${new Date().toISOString()} - Subscribed to topic: ${topic}`);
 
             // Publish a message after 2 seconds
             setTimeout(() => {
-                const payload = 'Hello from Paho MQTT (npm)!';
+                const payload = JSON.stringify({process: 'chromespeech', action: '<start>'});
                 const message = new PahoMessage(payload);
-                message.destinationName = 'example/test-client/nodejs/messages';
+                message.destinationName = 'openlab/process-manager/3x3';
                 client.send(message);
-                console.log(`${new Date().toISOString()} - Message sent: "${payload}"`);
-
-                // Optional: Disconnect client
+                // console.log(`${new Date().toISOString()} - Message sent: "${payload}"`);
             }, 2000);
         },
         onFailure: (error) => {

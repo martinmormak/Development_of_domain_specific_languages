@@ -56,6 +56,22 @@ Ukážkové vety z jazyka:<br>
  - [CookingBot](ChatBot-Generator/templates/cooking_bot.txt)
 
 
+## MPS
+Pomocou jazykového prostredia MPS vytvárame vstupné súbory pre ANTLR. Prostredie sa nachádza v adresári [ChatBot-MPS](ChatBot-MPS). <br><br>
+[Štruktúra:](ChatBot-MPS/languages/ChatBotLanguage/classes_gen/ChatBotLanguage/structure)
+V adresári sa náchádza definícia pojmom/konceptov jazyka DSL<br>
+
+[Editor:](ChatBot-MPS/languages/ChatBotLanguage/classes_gen/ChatBotLanguage/editor)
+V tomto adresári sa nachádza definícia projekčného edtiora pre náš DSL<br>
+
+[Generátor:](ChatBot-MPS/languages/ChatBotLanguage/classes_gen/ChatBotLanguage/textGen)
+Adresár obsahuje generátor textu ktorý prevádza AST vytvorený pomocou projekčného editora na vstupný text pre ANTLR <br>
+
+Vety jazyka napísané v MPS:
+ - [FoodBot](ChatBot-MPS/languages/ChatBotLanguage.sandbox/models/ChatBotLanguage.sandbox/FoodBot.mpsr)
+ - [LibraryBot](ChatBot-MPS/languages/ChatBotLanguage.sandbox/models/ChatBotLanguage.sandbox/LibraryBot.mpsr)
+
+
 ## Sémantika
 
 Sémantika je definovaná pomocou:

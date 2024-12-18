@@ -20,7 +20,7 @@ public class MainAntlr {
     public static DialogChatbot createDialogChatbot() {
         DialogChatbotLexer lexer;
         try {
-            lexer = new DialogChatbotLexer(CharStreams.fromFileName("./templates/food_bot.txt"));
+            lexer = new DialogChatbotLexer(CharStreams.fromFileName("./templates/FoodBot.txt"));
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

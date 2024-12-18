@@ -94,6 +94,7 @@
     </language>
     <language id="b83431fe-5c8f-40bc-8a36-65e25f4dd253" name="jetbrains.mps.lang.textGen">
       <concept id="45307784116571022" name="jetbrains.mps.lang.textGen.structure.FilenameFunction" flags="ig" index="29tfMY" />
+      <concept id="8931911391946696733" name="jetbrains.mps.lang.textGen.structure.ExtensionDeclaration" flags="in" index="9MYSb" />
       <concept id="1237305208784" name="jetbrains.mps.lang.textGen.structure.NewLineAppendPart" flags="ng" index="l8MVK" />
       <concept id="1237305334312" name="jetbrains.mps.lang.textGen.structure.NodeAppendPart" flags="ng" index="l9hG8">
         <child id="1237305790512" name="value" index="lb14g" />
@@ -113,9 +114,12 @@
         <reference id="1233670257997" name="conceptDeclaration" index="WuzLi" />
         <child id="45307784116711884" name="filename" index="29tGrW" />
         <child id="1233749296504" name="textGenBlock" index="11c4hB" />
+        <child id="7991274449437422201" name="extension" index="33IsuW" />
+        <child id="7844911294523354450" name="filePath" index="1Knhgg" />
       </concept>
       <concept id="1233748055915" name="jetbrains.mps.lang.textGen.structure.NodeParameter" flags="nn" index="117lpO" />
       <concept id="1233749247888" name="jetbrains.mps.lang.textGen.structure.GenerateTextDeclaration" flags="in" index="11bSqf" />
+      <concept id="7844911294523361055" name="jetbrains.mps.lang.textGen.structure.FilePathQuery" flags="ig" index="1KnnTt" />
     </language>
     <language id="7866978e-a0f0-4cc7-81bc-4d213d9375e1" name="jetbrains.mps.lang.smodel">
       <concept id="1177026924588" name="jetbrains.mps.lang.smodel.structure.RefConcept_Reference" flags="nn" index="chp4Y">
@@ -429,8 +433,11 @@
     <node concept="29tfMY" id="6GrBbmj5qzw" role="29tGrW">
       <node concept="3clFbS" id="6GrBbmj5qzx" role="2VODD2">
         <node concept="3clFbF" id="6GrBbmj5r4g" role="3cqZAp">
-          <node concept="Xl_RD" id="6GrBbmj5r4f" role="3clFbG">
-            <property role="Xl_RC" value="mpsText" />
+          <node concept="2OqwBi" id="68ey85Gh6N1" role="3clFbG">
+            <node concept="117lpO" id="68ey85Gh6oU" role="2Oq$k0" />
+            <node concept="3TrcHB" id="68ey85Gh8IJ" role="2OqNvi">
+              <ref role="3TsBF5" to="tpck:h0TrG11" resolve="name" />
+            </node>
           </node>
         </node>
       </node>
@@ -516,6 +523,24 @@
                 <ref role="3Tt5mk" to="ghhj:2q933IQuVvW" resolve="quit" />
               </node>
             </node>
+          </node>
+        </node>
+      </node>
+    </node>
+    <node concept="1KnnTt" id="68ey85GhnhE" role="1Knhgg">
+      <node concept="3clFbS" id="68ey85GhnhF" role="2VODD2">
+        <node concept="3clFbF" id="68ey85GhnSC" role="3cqZAp">
+          <node concept="Xl_RD" id="68ey85GhnSB" role="3clFbG">
+            <property role="Xl_RC" value="../../../../ChatBot-Generator/templates/" />
+          </node>
+        </node>
+      </node>
+    </node>
+    <node concept="9MYSb" id="68ey85GhwEB" role="33IsuW">
+      <node concept="3clFbS" id="68ey85GhwEC" role="2VODD2">
+        <node concept="3clFbF" id="68ey85Ghx1P" role="3cqZAp">
+          <node concept="Xl_RD" id="68ey85Ghx1O" role="3clFbG">
+            <property role="Xl_RC" value="txt" />
           </node>
         </node>
       </node>

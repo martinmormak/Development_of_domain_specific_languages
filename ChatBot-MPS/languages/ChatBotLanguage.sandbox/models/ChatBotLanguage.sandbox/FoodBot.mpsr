@@ -1,9 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<model ref="r:fe5bfcc1-f47d-4eec-b997-72d5e7a30077(ChatBotLanguage.sandbox)">
+<model ref="r:fe5bfcc1-f47d-4eec-b997-72d5e7a30077(ChatBotLanguage.sandbox)" content="root">
   <persistence version="9" />
-  <languages>
-    <use id="dcf2b804-ec4b-4fdf-a458-04d2e89808c0" name="ChatBotLanguage" version="0" />
-  </languages>
   <imports />
   <registry>
     <language id="ceab5195-25ea-4f22-9b92-103b95ca8c0c" name="jetbrains.mps.lang.core">
@@ -39,10 +36,10 @@
     </language>
   </registry>
   <node concept="2en0Uc" id="5JVhFeLBlSO">
-    <property role="TrG5h" value="Name" />
-    <property role="2en0Ue" value="Hello and welcome to this chatBot" />
+    <property role="TrG5h" value="FoodBot" />
+    <property role="2en0Ue" value="Hello and welcome to this restaurant" />
     <property role="2en0Uf" value="Goodbye" />
-    <property role="2en0U8" value="Cannot responed to this message" />
+    <property role="2en0U8" value="I'm sorry but I'm unable to assist you with this question" />
     <node concept="2en0Ua" id="IXFcyRS0ku" role="2en0U9">
       <node concept="2en0Ua" id="IXFcyRS0kY" role="2en0Ur">
         <node concept="2en0Ua" id="IXFcyRS0lg" role="2en0Ur">
@@ -61,10 +58,10 @@
             <property role="2en0VP" value="cookies" />
           </node>
           <node concept="2en0VO" id="IXFcyRS0lc" role="2en0VE">
-            <property role="2en0VP" value="susienky" />
+            <property role="2en0VP" value="susienk" />
           </node>
           <node concept="2en0VO" id="IXFcyRS0ld" role="2en0VE">
-            <property role="2en0VP" value="sušienky" />
+            <property role="2en0VP" value="sušienk" />
           </node>
           <node concept="2envCt" id="IXFcyRS0le" role="2en0Uq">
             <property role="2envCo" value="We will get you your cookies ice cream right away." />
@@ -89,7 +86,7 @@
           <property role="2en0VP" value="cream" />
         </node>
         <node concept="2en0VO" id="IXFcyRS0l6" role="2en0VE">
-          <property role="2en0VP" value="zmrzlina" />
+          <property role="2en0VP" value="zmrzlin" />
         </node>
         <node concept="2envCr" id="IXFcyRS0l7" role="2en0Uq">
           <property role="2envD$" value="What kind of DefinitelyNotMCFlurryKnockOff would you like, we offer cookies and caramel flavour" />
@@ -104,14 +101,14 @@
             <property role="2en0VP" value="nie" />
           </node>
           <node concept="2envCt" id="IXFcyRS0kW" role="2en0Uq">
-            <property role="2envCo" value="Allright so no whipped cream for the apple pie." />
+            <property role="2envCo" value="Alright so no whipped cream for the apple pie." />
           </node>
         </node>
         <node concept="2en0VO" id="IXFcyRS0kD" role="2en0VE">
           <property role="2en0VP" value="apple" />
         </node>
         <node concept="2en0VO" id="IXFcyRS0kG" role="2en0VE">
-          <property role="2en0VP" value="jablko" />
+          <property role="2en0VP" value="jablk" />
         </node>
         <node concept="2en0VO" id="IXFcyRS0kH" role="2en0VE">
           <property role="2en0VP" value="kolac" />
@@ -133,7 +130,7 @@
         <property role="2en0VP" value="desert" />
       </node>
       <node concept="2en0VO" id="IXFcyRS0k$" role="2en0VE">
-        <property role="2en0VP" value="zmrzlina" />
+        <property role="2en0VP" value="zmrzlin" />
       </node>
       <node concept="2en0VO" id="IXFcyRS0k_" role="2en0VE">
         <property role="2en0VP" value="dezert" />
@@ -191,10 +188,10 @@
           </node>
           <node concept="2en0Ua" id="IXFcyRS0jU" role="2en0Ur">
             <node concept="2en0VO" id="IXFcyRS0jV" role="2en0VE">
-              <property role="2en0VP" value="clasic" />
+              <property role="2en0VP" value="classic" />
             </node>
             <node concept="2en0VO" id="IXFcyRS0jX" role="2en0VE">
-              <property role="2en0VP" value="klasicke" />
+              <property role="2en0VP" value="klasic" />
             </node>
             <node concept="2envCt" id="IXFcyRS0k2" role="2en0Uq">
               <property role="2envCo" value="I have added fries to your order, thank you for ordering." />
@@ -268,13 +265,16 @@
             <property role="2en0VP" value="kola" />
           </node>
           <node concept="2en0VO" id="IXFcyRRMrX" role="2en0VE">
-            <property role="2en0VP" value="coca cola" />
+            <property role="2en0VP" value="coca" />
+          </node>
+          <node concept="2en0VO" id="3pZCVUTgBpK" role="2en0VE">
+            <property role="2en0VP" value="cola" />
           </node>
           <node concept="2en0VO" id="IXFcyRRMrY" role="2en0VE">
             <property role="2en0VP" value="kofola" />
           </node>
           <node concept="2envCt" id="IXFcyRRMrZ" role="2en0Uq">
-            <property role="2envCo" value="Allright I got your order you'll be called when ready." />
+            <property role="2envCo" value="Alright I got your order you'll be called when ready." />
           </node>
         </node>
         <node concept="2en0VO" id="IXFcyRRMrN" role="2en0VE">
@@ -313,7 +313,7 @@
             <property role="2en0VP" value="áno" />
           </node>
           <node concept="2envCt" id="IXFcyRS0iM" role="2en0Uq">
-            <property role="2envCo" value="Im adding our special beef sandwich to your order." />
+            <property role="2envCo" value="I'm adding our special beef sandwich to your order." />
           </node>
         </node>
         <node concept="2en0Ua" id="IXFcyRS0iB" role="2en0Ur">
@@ -360,7 +360,7 @@
             <property role="2en0VP" value="nie" />
           </node>
           <node concept="2envCt" id="IXFcyRS0iV" role="2en0Uq">
-            <property role="2envCo" value="Allright, your sandwich will be right with you." />
+            <property role="2envCo" value="Alright, your sandwich will be right with you." />
           </node>
         </node>
         <node concept="2en0VO" id="IXFcyRS0iw" role="2en0VE">
@@ -412,7 +412,7 @@
             </node>
           </node>
           <node concept="2en0VO" id="IXFcyRRZ2X" role="2en0VE">
-            <property role="2en0VP" value="chili" />
+            <property role="2en0VP" value="chilli" />
           </node>
           <node concept="2envCr" id="IXFcyRS0i9" role="2en0Uq">
             <property role="2envD$" value="We are out of chilli sauce, would you like Honey or Ranch or neither" />
@@ -423,7 +423,7 @@
             <property role="2en0VP" value="honey" />
           </node>
           <node concept="2envCt" id="IXFcyRRZ2U" role="2en0Uq">
-            <property role="2envCo" value="So one chicken sanwich with honey sauce." />
+            <property role="2envCo" value="So one chicken sandwich with honey sauce." />
           </node>
         </node>
         <node concept="2en0Ua" id="IXFcyRRMsO" role="2en0Ur">
@@ -441,17 +441,17 @@
           <property role="2en0VP" value="kura" />
         </node>
         <node concept="2envCr" id="IXFcyRRMsM" role="2en0Uq">
-          <property role="2envD$" value="Would sauce would you like" />
+          <property role="2envD$" value="What sauce would you like" />
         </node>
       </node>
       <node concept="2en0VO" id="IXFcyRRMsB" role="2en0VE">
         <property role="2en0VP" value="Sandwich" />
       </node>
       <node concept="2en0VO" id="IXFcyRRMsD" role="2en0VE">
-        <property role="2en0VP" value="bageta" />
+        <property role="2en0VP" value="baget" />
       </node>
       <node concept="2en0VO" id="IXFcyRRMsE" role="2en0VE">
-        <property role="2en0VP" value="zemla" />
+        <property role="2en0VP" value="zeml" />
       </node>
       <node concept="2envCr" id="IXFcyRRMsF" role="2en0Uq">
         <property role="2envD$" value="What kind of sandwich would you like" />

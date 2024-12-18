@@ -1,0 +1,41 @@
+"name"	FoodBot
+"intro"	Hello and welcome to this restaurant
+"outro"	Goodbye
+"noResponse"	I'm sorry but I'm unable to assist you with this question
+
+ice cream | cream | desert | zmrzlin | dezert -> What kind of desert would you like, we offer DefinitelyNotMCFlurryKnockOff and apple pie?
+- knock | mc | flurry | off | ice | cream | zmrzlin -> What kind of DefinitelyNotMCFlurryKnockOff would you like, we offer cookies and caramel flavour?
+-- caramel | karamel -> We will get you your caramel ice cream right away.
+-- cookies | susienk | sušienk -> We will get you your cookies ice cream right away.
+- apple | jablk | kolac | pie -> Would you like whipped cream with your apple pie?
+-- no | nie -> Alright so no whipped cream for the apple pie.
+Burger | hamburger | smash -> What kind of burger would you like?
+- beef  | hovädz | hovedz | hovadz -> We have the best beef in town, would you like fries with that?
+-- yes | ano -> Clasic or made from sweet poatoes?
+--- sweet | batat -> So beef burger with sweet potato fries, would you like a drink with that?
+---- fanta -> So beef burger with sweet potato fries and fanta.
+---- coca | cola | kofola -> So beef burger with sweet potato fries and coca cola.
+---- no | nie -> So no drink with your order, we'll make your order as fast as possible.
+--- classic | klasic -> I have added fries to your order, thank you for ordering.
+- chicken | kura -> Would you like any drink with that?
+-- sprite | sprajt -> Sorry but we are out of sprite. Would you like coca cola or fanta?
+--- fanta -> I'm adding fanta to your order, thank you for ordering.
+--- coca | cola | kola | kofola -> Thank you for your order.
+-- kola | coca | cola | kofola -> Alright I got your order you'll be called when ready.
+Sandwich | baget | zeml -> What kind of sandwich would you like?
+- beef | hoväzd | hovazd | hovedz -> We have a special with beef sandwich and our special sauce, would you like to try it?
+-- yes | ano | áno -> I'm adding our special beef sandwich to your order.
+-- no | nie -> Would you like to add any drinks to your order?
+-- coca | cola | kofola | kola -> I have added coca cola to your order, thank you for ordering.
+-- fanta -> I have added fanta to your order, thank you for ordering.
+-- no | nie -> Alright, your sandwich will be right with you.
+- chicken | kura -> What sauce would you like?
+-- chilli -> We are out of chilli sauce, would you like Honey or Ranch or neither?
+--- Honey -> So one chicken sandwich with honey?
+--- no | nie -> Im sorry that I got your order wrong, could you repeat it please.
+--- yes | ano -> We'll get it to you right away.
+-- honey -> So one chicken sandwich with honey sauce.
+-- Ranch -> So one chicken sandwich with ranch sauce.
+
+
+< quit | end | koniec | skonči | ukonči | všetko | nič viac | nič | hotovo >
